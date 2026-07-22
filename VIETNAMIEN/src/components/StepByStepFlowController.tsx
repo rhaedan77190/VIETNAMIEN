@@ -5,11 +5,14 @@ import { AudioButton } from './AudioButton';
 import { ToneVisualizer } from './ToneVisualizer';
 import { SocialPronounsMatrix } from './SocialPronounsMatrix';
 import { ClassifierBuilder } from './ClassifierBuilder';
+import { HanVietExplorer } from './HanVietExplorer';
+import { DualGlossingView } from './DualGlossingView';
+import { CovertDialogue } from './CovertDialogue';
 import { ExerciseCard } from './cards/ExerciseCard';
 import { InlineFeedbackCard } from './cards/InlineFeedbackCard';
 import { updateFSRSState, type FSRSState } from '../engine/fsrs';
 import { loadUserProgress, saveUserProgress, logExerciseToHistory } from '../engine/progress';
-import { ArrowRight, BookOpen, GraduationCap, CheckCircle2, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, GraduationCap, CheckCircle2, RotateCcw, Sparkles, MessageSquare, Layers, Network } from 'lucide-react';
 
 interface StepByStepFlowControllerProps {
   session: DailySession;
@@ -17,6 +20,7 @@ interface StepByStepFlowControllerProps {
 }
 
 type MicroStep = 1 | 2 | 3;
+type MasterclassTab = 'grammar_visualizer' | 'vocab_cluster' | 'covert_dialogue' | 'immersion_literature';
 
 export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> = ({
   session,
@@ -33,7 +37,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
 
   const [subStep, setSubStep] = useState<MicroStep>(() => (sessionState.currentIndex === 0 ? 1 : 2));
   const [selectedVocabIndex, setSelectedVocabIndex] = useState<number>(0);
-  const [activeTab, setActiveTab] = useState<'masterclass' | 'tones' | 'pronouns' | 'classifiers' | 'immersion'>('masterclass');
+  const [activeTab, setActiveTab] = useState<MasterclassTab>('grammar_visualizer');
 
   const [feedback, setFeedback] = useState<{
     show: boolean;
@@ -146,84 +150,84 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
             {sessionState.level} CEFR
           </span>
           <span className="text-slate-200">
-            {subStep === 1 && '📚 Phase 1 : Enseignement Dense & Dialecte du Nord'}
+            {subStep === 1 && '📚 Phase 1 : Masterclass 4-Onglets & Immersion C2'}
             {subStep === 2 && '✏️ Phase 2 : Évaluation & Pratique Interactive'}
-            {subStep === 3 && '🧠 Phase 3 : Rétention SRS & Ancrage Mémoriel'}
+            {subStep === 3 && '🧠 Phase 3 : Rétention FSRS-5 & Ancrage Mémoriel'}
           </span>
         </div>
 
         <div className="text-xs font-mono text-slate-400">
-          {subStep === 1 && `Module : ${dense?.title || 'Vietnamien du Nord'}`}
+          {subStep === 1 && `Module : ${dense?.title || 'Masterclass Vietnamien C2'}`}
           {subStep === 2 && `Progression : ${sessionState.currentIndex + 1} / ${sessionState.exercises.length}`}
-          {subStep === 3 && `Algorithme SM-2 Active`}
+          {subStep === 3 && `Algorithme FSRS-5 Active`}
         </div>
       </div>
 
-      {/* PHASE 1: L'ENSEIGNEMENT DENSE (THE MASTERCLASS) */}
+      {/* PHASE 1: THE 4-TAB MASTERCLASS VIEW */}
       {subStep === 1 && (
         <div className="bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in backdrop-blur-xl glass-card-glow">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800/80 pb-4 gap-3">
             <div>
               <span className="text-[11px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-3.5 py-1 rounded-full shadow-sm">
-                Phase 1 — Masterclass Enseignement & Dialecte d'Hanoï
+                Phase 1 — Vue Masterclass 4-Onglets (Hanoï C2)
               </span>
-              <h2 className="text-2xl font-black text-slate-100 mt-2">{dense?.title || 'Masterclass de Vietnamien du Nord'}</h2>
-              <p className="text-xs text-slate-400 mt-0.5">{dense?.subtitle || '6 Tons, Pronoms Sociaux & Classificateurs'}</p>
+              <h2 className="text-2xl font-black text-slate-100 mt-2">{dense?.title || 'Masterclass de Vietnamien du Nord (Hanoï)'}</h2>
+              <p className="text-xs text-slate-400 mt-0.5">{dense?.subtitle || '6 Tons, Racine Hán-Việt, Fillers & Dual Glossing'}</p>
             </div>
             <span className="self-start sm:self-auto text-xs text-emerald-300 font-mono px-3.5 py-1.5 bg-emerald-950/80 rounded-xl border border-emerald-800 shadow-sm">
-              Module {session.level}
+              Niveau {session.level}
             </span>
           </div>
 
-          {/* Module Navigation Tabs */}
+          {/* 4-Tab Masterclass Navigation Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800">
             <button
-              onClick={() => setActiveTab('masterclass')}
-              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'masterclass'
+              onClick={() => setActiveTab('grammar_visualizer')}
+              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                activeTab === 'grammar_visualizer'
                   ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-lg font-extrabold scale-[1.02]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
-              <span>🎯 1. Grammaire & 6 Tons</span>
+              <span>🎯 Tab 1: Grammaire & Visuels</span>
             </button>
 
             <button
-              onClick={() => setActiveTab('tones')}
-              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'tones'
+              onClick={() => setActiveTab('vocab_cluster')}
+              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                activeTab === 'vocab_cluster'
                   ? 'bg-emerald-950 border border-emerald-500 text-emerald-300 shadow-lg font-extrabold scale-[1.02]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
-              <span>📖 2. Vocabulaire ({vocabCluster.length})</span>
+              <span>📚 Tab 2: Vocab & Hán-Việt</span>
             </button>
 
             <button
-              onClick={() => setActiveTab('pronouns')}
-              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'pronouns'
-                  ? 'bg-teal-950 border border-teal-500 text-teal-300 shadow-lg font-extrabold scale-[1.02]'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-              }`}
-            >
-              <span>👥 3. Pronoms & Etiquette</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('classifiers')}
-              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'classifiers'
+              onClick={() => setActiveTab('covert_dialogue')}
+              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                activeTab === 'covert_dialogue'
                   ? 'bg-purple-950 border border-purple-500 text-purple-300 shadow-lg font-extrabold scale-[1.02]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
-              <span>📦 4. Classificateurs Noun</span>
+              <span>🕵️ Tab 3: Covert Dialogue</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('immersion_literature')}
+              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                activeTab === 'immersion_literature'
+                  ? 'bg-teal-950 border border-teal-500 text-teal-300 shadow-lg font-extrabold scale-[1.02]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+              }`}
+            >
+              <span>📜 Tab 4: Dual Glossing</span>
             </button>
           </div>
 
-          {/* TAB 1: MASTERCLASS & 6-TONE INTENSITY */}
-          {activeTab === 'masterclass' && (
+          {/* TAB 1: GRAMMAR & VISUALIZER (Grammar Rules, ToneVisualizer, SocialPronounsMatrix & ClassifierBuilder) */}
+          {activeTab === 'grammar_visualizer' && (
             <div className="space-y-6 animate-fade-in">
               {assocGrammar && (
                 <div className="bg-slate-950/80 border border-rose-900/50 rounded-2xl p-5 space-y-4 shadow-md">
@@ -257,14 +261,18 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                 </div>
               )}
 
-              {/* Integrated Tone Visualizer */}
-              <ToneVisualizer />
+              {/* Integrated Visualizers Grid */}
+              <div className="space-y-6">
+                <ToneVisualizer />
+                <SocialPronounsMatrix />
+                <ClassifierBuilder />
+              </div>
             </div>
           )}
 
-          {/* TAB 2: VOCAB CLUSTER & DUAL-SPEED AUDIO CAROUSEL */}
-          {activeTab === 'tones' && (
-            <div className="space-y-4 animate-fade-in">
+          {/* TAB 2: VOCAB CLUSTER & HÁN-VIỆT MORPHEME TREE EXPLORER */}
+          {activeTab === 'vocab_cluster' && (
+            <div className="space-y-6 animate-fade-in">
               <div className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1.5">
@@ -295,8 +303,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                     <div className="flex items-baseline justify-between border-b border-slate-800 pb-3">
                       <div className="flex items-center space-x-3">
                         <h4 className="text-2xl font-black text-rose-300">{vocabCluster[selectedVocabIndex].word}</h4>
-                        <AudioButton text={vocabCluster[selectedVocabIndex].word} label="Normale" size="md" />
-                        <AudioButton text={vocabCluster[selectedVocabIndex].word} rate={0.60} label="0.60x Lente" size="sm" />
+                        <AudioButton text={vocabCluster[selectedVocabIndex].word} size="md" showSpeedToggles={true} />
                       </div>
                       <div className="text-right">
                         <span className="text-base font-extrabold text-slate-100">{vocabCluster[selectedVocabIndex].translation}</span>
@@ -308,7 +315,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                       <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-4 space-y-2 text-xs">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Exemple Authentique à Hanoï :</span>
-                          <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.vietnamese} size="sm" />
+                          <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.vietnamese} size="sm" showSpeedToggles={true} />
                         </div>
                         <p className="font-bold text-rose-200 text-sm">"{vocabCluster[selectedVocabIndex].exampleSentence.vietnamese}"</p>
                         <p className="text-slate-400 italic">"{vocabCluster[selectedVocabIndex].exampleSentence.french}"</p>
@@ -317,14 +324,17 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                   </div>
                 )}
               </div>
+
+              {/* R1 Neuromorphic Morphological Deconstruction Engine (HanVietExplorer) */}
+              <HanVietExplorer />
             </div>
           )}
 
-          {/* TAB 3: SOCIAL PRONOUNS */}
-          {activeTab === 'pronouns' && <SocialPronounsMatrix />}
+          {/* TAB 3: COVERT DIALOGUE ROLEPLAY WITH NATIVE FILLERS (chém gió, ạ) */}
+          {activeTab === 'covert_dialogue' && <CovertDialogue />}
 
-          {/* TAB 4: CLASSIFIERS */}
-          {activeTab === 'classifiers' && <ClassifierBuilder />}
+          {/* TAB 4: IMMERSION LITERATURE & DUAL-LAYER GLOSSING (DualGlossingView) */}
+          {activeTab === 'immersion_literature' && <DualGlossingView />}
 
           {/* SINGLE PROMINENT ACTION BUTTON TO PHASE 2 */}
           <button
@@ -421,3 +431,5 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
     </div>
   );
 };
+
+export default StepByStepFlowController;

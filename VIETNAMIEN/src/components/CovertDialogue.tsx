@@ -287,9 +287,16 @@ export const CovertDialogue: React.FC = () => {
               {currentTurn.choices.map(c => {
                 const isSelected = selectedChoiceId === c.id;
                 return (
-                  <button
+                  <div
                     key={c.id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleChoiceSelect(c)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        handleChoiceSelect(c);
+                      }
+                    }}
                     className={`w-full p-4 rounded-2xl border text-left transition-all cursor-pointer space-y-2 shadow-sm ${
                       isSelected
                         ? 'bg-purple-950 border-purple-400 text-purple-100 shadow-md ring-2 ring-purple-500/50 scale-[1.005]'
@@ -313,7 +320,7 @@ export const CovertDialogue: React.FC = () => {
                         ))}
                       </div>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </div>

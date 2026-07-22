@@ -106,6 +106,24 @@ export const SCENARIO_PRESETS: Scenario[] = [
       'Sözleşme maddelerindeki hukuki risklerin minimize edilmesi gerekiyor.',
       'Yeşil alan oranının artırılması yaşam kalitesini doğrudan etkileyecektir.'
     ]
+  },
+  {
+    id: 'covert-ops-c2',
+    title: 'Covert Pragmatic Infiltration & Filler Roleplay',
+    titleTr: 'Yüksek Stresli Örtülü Müzakere (Valla, Hani, Meğerse)',
+    level: 'C2',
+    category: 'Advanced Discussion',
+    description: 'High-stress roleplay dialogue with native Turkish fillers: valla, hani, meğerse, zaten, yani.',
+    descriptionTr: 'Doğal Türkçe dolgu kelimeleri (valla, hani, meğerse) içeren yüksek stresli pragmatik müzakere.',
+    aiPersona: 'Kaptan Burak (Kıdemli Müzakereci)',
+    roleplayContext: 'You are Kaptan Burak, a sharp high-stress negotiator who uses authentic native Turkish pragmatic fillers naturally: "valla", "hani", "meğerse", "zaten". Challenge the user in high-stress C2 diplomatic and pragmatic roleplay.',
+    initialMessage: 'Valla söylemek gerekirse işler hani düşündüğümüz gibi gitmiyor. Meğerse taraflar önceden anlaşmış zaten! Şimdi ne yapacağız?',
+    suggestedQuickActions: [
+      'Valla ben de şaşırdım, hani durum gerçekten kritik.',
+      'Meğerse arkamızdan başka bir plan yapılmış!',
+      'Hani biraz daha beklesek, meğerse her şey çözülecek.',
+      'Valla bu konuda geri adım atamayız, zaten zamanımız az.'
+    ]
   }
 ];
 

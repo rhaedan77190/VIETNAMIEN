@@ -4,8 +4,14 @@ import React from 'react';
 import ToneVisualizer from '../components/ToneVisualizer';
 import SocialPronounsMatrix from '../components/SocialPronounsMatrix';
 import ClassifierBuilder from '../components/ClassifierBuilder';
+import HanVietExplorer from '../components/HanVietExplorer';
+import DualGlossingView from '../components/DualGlossingView';
+import CovertDialogue from '../components/CovertDialogue';
+import AudioButton from '../components/AudioButton';
+import StepByStepFlowController from '../components/StepByStepFlowController';
+import type { DailySession } from '../engine/types';
 
-describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix, ClassifierBuilder)', () => {
+describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix, ClassifierBuilder, HanVietExplorer, DualGlossingView, CovertDialogue)', () => {
   describe('ToneVisualizer Component', () => {
     it('affiche le guide des 6 tons par défaut avec les boutons de sélections', () => {
       render(<ToneVisualizer />);
@@ -30,7 +36,6 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
 
     it('permet de sélectionner un ton et met à jour le détail', () => {
       render(<ToneVisualizer />);
-      // Click on 'huyen' tone button
       const huyenBtn = screen.getByRole('button', { name: /huyen/i });
       fireEvent.click(huyenBtn);
       expect(screen.getByText(/Ton Grave/i)).toBeDefined();
@@ -47,12 +52,10 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
     it('permet de naviguer entre les onglets Grille 2D, Cartes, et Particule A', () => {
       render(<SocialPronounsMatrix />);
       
-      // Switch to Cards tab
       const cardsTab = screen.getByRole('button', { name: /Cartes Individuelles/i });
       fireEvent.click(cardsTab);
       expect(screen.getByText(/Rôle Social Hanoï/i)).toBeDefined();
 
-      // Switch to Particle A tab
       const particleTab = screen.getByRole('button', { name: /Particule 'Ạ'/i });
       fireEvent.click(particleTab);
       expect(screen.getByText(/Masterclass : La Particule de Politesse Absolue 'Ạ'/i)).toBeDefined();
@@ -77,14 +80,12 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
 
     it('valide une combinaison correcte (ex: Cái + bàn)', () => {
       render(<ClassifierBuilder />);
-      // 'Cái' classifier is selected by default, 'bàn' is selected by default
       expect(screen.getByText(/Combinaison Syntaxiquement Correcte à Hanoï/i)).toBeDefined();
       expect(screen.getAllByText(/Một cái bàn/i).length).toBeGreaterThan(0);
     });
 
     it('affiche un avertissement pour une combinaison inadaptée (ex: Con + bàn)', () => {
       render(<ClassifierBuilder />);
-      // Select 'Con' classifier button
       const conBtn = screen.getByRole('button', { name: /Con/i });
       fireEvent.click(conBtn);
 
@@ -96,13 +97,136 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
       render(<ClassifierBuilder />);
       const selects = screen.getAllByRole('combobox');
       
-      // Select number 'Hai' (selects[0])
       fireEvent.change(selects[0], { target: { value: 'Hai' } });
-      
-      // Select adjective 'đẹp' (selects[2])
       fireEvent.change(selects[2], { target: { value: 'đẹp' } });
 
       expect(screen.getAllByText(/Hai cái bàn đẹp/i).length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('HanVietExplorer Component (R1 Neuromorphic Deconstruction)', () => {
+    it('rend le composant et la racine THÂN avec ses 30+ mots dérivés', () => {
+      render(<HanVietExplorer />);
+      expect(screen.getByText(/Moteur R1 — Déconstruction Morphologique Hán-Việt/i)).toBeDefined();
+      expect(screen.getByText(/Arbre Génératif de Racine Sino-Vietnamienne/i)).toBeDefined();
+      expect(screen.getAllByText(/THÂN/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Thân thiết/i).length).toBeGreaterThan(0);
+    });
+
+    it('permet de basculer vers la racine HỌC et affiche ses mots scientifiques dérivés', () => {
+      render(<HanVietExplorer />);
+      const hocBtn = screen.getByRole('button', { name: /HỌC/i });
+      fireEvent.click(hocBtn);
+
+      expect(screen.getAllByText(/Khoa học/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Triết học/i).length).toBeGreaterThan(0);
+    });
+
+    it('filtre la liste des mots dérivés via la barre de recherche', () => {
+      render(<HanVietExplorer />);
+      const searchInput = screen.getByPlaceholderText(/Filtrer un mot dérivé.../i);
+      fireEvent.change(searchInput, { target: { value: 'mẫu' } });
+
+      expect(screen.getAllByText(/Thân mẫu/i).length).toBeGreaterThan(0);
+      expect(screen.queryByText(/Thân thiết/i)).toBeNull();
+    });
+  });
+
+  describe('DualGlossingView Component (R2 Krashen 2.0 Dual Glossing)', () => {
+    it('rend la phrase originale et la traduction C2 idiomatique', () => {
+      render(<DualGlossingView />);
+      expect(screen.getByText(/Moteur R2 — Krashen 2.0 Overdrive Dual Glossing/i)).toBeDefined();
+      expect(screen.getByText(/Analyse Syntaxique Tri-Couches & Dual Glossing C2/i)).toBeDefined();
+      expect(screen.getByText(/Il fait tellement beau aujourd’hui/i)).toBeDefined();
+    });
+
+    it('permet d\'inspecter un token en cliquant dessus', () => {
+      render(<DualGlossingView />);
+      const depToken = screen.getByText('đẹp');
+      fireEvent.click(depToken);
+
+      expect(screen.getAllByText(/Rôle Syntaxique/i).length).toBeGreaterThan(0);
+    });
+
+    it('permet de changer de texte d\'immersion mẫu', () => {
+      render(<DualGlossingView />);
+      const sample2Btn = screen.getByRole('button', { name: /Texte 2/i });
+      fireEvent.click(sample2Btn);
+
+      expect(screen.getByText(/Les habitants de Hanoï attachent de tout temps une valeur cardinale au decorum/i)).toBeDefined();
+    });
+  });
+
+  describe('CovertDialogue Component (R3 Pragmatic Infiltration & Fillers)', () => {
+    it('rend le scénario de négociation du marché Đồng Xuân', () => {
+      render(<CovertDialogue />);
+      expect(screen.getByText(/Moteur R3 — Infiltration Pragmatique Clandestine/i)).toBeDefined();
+      expect(screen.getAllByText(/Bargainage Chợ Đồng Xuân/i).length).toBeGreaterThan(0);
+      expect(screen.getByText(/Áo này 500 nghìn, không bớt đâu nhé!/i)).toBeDefined();
+    });
+
+    it('sélectionne une réponse avec fillers et soumet pour obtenir le score pragmatique', () => {
+      render(<CovertDialogue />);
+      const choiceBtn = screen.getByText(/Chị ơi, bớt cho em chút đi ạ!/i);
+      fireEvent.click(choiceBtn);
+
+      const submitBtn = screen.getByRole('button', { name: /Valider ma réplique pragmatique/i });
+      fireEvent.click(submitBtn);
+
+      expect(screen.getByText(/Score Pragmatique : 100 \/ 100/i)).toBeDefined();
+      expect(screen.getByText(/Réplique Pragmatique Optimale !/i)).toBeDefined();
+    });
+  });
+
+  describe('AudioButton Component & Playback Speeds', () => {
+    it('affiche les boutons de vitesse explicites 0.65x, 0.85x, 1.0x', () => {
+      render(<AudioButton text="Xin chào Hanoï" showSpeedToggles={true} />);
+      expect(screen.getByTitle(/Vitesse très lente \(0.65x\)/i)).toBeDefined();
+      expect(screen.getByTitle(/Vitesse naturelle Hanoï \(0.85x\)/i)).toBeDefined();
+      expect(screen.getByTitle(/Vitesse standard \(1.0x\)/i)).toBeDefined();
+    });
+  });
+
+  describe('StepByStepFlowController Masterclass 4-Tab Navigation', () => {
+    const mockSession: DailySession = {
+      sessionId: 'sess-c2-test',
+      date: '2026-07-22',
+      level: 'C2',
+      currentIndex: 0,
+      isCompleted: false,
+      results: [],
+      vocabularyItems: [
+        { id: 'v1', word: 'Thân thiết', translation: 'Intime', cefrLevel: 'C2', partOfSpeech: 'adjective' }
+      ],
+      grammarRules: [
+        { id: 'g1', title: 'Masterclass Particules d\'Hanoï', cefrLevel: 'C2', explanation: 'Analyse des particules pragmatiques' }
+      ],
+      exercises: [
+        { id: 'ex1', type: 'multiple_choice', prompt: 'Choisissez la particule d\'Hanoï :', targetAnswer: 'ạ', options: ['ạ', 'ơi', 'nhỉ'] }
+      ]
+    };
+
+    it('navigue à travers les 4 onglets Masterclass de la Phase 1', () => {
+      render(<StepByStepFlowController session={mockSession} onNextStep={() => {}} />);
+      
+      // Default Tab 1: Grammaire & Visuels
+      expect(screen.getByText(/Tab 1: Grammaire & Visuels/i)).toBeDefined();
+      expect(screen.getByText(/Masterclass Particules d'Hanoï/i)).toBeDefined();
+
+      // Switch to Tab 2: Vocab & Hán-Việt
+      const tab2Btn = screen.getByRole('button', { name: /Tab 2: Vocab & Hán-Việt/i });
+      fireEvent.click(tab2Btn);
+      expect(screen.getByText(/Arbre Génératif de Racine Sino-Vietnamienne/i)).toBeDefined();
+
+      // Switch to Tab 3: Covert Dialogue
+      const tab3Btn = screen.getByRole('button', { name: /Tab 3: Covert Dialogue/i });
+      fireEvent.click(tab3Btn);
+      expect(screen.getByText(/Infiltration Pragmatique Clandestine/i)).toBeDefined();
+
+      // Switch to Tab 4: Dual Glossing
+      const tab4Btn = screen.getByRole('button', { name: /Tab 4: Dual Glossing/i });
+      fireEvent.click(tab4Btn);
+      expect(screen.getByText(/Dual Glossing C2/i)).toBeDefined();
     });
   });
 });

@@ -9,10 +9,12 @@ interface ExerciseCardProps {
 
 export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }) => {
   const [textInput, setTextInput] = useState<string>('');
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [orderedTokens, setOrderedTokens] = useState<string[]>([]);
   const [availableTokens, setAvailableTokens] = useState<string[]>(() => exercise.tokensForOrdering || []);
 
   const handleSubmit = (ans: string) => {
+    if (!ans || !ans.trim()) return;
     const cleanUser = ans.trim().toLocaleLowerCase('vi-VN');
     const cleanTarget = exercise.targetAnswer.trim().toLocaleLowerCase('vi-VN');
     const isCorrect = cleanUser === cleanTarget;
@@ -37,6 +39,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
           <span>
             {exercise.type === 'multiple_choice' && 'Choix Multiple'}
             {exercise.type === 'fill_in_the_blank' && 'Texte à Trous'}
+            {exercise.type === 'translation' && 'Traduction C2'}
             {exercise.type === 'sentence_ordering' && 'Ordre de la Phrase'}
             {exercise.type === 'classifier_builder' && 'Classificateur Noun'}
             {exercise.type === 'social_pronoun_selector' && 'Politesse & Pronoms Sociaux'}
@@ -49,19 +52,42 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
 
       {/* MULTIPLE CHOICE */}
       {exercise.type === 'multiple_choice' && exercise.options && (
-        <div className="grid grid-cols-1 gap-3">
-          {exercise.options.map((opt, idx) => (
-            <button
-              key={idx}
-              onClick={() => {
-                handleSubmit(opt);
-              }}
-              className="w-full p-4 rounded-2xl border bg-slate-950/80 border-slate-800 hover:border-rose-500 hover:bg-slate-900 text-left font-semibold text-slate-200 text-sm transition-all cursor-pointer flex items-center justify-between shadow-sm hover:shadow-md hover:scale-[1.01]"
-            >
-              <span className="text-base font-bold text-slate-100">{opt}</span>
-              <AudioButton text={opt} size="sm" />
-            </button>
-          ))}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3">
+            {exercise.options.map((opt, idx) => {
+              const isSelected = selectedOption === opt;
+              return (
+                <div
+                  key={idx}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedOption(opt)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      setSelectedOption(opt);
+                    }
+                  }}
+                  className={`w-full p-4 rounded-2xl border text-left font-semibold text-sm transition-all cursor-pointer flex items-center justify-between shadow-sm hover:shadow-md hover:scale-[1.01] ${
+                    isSelected
+                      ? 'bg-emerald-950 border-emerald-400 text-emerald-100 ring-2 ring-emerald-500/50 scale-[1.01]'
+                      : 'bg-slate-950/80 border-slate-800 text-slate-200 hover:border-rose-500 hover:bg-slate-900'
+                  }`}
+                >
+                  <span className="text-base font-bold text-slate-100">{opt}</span>
+                  <AudioButton text={opt} size="sm" />
+                </div>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => selectedOption && handleSubmit(selectedOption)}
+            disabled={!selectedOption}
+            className="w-full py-4 bg-gradient-to-r from-emerald-500 via-teal-500 to-rose-500 hover:from-emerald-400 hover:to-rose-400 disabled:opacity-40 text-slate-950 font-black text-sm rounded-2xl transition-all cursor-pointer shadow-lg flex items-center justify-center space-x-2"
+          >
+            <span>Valider ma réponse ➔</span>
+          </button>
         </div>
       )}
 
@@ -81,6 +107,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
             className="w-full bg-slate-950/90 border border-slate-800 focus:border-rose-500 text-slate-100 text-base rounded-2xl p-4 outline-none focus:ring-2 focus:ring-rose-500/30 font-mono shadow-inner"
           />
           <button
+            type="button"
             onClick={() => handleSubmit(textInput)}
             disabled={!textInput.trim()}
             className="w-full py-4 bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 disabled:opacity-40 text-slate-950 font-black text-sm rounded-2xl transition-all cursor-pointer shadow-lg flex items-center justify-center space-x-2"
@@ -100,6 +127,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
               orderedTokens.map((tok, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => handleRemoveToken(tok, idx)}
                   className="px-3.5 py-2 bg-rose-950 border border-rose-700 text-rose-200 text-xs font-mono font-bold rounded-xl cursor-pointer hover:bg-rose-900 transition-all shadow-sm"
                 >
@@ -113,6 +141,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
             {availableTokens.map((tok, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => handleTokenClick(tok, idx)}
                 className="px-3.5 py-2 bg-slate-950 border border-slate-800 hover:border-rose-600 hover:bg-slate-900 text-slate-200 text-xs font-mono font-bold rounded-xl cursor-pointer transition-all shadow-sm"
               >
@@ -122,45 +151,86 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
           </div>
 
           <button
+            type="button"
             onClick={() => handleSubmit(orderedTokens.join(' '))}
             disabled={orderedTokens.length === 0}
             className="w-full py-4 bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 disabled:opacity-40 text-slate-950 font-black text-sm rounded-2xl transition-all cursor-pointer shadow-lg flex items-center justify-center space-x-2"
           >
-            <span>Valider l'ordre de la phrase ➔</span>
+            <span>Valider ma réponse ➔</span>
           </button>
         </div>
       )}
 
       {/* CLASSIFIER BUILDER */}
       {exercise.type === 'classifier_builder' && exercise.classifierChoices && (
-        <div className="grid grid-cols-2 gap-3">
-          {exercise.classifierChoices.map((clf, idx) => (
-            <button
-              key={idx}
-              onClick={() => handleSubmit(clf)}
-              className="p-5 rounded-2xl border bg-slate-950 border-slate-800 hover:border-purple-500 hover:bg-slate-900 text-purple-300 font-black text-lg transition-all cursor-pointer text-center shadow-md hover:scale-[1.02]"
-            >
-              {clf}
-            </button>
-          ))}
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            {exercise.classifierChoices.map((clf, idx) => {
+              const isSelected = selectedOption === clf;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedOption(clf)}
+                  className={`p-5 rounded-2xl border text-center transition-all cursor-pointer font-black text-lg shadow-md hover:scale-[1.02] ${
+                    isSelected
+                      ? 'bg-purple-950 border-purple-400 text-purple-100 ring-2 ring-purple-500/50 scale-[1.02]'
+                      : 'bg-slate-950 border-slate-800 text-purple-300 hover:border-purple-500 hover:bg-slate-900'
+                  }`}
+                >
+                  {clf}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => selectedOption && handleSubmit(selectedOption)}
+            disabled={!selectedOption}
+            className="w-full py-4 bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-400 hover:to-rose-400 disabled:opacity-40 text-slate-950 font-black text-sm rounded-2xl transition-all cursor-pointer shadow-lg flex items-center justify-center space-x-2"
+          >
+            <span>Valider ma réponse ➔</span>
+          </button>
         </div>
       )}
 
       {/* SOCIAL PRONOUN SELECTOR */}
       {exercise.type === 'social_pronoun_selector' && exercise.socialPronounChoices && (
-        <div className="grid grid-cols-1 gap-3">
-          {exercise.socialPronounChoices.map((p, idx) => (
-            <button
-              key={idx}
-              onClick={() => handleSubmit(p.term)}
-              className="p-4 rounded-2xl border bg-slate-950 border-slate-800 hover:border-teal-500 hover:bg-slate-900 text-left transition-all cursor-pointer flex items-center justify-between shadow-sm hover:scale-[1.01]"
-            >
-              <span className="text-lg font-black text-teal-300">{p.term}</span>
-              <span className="text-xs text-slate-400 font-semibold">{p.roleFr}</span>
-            </button>
-          ))}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3">
+            {exercise.socialPronounChoices.map((p, idx) => {
+              const isSelected = selectedOption === p.term;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedOption(p.term)}
+                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between shadow-sm hover:scale-[1.01] ${
+                    isSelected
+                      ? 'bg-teal-950 border-teal-400 text-teal-100 ring-2 ring-teal-500/50 scale-[1.01]'
+                      : 'bg-slate-950 border-slate-800 hover:border-teal-500 hover:bg-slate-900'
+                  }`}
+                >
+                  <span className="text-lg font-black text-teal-300">{p.term}</span>
+                  <span className="text-xs text-slate-400 font-semibold">{p.roleFr}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => selectedOption && handleSubmit(selectedOption)}
+            disabled={!selectedOption}
+            className="w-full py-4 bg-gradient-to-r from-teal-500 to-rose-500 hover:from-teal-400 hover:to-rose-400 disabled:opacity-40 text-slate-950 font-black text-sm rounded-2xl transition-all cursor-pointer shadow-lg flex items-center justify-center space-x-2"
+          >
+            <span>Valider ma réponse ➔</span>
+          </button>
         </div>
       )}
     </div>
   );
 };
+
+export default ExerciseCard;
