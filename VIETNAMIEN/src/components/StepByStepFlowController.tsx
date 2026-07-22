@@ -356,7 +356,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
           </div>
 
           {!feedback.show ? (
-            <ExerciseCard exercise={currentExercise} onAnswer={handleAnswerSubmit} />
+            <ExerciseCard key={currentExercise.id} exercise={currentExercise} onAnswer={handleAnswerSubmit} />
           ) : (
             <InlineFeedbackCard
               isCorrect={feedback.isCorrect}

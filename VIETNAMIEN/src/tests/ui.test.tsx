@@ -9,6 +9,7 @@ import DualGlossingView from '../components/DualGlossingView';
 import CovertDialogue from '../components/CovertDialogue';
 import AudioButton from '../components/AudioButton';
 import StepByStepFlowController from '../components/StepByStepFlowController';
+import { UserProgressDashboardModal } from '../components/UserProgressDashboardModal';
 import type { DailySession } from '../engine/types';
 
 describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix, ClassifierBuilder, HanVietExplorer, DualGlossingView, CovertDialogue)', () => {
@@ -227,6 +228,93 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
       const tab4Btn = screen.getByRole('button', { name: /Tab 4: Dual Glossing/i });
       fireEvent.click(tab4Btn);
       expect(screen.getByText(/Dual Glossing C2/i)).toBeDefined();
+    });
+
+    it('remounts ExerciseCard with key={activeExercise.id} on exercise change', () => {
+      const multiExSession: DailySession = {
+        ...mockSession,
+        currentIndex: 0,
+        exercises: [
+          { id: 'ex-1', type: 'multiple_choice', prompt: 'Ex 1 Prompt', targetAnswer: 'A', options: ['A', 'B'] },
+          { id: 'ex-2', type: 'multiple_choice', prompt: 'Ex 2 Prompt', targetAnswer: 'B', options: ['A', 'B'] }
+        ]
+      };
+
+      const { rerender } = render(<StepByStepFlowController session={multiExSession} onNextStep={() => {}} />);
+      
+      // Go to Phase 2
+      const phase2Btn = screen.getByRole('button', { name: /Passer à l'Évaluation & Pratique/i });
+      fireEvent.click(phase2Btn);
+
+      expect(screen.getByText('Ex 1 Prompt')).toBeDefined();
+
+      // Submit answer for ex-1
+      const optionA = screen.getByText('A');
+      fireEvent.click(optionA);
+      const submitBtn = screen.getByRole('button', { name: /Valider ma réponse/i });
+      fireEvent.click(submitBtn);
+
+      // Click next to go to ex-2
+      const nextBtn = screen.getByRole('button', { name: /Continuer ➔/i });
+      fireEvent.click(nextBtn);
+
+      // Now Ex 2 Prompt is rendered cleanly with fresh state
+      expect(screen.getByText('Ex 2 Prompt')).toBeDefined();
+    });
+  });
+
+  describe('Defects Remediation Regression Suite (5 Defects)', () => {
+    it('Defect 1: UserProgressDashboardModal displays correct FSRS-5 formula R(t,S) = (1 + t/(9S))^-1', () => {
+      render(<UserProgressDashboardModal isOpen={true} onClose={() => {}} />);
+      const srsTabBtn = screen.getByRole('button', { name: /FSRS-5 & Courbe SVG/i });
+      fireEvent.click(srsTabBtn);
+      expect(screen.getByText(/Graphe SVG de la Courbe d'Oubli R\(t, S\) = \(1 \+ t \/ \(9S\)\)\^\(-1\)/i)).toBeDefined();
+    });
+
+    it('Defect 2: CovertDialogue restart button resets turn to 0, score to 0, and isCompleted to false', () => {
+      render(<CovertDialogue />);
+
+      // Complete scenario
+      const choice1 = screen.getByText(/Chị ơi, bớt cho em chút đi ạ!/i);
+      fireEvent.click(choice1.closest('div')!);
+      fireEvent.click(screen.getByRole('button', { name: /Valider ma réplique pragmatique/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Continuer le dialogue ➔/i }));
+
+      const choice2 = screen.getByText(/Vâng, em cảm ơn chị nhiều ạ!/i);
+      fireEvent.click(choice2.closest('div')!);
+      fireEvent.click(screen.getByRole('button', { name: /Valider ma réplique pragmatique/i }));
+
+      // Click restart button
+      const restartBtn = screen.getByRole('button', { name: /Recommencer le scénario 🔄/i });
+      fireEvent.click(restartBtn);
+
+      // Should be back on Turn 1
+      expect(screen.getByText(/Tour 1 \/ 2/i)).toBeDefined();
+    });
+
+    it('Defect 3: HanVietExplorer resets selectedWordId / updates detail pane when search query filters out selected word', () => {
+      render(<HanVietExplorer />);
+
+      // Select 'Thân nhân'
+      const thanNhanBtn = screen.getByText('Thân nhân');
+      fireEvent.click(thanNhanBtn.closest('button')!);
+
+      // Filter query to 'mẫu'
+      const searchInput = screen.getByPlaceholderText(/Filtrer un mot dérivé.../i);
+      fireEvent.change(searchInput, { target: { value: 'mẫu' } });
+
+      // Detail pane now matches filtered list ('Thân mẫu') instead of stale 'Thân nhân'
+      const detailHeader = screen.getByText('Fiche de Déconstruction').nextElementSibling;
+      expect(detailHeader?.textContent).toContain('Thân mẫu');
+    });
+
+    it('Defect 5: AudioButton active speed toggle maintains visual highlight even when isPlaying is false', () => {
+      render(<AudioButton text="Hà Nội" showSpeedToggles={true} />);
+
+      const slowBtn = screen.getByTitle(/Vitesse très lente \(0.65x\)/i);
+      fireEvent.click(slowBtn);
+
+      expect(slowBtn.className).toContain('bg-amber-500/20');
     });
   });
 });

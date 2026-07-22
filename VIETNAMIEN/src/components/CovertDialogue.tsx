@@ -151,6 +151,7 @@ export const CovertDialogue: React.FC = () => {
   const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
   const [submittedChoice, setSubmittedChoice] = useState<DialogueChoice | null>(null);
   const [totalPragmaticScore, setTotalPragmaticScore] = useState<number>(0);
+  const [isCompleted, setIsCompleted] = useState<boolean>(false);
 
   const scenario = COVERT_SCENARIOS_DATABASE[selectedScenarioIndex] || COVERT_SCENARIOS_DATABASE[0];
   const currentTurn = scenario.turns[currentTurnIndex] || scenario.turns[0];
@@ -165,16 +166,9 @@ export const CovertDialogue: React.FC = () => {
     if (choice) {
       setSubmittedChoice(choice);
       setTotalPragmaticScore(prev => prev + choice.pragmaticScore);
-    }
-  };
-
-  const handleNextTurn = () => {
-    setSelectedChoiceId(null);
-    setSubmittedChoice(null);
-    if (currentTurnIndex + 1 < scenario.turns.length) {
-      setCurrentTurnIndex(prev => prev + 1);
-    } else {
-      // Completed scenario
+      if (currentTurnIndex + 1 >= scenario.turns.length) {
+        setIsCompleted(true);
+      }
     }
   };
 
@@ -183,6 +177,17 @@ export const CovertDialogue: React.FC = () => {
     setSelectedChoiceId(null);
     setSubmittedChoice(null);
     setTotalPragmaticScore(0);
+    setIsCompleted(false);
+  };
+
+  const handleNextTurn = () => {
+    if (currentTurnIndex + 1 < scenario.turns.length) {
+      setSelectedChoiceId(null);
+      setSubmittedChoice(null);
+      setCurrentTurnIndex(prev => prev + 1);
+    } else {
+      handleResetScenario();
+    }
   };
 
   return (

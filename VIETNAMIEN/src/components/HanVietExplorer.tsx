@@ -180,10 +180,19 @@ export const HanVietExplorer: React.FC = () => {
     });
   }, [currentRoot, selectedCategory, searchQuery]);
 
+  React.useEffect(() => {
+    if (selectedWordId && !filteredWords.some(w => w.id === selectedWordId)) {
+      setSelectedWordId(null);
+    }
+  }, [filteredWords, selectedWordId]);
+
   const activeWordDetail = useMemo(() => {
-    if (!selectedWordId) return filteredWords[0] || currentRoot.derivedWords[0];
-    return currentRoot.derivedWords.find(w => w.id === selectedWordId) || filteredWords[0];
-  }, [selectedWordId, filteredWords, currentRoot]);
+    if (selectedWordId) {
+      const matchInFiltered = filteredWords.find(w => w.id === selectedWordId);
+      if (matchInFiltered) return matchInFiltered;
+    }
+    return filteredWords[0] || null;
+  }, [selectedWordId, filteredWords]);
 
   return (
     <div className="space-y-6 animate-fade-in">

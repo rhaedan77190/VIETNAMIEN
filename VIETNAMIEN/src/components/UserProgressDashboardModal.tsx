@@ -351,7 +351,7 @@ export const UserProgressDashboardModal: React.FC<UserProgressDashboardModalProp
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                     <span className="text-xs font-mono font-bold text-emerald-300 flex items-center space-x-1.5">
                       <Activity className="w-4 h-4 text-emerald-400" />
-                      <span>Graphe SVG de la Courbe d'Oubli R(t, S) = (1 + 9t / S)^(-1)</span>
+                      <span>Graphe SVG de la Courbe d'Oubli R(t, S) = (1 + t / (9S))^(-1)</span>
                     </span>
                     <div className="flex items-center space-x-2">
                       <span className="text-[10px] text-slate-400 font-mono">Stabilité S = {selectedStability} jours</span>
