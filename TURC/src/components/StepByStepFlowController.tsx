@@ -455,7 +455,10 @@ export function StepByStepFlowController({
                 <div className="space-y-4">
                   <ImmersionTextReader initialLevel={session.level as any} initialTextId={(currentExercise as any).articleId} />
                   <button
-                    onClick={handleAdvanceExercise}
+                    onClick={() => {
+                      onSubmitAnswer(currentExercise.id, 'known');
+                      handleAdvanceExercise();
+                    }}
                     className="w-full py-3.5 px-5 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 font-black text-sm rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center space-x-2 border border-amber-400/30"
                   >
                     <span>Exercice Suivant ➔ ({session.currentIndex + 1} / {session.exercises.length})</span>
@@ -465,7 +468,10 @@ export function StepByStepFlowController({
                 <div className="space-y-4">
                   <ConversationSimulator initialScenarioId={(currentExercise as any).scenarioId} />
                   <button
-                    onClick={handleAdvanceExercise}
+                    onClick={() => {
+                      onSubmitAnswer(currentExercise.id, 'known');
+                      handleAdvanceExercise();
+                    }}
                     className="w-full py-3.5 px-5 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 font-black text-sm rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center space-x-2 border border-amber-400/30"
                   >
                     <span>Exercice Suivant ➔ ({session.currentIndex + 1} / {session.exercises.length})</span>

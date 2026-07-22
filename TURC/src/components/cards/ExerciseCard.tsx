@@ -31,10 +31,38 @@ export function ExerciseCard({
     );
   }
   if ((exercise.type as string) === 'immersion_reader' || (exercise.type as string) === 'immersion') {
-    return <ImmersionTextReader />;
+    return (
+      <div className="space-y-4">
+        <ImmersionTextReader />
+        <button
+          type="button"
+          onClick={() => {
+            onSubmitAnswer(exercise.id, 'known');
+            onNextStep();
+          }}
+          className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer flex items-center justify-center space-x-2 border border-amber-400/40"
+        >
+          <span>Exercice Suivant ➔</span>
+        </button>
+      </div>
+    );
   }
   if ((exercise.type as string) === 'ai_conversation' || (exercise.type as string) === 'conversation') {
-    return <ConversationSimulator />;
+    return (
+      <div className="space-y-4">
+        <ConversationSimulator />
+        <button
+          type="button"
+          onClick={() => {
+            onSubmitAnswer(exercise.id, 'known');
+            onNextStep();
+          }}
+          className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer flex items-center justify-center space-x-2 border border-amber-400/40"
+        >
+          <span>Exercice Suivant ➔</span>
+        </button>
+      </div>
+    );
   }
   const [userAnswer, setUserAnswer] = useState('');
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
