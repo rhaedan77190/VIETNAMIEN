@@ -228,6 +228,28 @@
         "targetAnswer": "Tràng An",
         "options": ["Tràng An", "Thăng Long", "Hà Nội", "Nam Định"],
         "explanation": "'Tràng An' est le mot rimé traditionnel."
+      },
+      {
+        "id": "ex-c2-3",
+        "type": "translation",
+        "prompt": "Traduisez en français la phrase académique suivante : « Việc bảo tồn di sản văn hóa nghìn năm văn hiến của Thăng Long đòi hỏi sự phối hợp chặt chẽ giữa chính quyền và nhân dân. »",
+        "targetAnswer": "La préservation du patrimoine culturel millénaire de Thăng Long exige une coopération étroite entre les autorités et la population.",
+        "explanation": "Traduction académique exacte mobilisant le vocabulaire institutionnel C2."
+      },
+      {
+        "id": "ex-c2-4",
+        "type": "classifier_builder",
+        "prompt": "Sélectionnez le classificateur d'élite poétique pour désigner un vers de poésie classique Hán-Nôm : « _____ thơ lục bát ».",
+        "targetAnswer": "bài",
+        "classifierChoices": ["bài", "con", "cái", "chiếc", "bức", "ngôi"],
+        "explanation": "'Bài' est le classificateur privilégié pour les poèmes et textes littéraires."
+      },
+      {
+        "id": "ex-c2-5",
+        "type": "fill_in_the_blank",
+        "prompt": "Complétez le proverbe moral d'Hanoï : « Uống nước nhớ _____ ». (Rappelez-vous la source)",
+        "targetAnswer": "nguồn",
+        "explanation": "'Nguồn' signifie la source ou l'origine d'un cours d'eau."
       }
     ]
   }
