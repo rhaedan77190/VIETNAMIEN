@@ -76,20 +76,42 @@
   box-shadow: 0 10px 40px 0 rgba(6, 78, 59, 0.45), 0 0 20px rgba(5, 150, 105, 0.15);
 }
 
-.glass-panel-interactive {
-  background: rgba(4, 47, 38, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(5, 150, 105, 0.25);
-  box-shadow: 0 8px 32px 0 rgba(6, 78, 59, 0.37);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.glass-panel-vi {
+  background: rgba(4, 47, 38, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  box-shadow: 0 10px 40px 0 rgba(6, 78, 59, 0.45);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-panel-interactive:hover {
-  background: rgba(6, 78, 59, 0.95);
-  border-color: rgba(244, 63, 94, 0.5);
-  box-shadow: 0 12px 40px -10px rgba(244, 63, 94, 0.3);
+.glass-panel-vi:hover {
+  border-color: rgba(244, 63, 94, 0.6);
+  box-shadow: 0 15px 50px 0 rgba(244, 63, 94, 0.35);
   transform: translateY(-2px);
+}
+
+.bamboo-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.bamboo-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to right, transparent, rgba(52, 211, 153, 0.15), transparent);
+  transform: rotate(30deg) translateX(-100%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: rotate(30deg) translateX(100%);
+  }
 }
 
 .glass-card-glow {

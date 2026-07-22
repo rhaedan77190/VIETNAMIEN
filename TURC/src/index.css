@@ -26,13 +26,20 @@
   }
 }
 
-/* Glassmorphism Sultan Crimson & Iznik Gold Design Tokens */
+/* Glassmorphism 3.0 Sultan Crimson & Iznik Gold Tokens */
 .glass-panel-sultan {
-  background: rgba(28, 25, 23, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(251, 191, 36, 0.25);
-  box-shadow: 0 8px 32px 0 rgba(136, 19, 55, 0.35), inset 0 0 15px rgba(251, 191, 36, 0.05);
+  background: rgba(28, 25, 23, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 10px 40px 0 rgba(136, 19, 55, 0.45), inset 0 0 20px rgba(251, 191, 36, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-sultan:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 15px 50px 0 rgba(136, 19, 55, 0.6), inset 0 0 25px rgba(251, 191, 36, 0.14);
+  transform: translateY(-2px);
 }
 
 .glass-card-glow-sultan {
