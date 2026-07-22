@@ -7,6 +7,7 @@ interface AudioButtonProps {
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   testId?: string;
+  rate?: number;
 }
 
 export const AudioEqualizer: React.FC<{ isPlaying: boolean }> = ({ isPlaying }) => {
@@ -41,12 +42,13 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   label = 'Écouter',
   size = 'sm',
   className = '',
-  testId = 'listen-audio-btn'
+  testId = 'listen-audio-btn',
+  rate: defaultRate = 0.85
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isSlow, setIsSlow] = useState(false);
 
-  const handlePlay = (e: React.MouseEvent, rate = 0.85) => {
+  const handlePlay = (e: React.MouseEvent, rate = defaultRate) => {
     e.stopPropagation();
     setIsPlaying(true);
     setIsSlow(rate < 0.8);
@@ -71,7 +73,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
         type="button"
         id="audio-btn"
         data-testid={testId}
-        onClick={(e) => handlePlay(e, 0.85)}
+        onClick={(e) => handlePlay(e, defaultRate)}
         title={`Écouter la prononciation turque: "${text}"`}
         className={`inline-flex items-center space-x-2 rounded-xl font-bold transition-all cursor-pointer ${
           isPlaying && !isSlow
