@@ -190,6 +190,31 @@
           "vietnamese": "Chúc cuộc hội thảo thành công tốt đẹp!",
           "french": "Nous vous souhaitons un grand succès pour ce séminaire !"
         }
+      },
+      {
+        "id": "v-b2-16",
+        "word": "Cơ mà",
+        "translation": "Mais pourtant (Atténuation / Insistance)",
+        "cefrLevel": "B2",
+        "partOfSpeech": "conjunction",
+        "tone": "ngang",
+        "hanoiDialectNote": "Très usité à Hanoï en contexte de négociation pour exprimer une légère contradiction ou réclamation de manière courtoise.",
+        "exampleSentence": {
+          "vietnamese": "Dạ, em biết, cơ mà giá này vẫn hơi cao ạ.",
+          "french": "Oui je sais, mais pourtant ce prix reste un peu élevé."
+        }
+      },
+      {
+        "id": "v-b2-17",
+        "word": "Bị ép giá",
+        "translation": "Être forcé sur le prix (Subir un marchandage)",
+        "cefrLevel": "B2",
+        "partOfSpeech": "phrase",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Đi chợ Đồng Xuân cẩn thận kẻo bị ép giá đấy!",
+          "french": "Faites attention en allant au marché Đồng Xuân pour ne pas vous faire arnaquer sur le prix, hein !"
+        }
       }
     ],
     "grammar": [
@@ -208,6 +233,26 @@
         ],
         "mnemonic": "💡 Exprime le contraste élégant entre l'obstacle et la résolution.",
         "pitfalls": ["⚠️ N'oubliez pas d'employer 'nhưng' dans la seconde proposition."]
+      },
+      {
+        "id": "g-b2-2",
+        "title": "Maîtrise du Passif dans le Discours Complexe (Bị / Được)",
+        "cefrLevel": "B2",
+        "explanation": "Dans les subordonnées complexes, l'emploi de bị / được permet de nuancer les causes et conséquences liées aux actions subies ou bénéfiques.",
+        "patternFormula": "Bởi vì + [Sujet] + bị / được + [Action], nên + [Conséquence]",
+        "hanoiUsageNote": "À Hanoï, l'utilisation précise du passif démontre un niveau de discours fluide et respectueux (très utile en négociation).",
+        "exampleSentences": [
+          {
+            "vietnamese": "Bởi vì công ty được chính phủ hỗ trợ, nên dự án đã thành công.",
+            "french": "Parce que l'entreprise a été (positivement) soutenue par le gouvernement, le projet a réussi."
+          },
+          {
+            "vietnamese": "Nếu hàng bị lỗi, chúng tôi sẽ hoàn tiền.",
+            "french": "Si la marchandise est (subit d'être) défectueuse, nous rembourserons."
+          }
+        ],
+        "mnemonic": "💡 Được pour l'avantage, Bị pour le désavantage, même en clause complexe.",
+        "pitfalls": ["⚠️ Omettre 'bị' ou 'được' rendrait la phrase active, modifiant totalement le sens."]
       }
     ],
     "exercises": [
@@ -226,6 +271,14 @@
         "targetAnswer": "Mặc dù trời mưa nhưng anh vẫn đi ăn phở",
         "tokensForOrdering": ["ăn phở", "Mặc dù", "trời mưa", "nhưng", "anh vẫn đi"],
         "explanation": "Formule : Mặc dù... nhưng..."
+      },
+      {
+        "id": "ex-b2-3",
+        "type": "pragmatic_dialogue",
+        "prompt": "Dialogue de négociation à Hanoï : 'Dạ, sản phẩm này tốt thật, _____ giá cao quá, em sợ khách mua _____ ép giá.'",
+        "targetAnswer": "cơ mà / bị",
+        "options": ["cơ mà / bị", "tuy nhiên / được", "bởi vì / bị", "nhưng / được"],
+        "explanation": "'cơ mà' exprime la contradiction atténuée et 'bị' le passif négatif."
       }
     ]
   }

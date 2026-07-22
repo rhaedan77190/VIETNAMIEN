@@ -260,6 +260,22 @@
         "pitfalls": ["⚠️ Sans 'ạ', une phrase adressée à un aîné peut paraître sèche ou impolie."]
       },
       {
+        "id": "v-a1-12b",
+        "word": "Xin lỗi",
+        "translation": "Désolé / Excusez-moi",
+        "cefrLevel": "A1",
+        "partOfSpeech": "phrase",
+        "tone": "nga",
+        "phoneticsHint": "[sin loj˧ˀ˥]",
+        "hanoiDialectNote": "À Hanoï, le ton Ngã est glottalisé, il monte, s'interrompt brièvement (coup de glotte), puis remonte.",
+        "exampleSentence": {
+          "vietnamese": "Dạ, em xin lỗi anh ạ!",
+          "french": "Oui, je vous présente mes excuses monsieur (très poli) !"
+        },
+        "mnemonic": "💡 S'utilise pour s'excuser poliment.",
+        "pitfalls": ["⚠️ Bien marquer la coupure glottale du ton Ngã à Hanoï."]
+      },
+      {
         "id": "v-a1-13",
         "word": "Dạ",
         "translation": "Oui courtois (Nord)",

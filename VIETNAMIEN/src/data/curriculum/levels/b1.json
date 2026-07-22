@@ -195,6 +195,45 @@
           "vietnamese": "Cốm làng Vòng thơm mùi lá sen.",
           "french": "Le cốm du village de Vòng a le parfum des feuilles de lotus."
         }
+      },
+      {
+        "id": "v-b1-16",
+        "word": "Dạ",
+        "translation": "Oui (Poli) / Particule d'acquiescement",
+        "cefrLevel": "B1",
+        "partOfSpeech": "particle",
+        "tone": "nang",
+        "hanoiDialectNote": "À Hanoï, s'utilise fréquemment en début de phrase pour marquer le respect envers un aîné.",
+        "exampleSentence": {
+          "vietnamese": "Dạ, cháu hiểu rồi ạ.",
+          "french": "Oui, j'ai compris (respectueux)."
+        }
+      },
+      {
+        "id": "v-b1-17",
+        "word": "Cơ",
+        "translation": "Particule d'insistance / d'étonnement",
+        "cefrLevel": "B1",
+        "partOfSpeech": "particle",
+        "tone": "ngang",
+        "hanoiDialectNote": "Très typique de Hanoï pour accentuer une émotion ou une préférence en fin de phrase.",
+        "exampleSentence": {
+          "vietnamese": "Cháu thích ăn phở bò cơ!",
+          "french": "Moi je préfère manger du phở au bœuf, tu sais !"
+        }
+      },
+      {
+        "id": "v-b1-18",
+        "word": "Đấy",
+        "translation": "Particule d'insistance / constatation",
+        "cefrLevel": "B1",
+        "partOfSpeech": "particle",
+        "tone": "sac",
+        "hanoiDialectNote": "S'emploie en fin de phrase pour attirer l'attention de l'interlocuteur sur un fait évident.",
+        "exampleSentence": {
+          "vietnamese": "Quán này đông khách đấy!",
+          "french": "Ce restaurant est bondé, dis donc !"
+        }
       }
     ],
     "grammar": [
@@ -213,6 +252,26 @@
         ],
         "mnemonic": "💡 'Chưa' préserve l'harmonie et la politesse de la conversation.",
         "pitfalls": ["⚠️ Attention à la structure interrogative : [Verbe] + chưa ạ?"]
+      },
+      {
+        "id": "g-b1-2",
+        "title": "La Voix Passive: Được (Bénéfique) et Bị (Subi)",
+        "cefrLevel": "B1",
+        "explanation": "Le passif vietnamien utilise 'được' pour une action positive ou neutre (bénéfice), et 'bị' pour une action négative (dommage, problème).",
+        "patternFormula": "[Sujet] + được / bị + [Agent] + [Verbe]",
+        "hanoiUsageNote": "À Hanoï, 'được' souligne souvent un privilège ou une opportunité.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Cháu được ăn cốm làng Vòng.",
+            "french": "J'ai eu l'opportunité (le privilège) de manger du cốm du village de Vòng."
+          },
+          {
+            "vietnamese": "Hôm qua anh ấy bị công an phạt.",
+            "french": "Hier, il a été verbalisé par la police (négatif)."
+          }
+        ],
+        "mnemonic": "💡 Được = Cadeau / Bonus, Bị = Bobo / Problème.",
+        "pitfalls": ["⚠️ Ne jamais utiliser 'được' pour tomber malade ou avoir un accident."]
       }
     ],
     "exercises": [
@@ -231,6 +290,22 @@
         "targetAnswer": "Rẽ trái",
         "options": ["Rẽ trái", "Rẽ phải", "Đi thẳng", "Dừng lại"],
         "explanation": "'Rẽ trái' signifie tourner à gauche."
+      },
+      {
+        "id": "ex-b1-3",
+        "type": "fill_in_the_blank",
+        "prompt": "Complétez la phrase passive (connotation négative) : Hôm qua anh ấy _____ mất xe máy.",
+        "targetAnswer": "bị",
+        "options": ["bị", "được", "đã", "đang"],
+        "explanation": "'bị' est utilisé pour le passif négatif (voler une moto)."
+      },
+      {
+        "id": "ex-b1-4",
+        "type": "pragmatic_dialogue",
+        "prompt": "Complétez la négociation avec les bonnes particules (dạ, cơ, đấy) : '- Áo này 500 nghìn. - _____, đắt quá _____! Giảm giá đi ạ.'",
+        "targetAnswer": "Dạ / cơ",
+        "options": ["Dạ / cơ", "Vâng / đấy", "Không / ạ", "À / nhỉ"],
+        "explanation": "'Dạ' pour adoucir le début, 'cơ' pour l'insistance expressive à la fin."
       }
     ]
   }
