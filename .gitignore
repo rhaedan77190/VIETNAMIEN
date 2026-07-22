@@ -1,5 +1,8 @@
 node_modules
 .DS_Store
+dist/
+dist
+build/
 dist-ssr
 *.local
 .agents
