@@ -47,7 +47,7 @@ export function StepByStepFlowController({
   const [masterclassTab, setMasterclassTab] = useState<'grammar' | 'vocab' | 'dialogue' | 'immersion'>('grammar');
 
   const handleAdvanceExercise = () => {
-    if (session.currentIndex + 1 < session.exercises.length) {
+    if (session.currentIndex < session.exercises.length) {
       onNextStep();
       setSubStep(2);
     } else {

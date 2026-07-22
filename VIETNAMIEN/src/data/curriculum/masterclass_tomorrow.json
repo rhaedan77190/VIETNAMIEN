@@ -1,0 +1,43 @@
+{
+  "title": "Northern Vietnamese Covert Ops Infiltration Masterclass",
+  "tabs": [
+    {
+      "tab_name": "Phonetics & Tones",
+      "content": "Mastering the 6-Tone Hanoi pitch contours is critical for authentic pronunciation.",
+      "details": {
+        "Thanh Ngã (ã)": "Glottal stop rupture. High-rising pitch interrupted by a sharp glottal stop.",
+        "Thanh Nặng (ạ)": "Heavy stifled drop. Low-falling, constricted pitch ending abruptly."
+      }
+    },
+    {
+      "tab_name": "Social Pronoun Matrix",
+      "content": "Dynamic calculation of kinship terms based on age, gender, and social distance.",
+      "details": {
+        "Anh": "Slightly older male / Older brother",
+        "Chị": "Slightly older female / Older sister",
+        "Em": "Younger person / Younger sibling",
+        "Bác": "Older uncle/aunt (older than parents)",
+        "Cụ": "Elderly person (great-grandparent age)",
+        "Cháu": "Niece/Nephew/Grandchild / You when addressing a Bác or Cụ",
+        "Polite Particle": "ạ (Mandatory at the end of statements/questions to elders to show respect)"
+      }
+    },
+    {
+      "tab_name": "Hanoi Street Slang",
+      "content": "Essential vocabulary for authentic street interactions and blending in.",
+      "vocabulary": {
+        "trà đá vỉa hè": "Sidewalk iced tea - the absolute cornerstone of Hanoi social life and casual meetings.",
+        "chém gió": "Literally 'slashing the wind' - to shoot the breeze, gossip, or exaggerate/boast.",
+        "bá đạo": "Overpowering, awesome, or ridiculous/unbelievable in a highly competent or audacious way."
+      }
+    },
+    {
+      "tab_name": "Infiltration Scenarios",
+      "content": "Practical application of phonetics, pronouns, and slang.",
+      "scenarios": [
+        "Ordering drinks from an older vendor: 'Bác ơi, cho cháu một cốc trà đá ạ!' (Ensure heavy drop on 'đá' and 'ạ')",
+        "Dismissing someone's tall tales with friends: 'Thằng đấy toàn chém gió thôi, bá đạo thật!'"
+      ]
+    }
+  ]
+}

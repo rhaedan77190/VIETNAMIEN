@@ -104,12 +104,23 @@ export function CompletionView({ summary }: CompletionViewProps) {
         </div>
       )}
 
-      <div className="pt-2">
+      <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          id="start-new-session-btn"
+          data-testid="start-new-session-btn"
+          onClick={() => {
+            localStorage.removeItem('turkish_learning_app_active_session');
+            window.location.reload();
+          }}
+          className="py-3.5 px-6 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 text-xs font-black rounded-xl border border-amber-400/40 transition-all cursor-pointer shadow-lg transform hover:scale-[1.02]"
+        >
+          ⚡ Démarrer une Nouvelle Session Immédiate
+        </button>
         <button
           onClick={() => window.location.reload()}
           className="py-3.5 px-6 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition-all cursor-pointer shadow-md"
         >
-          Revenir Demain pour la Prochaine Session SRS
+          Recharger la Session Actuelle
         </button>
       </div>
 
