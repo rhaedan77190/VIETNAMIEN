@@ -46,6 +46,15 @@ export function StepByStepFlowController({
   // Masterclass Tab: 'grammar' | 'vocab' | 'dialogue' | 'immersion'
   const [masterclassTab, setMasterclassTab] = useState<'grammar' | 'vocab' | 'dialogue' | 'immersion'>('grammar');
 
+  const handleAdvanceExercise = () => {
+    if (session.currentIndex + 1 < session.exercises.length) {
+      onNextStep();
+      setSubStep(2);
+    } else {
+      setSubStep(3);
+    }
+  };
+
   const handleNextStep = () => {
     onNextStep();
     setSubStep(2);
@@ -446,20 +455,20 @@ export function StepByStepFlowController({
                 <div className="space-y-4">
                   <ImmersionTextReader initialLevel={session.level as any} initialTextId={(currentExercise as any).articleId} />
                   <button
-                    onClick={() => setSubStep(3)}
+                    onClick={handleAdvanceExercise}
                     className="w-full py-3.5 px-5 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 font-black text-sm rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center space-x-2 border border-amber-400/30"
                   >
-                    <span>Continuer ➔ (Passer à la Phase 3 : Rétention SRS)</span>
+                    <span>Exercice Suivant ➔ ({session.currentIndex + 1} / {session.exercises.length})</span>
                   </button>
                 </div>
               ) : currentExercise.type === 'ai_conversation' ? (
                 <div className="space-y-4">
                   <ConversationSimulator initialScenarioId={(currentExercise as any).scenarioId} />
                   <button
-                    onClick={() => setSubStep(3)}
+                    onClick={handleAdvanceExercise}
                     className="w-full py-3.5 px-5 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 font-black text-sm rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center space-x-2 border border-amber-400/30"
                   >
-                    <span>Continuer ➔ (Passer à la Phase 3 : Rétention SRS)</span>
+                    <span>Exercice Suivant ➔ ({session.currentIndex + 1} / {session.exercises.length})</span>
                   </button>
                 </div>
               ) : currentExercise.type === 'agglutination' ? (
@@ -467,14 +476,14 @@ export function StepByStepFlowController({
                   exercise={currentExercise as AgglutinationExercise}
                   currentResult={currentResult}
                   onSubmitAnswer={onSubmitAnswer}
-                  onNextStep={() => setSubStep(3)}
+                  onNextStep={handleAdvanceExercise}
                 />
               ) : (
                 <ExerciseCard
                   exercise={currentExercise}
                   currentResult={currentResult}
                   onSubmitAnswer={onSubmitAnswer}
-                  onNextStep={() => setSubStep(3)}
+                  onNextStep={handleAdvanceExercise}
                 />
               )}
             </div>
