@@ -6,7 +6,7 @@
 
 import { CEFRLevel, MorphologicalToken } from '../../types/curriculum';
 
-export type ImmersionLevel = 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+export type ImmersionLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 export type ImmersionType = 'article' | 'story' | 'dialogue';
 
 export type MorphTag =
@@ -1268,7 +1268,7 @@ export const IMMERSION_ARTICLES: ImmersionArticle[] = IMMERSION_TEXTS.map((t) =>
   id: t.id,
   title: t.title,
   titleFr: t.titleFr || t.title,
-  cefrLevel: t.level as CEFRLevel,
+  cefrLevel: (t.cefrLevel || (t.level === 'A1' ? 'A2' : t.level)) as CEFRLevel,
   topic: t.topic || 'General',
   summaryFr: t.description,
   paragraphs: [
@@ -1349,7 +1349,7 @@ export function getImmersionArticlesByLevel(level: CEFRLevel): ImmersionArticle[
     id: text.id,
     title: text.title,
     titleFr: text.titleFr || text.title,
-    cefrLevel: text.cefrLevel || text.level,
+    cefrLevel: (text.cefrLevel || (text.level === 'A1' ? 'A2' : text.level)) as CEFRLevel,
     topic: text.topic || 'General',
     summaryFr: text.description,
     paragraphs: [
@@ -1382,7 +1382,7 @@ export function getImmersionArticleById(id: string): ImmersionArticle | undefine
       id: text.id,
       title: text.title,
       titleFr: text.titleFr || text.title,
-      cefrLevel: text.cefrLevel || text.level,
+      cefrLevel: (text.cefrLevel || (text.level === 'A1' ? 'A2' : text.level)) as CEFRLevel,
       topic: text.topic || 'General',
       summaryFr: text.description,
       paragraphs: [

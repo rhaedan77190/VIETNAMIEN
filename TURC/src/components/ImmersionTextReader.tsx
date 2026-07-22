@@ -130,6 +130,8 @@ export const ImmersionTextReader: React.FC<ImmersionTextReaderProps> = ({
 
   const getLevelBadgeColor = (level: ImmersionLevel) => {
     switch (level) {
+      case 'A1':
+        return 'bg-teal-950/80 text-teal-300 border-teal-700/60';
       case 'A2':
         return 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60';
       case 'B1':
@@ -139,6 +141,7 @@ export const ImmersionTextReader: React.FC<ImmersionTextReaderProps> = ({
       case 'C1':
         return 'bg-purple-950/80 text-purple-300 border-purple-700/60';
       case 'C2':
+      default:
         return 'bg-amber-950/80 text-amber-300 border-amber-700/60';
     }
   };
@@ -190,7 +193,7 @@ export const ImmersionTextReader: React.FC<ImmersionTextReaderProps> = ({
             {/* Level Selector */}
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-xs font-bold text-slate-400 mr-2 uppercase tracking-wider">Niveau CEFR:</span>
-              {(['ALL', 'A2', 'B1', 'B2', 'C1', 'C2'] as const).map((lvl) => (
+              {(['ALL', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const).map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
