@@ -30,14 +30,17 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
   };
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in backdrop-blur-xl glass-card-glow">
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-rose-950/90 text-rose-300 border border-rose-800 shadow-sm">
-          {exercise.type === 'multiple_choice' && 'Choix Multiple'}
-          {exercise.type === 'fill_in_the_blank' && 'Texte à Trous'}
-          {exercise.type === 'sentence_ordering' && 'Ordre de la Phrase'}
-          {exercise.type === 'classifier_builder' && 'Classificateur Noun'}
-          {exercise.type === 'social_pronoun_selector' && 'Politesse & Pronoms Sociaux'}
+    <div className="glass-panel-vi rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in backdrop-blur-2xl border border-emerald-500/40 bamboo-shimmer">
+      <div className="flex items-center justify-between border-b border-emerald-900/60 pb-4">
+        <span className="text-[11px] font-black uppercase tracking-widest px-3.5 py-1 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 shadow-md flex items-center space-x-1.5">
+          <span>🌿</span>
+          <span>
+            {exercise.type === 'multiple_choice' && 'Choix Multiple'}
+            {exercise.type === 'fill_in_the_blank' && 'Texte à Trous'}
+            {exercise.type === 'sentence_ordering' && 'Ordre de la Phrase'}
+            {exercise.type === 'classifier_builder' && 'Classificateur Noun'}
+            {exercise.type === 'social_pronoun_selector' && 'Politesse & Pronoms Sociaux'}
+          </span>
         </span>
         {exercise.contextSentence && <AudioButton text={exercise.contextSentence} size="sm" label="🔊 Écouter la phrase" />}
       </div>

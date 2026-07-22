@@ -108,20 +108,23 @@ export function ExerciseCard({
     <div
       id="exercise-card"
       data-testid="exercise-card"
-      className="w-full space-y-6 animate-fade-in bg-slate-900/90 p-6 rounded-3xl border border-slate-800 shadow-2xl backdrop-blur-xl"
+      className="w-full space-y-6 animate-fade-in glass-panel-sultan p-6 sm:p-8 rounded-3xl border border-amber-500/40 shadow-2xl backdrop-blur-2xl border-glow-iznik card-3d"
     >
       {/* Exercise Card Header */}
-      <div className="space-y-3 border-b border-slate-800/80 pb-4">
+      <div className="space-y-3 border-b border-amber-500/25 pb-4">
         <div className="flex items-center justify-between">
           <span
             data-testid="exercise-type"
-            className="text-[11px] font-black uppercase tracking-widest text-cyan-300 bg-cyan-950/80 px-3 py-1 rounded-full border border-cyan-700/60 shadow-sm"
+            className="text-[11px] font-black uppercase tracking-widest text-amber-300 bg-amber-950/90 px-3.5 py-1 rounded-xl border border-amber-500/50 shadow-md flex items-center space-x-1.5"
           >
-            {exercise.type === 'multiple_choice' ? 'Choix Multiple' :
-             exercise.type === 'sentence_ordering' ? 'Ordre de la Phrase' :
-             exercise.type === 'fill_in_the_blank' ? 'Texte à Trous' :
-             exercise.type === 'translation' ? 'Traduction' :
-             exercise.type === 'flashcard' ? 'Carte Mémoire' : exercise.type}
+            <span>✨</span>
+            <span>
+              {exercise.type === 'multiple_choice' ? 'Choix Multiple' :
+               exercise.type === 'sentence_ordering' ? 'Ordre de la Phrase' :
+               exercise.type === 'fill_in_the_blank' ? 'Texte à Trous' :
+               exercise.type === 'translation' ? 'Traduction' :
+               exercise.type === 'flashcard' ? 'Carte Mémoire' : exercise.type}
+            </span>
           </span>
         </div>
 
@@ -382,7 +385,7 @@ export function ExerciseCard({
             id="submit-btn"
             data-testid="submit-btn"
             type="submit"
-            className="w-full py-4 px-6 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-black text-base rounded-2xl shadow-xl shadow-teal-500/20 transition-all duration-200 cursor-pointer transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+            className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 via-amber-600 to-amber-500 hover:from-rose-800 hover:to-amber-400 text-amber-950 font-black text-base rounded-2xl shadow-xl border border-amber-400/40 transition-all duration-200 cursor-pointer transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
           >
             Valider ma réponse ➔
           </button>
