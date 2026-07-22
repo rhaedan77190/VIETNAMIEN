@@ -6,6 +6,7 @@ import { AudioButton } from './AudioButton';
 import { ImmersionTextReader } from './ImmersionTextReader';
 import { AgglutinationBuilder } from './AgglutinationBuilder';
 import { ConversationSimulator } from './ConversationSimulator';
+import { VowelHarmonyVisualizer } from './VowelHarmonyVisualizer';
 import { recordItemReview } from '../engine/srs';
 import { Sparkles, Layers, BookOpen, CheckCircle, Brain, ChevronRight } from 'lucide-react';
 
@@ -41,6 +42,9 @@ export function StepByStepFlowController({
 
   // Micro-step for current item loop: 1 (Phase 1: Cours Dense), 2 (Phase 2: Pratique), 3 (Phase 3: Rétention SRS)
   const [subStep, setSubStep] = useState<MicroStep>(() => (session.currentIndex === 0 ? 1 : 2));
+  
+  // Masterclass Tab: 'grammar' | 'vocab' | 'dialogue' | 'immersion'
+  const [masterclassTab, setMasterclassTab] = useState<'grammar' | 'vocab' | 'dialogue' | 'immersion'>('grammar');
 
   const handleNextStep = () => {
     onNextStep();
@@ -141,13 +145,13 @@ export function StepByStepFlowController({
               <div className="flex flex-wrap items-center justify-between border-b border-rose-900/60 pb-5 gap-3">
                 <div className="space-y-1">
                   <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 bg-rose-950 border border-amber-500/50 px-3.5 py-1 rounded-full inline-block shadow-sm">
-                    Phase 1 — Enseignement Dense & Immersion Sultan
+                    Phase 1 — Masterclass Enseignement & Immersion Sultan
                   </span>
                   <h2 className="text-2xl font-black text-amber-100 mt-2 font-heading tracking-tight">
                     {dense?.title || 'Masterclass de Langue Turque'}
                   </h2>
                   <p className="text-xs text-stone-300 mt-0.5 font-medium">
-                    {dense?.subtitle || '15-20 Mots, Grammaire Complexe & Texte d\'Immersion Sultan'}
+                    {dense?.subtitle || '15-20 Mots, Grammaire Complexe & Dialogue Immertif Sultan'}
                   </p>
                 </div>
                 <span className="text-xs text-amber-300 font-mono px-3.5 py-1.5 bg-amber-950/80 rounded-xl border border-amber-500/50 shadow-inner">
@@ -155,197 +159,262 @@ export function StepByStepFlowController({
                 </span>
               </div>
 
-              {/* SECTION 1: MAIN GRAMMAR MASTERCLASS */}
-              {assocGrammar && (
-                <div className="bg-stone-950/90 border border-amber-500/40 rounded-2xl p-5 space-y-4 shadow-xl border-glow-iznik">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-2">
-                      <BookOpen className="w-4 h-4 text-amber-400" />
-                      <span>1. Masterclass Grammaticale Principal</span>
-                    </span>
-                    <span className="text-[11px] text-amber-400/80 font-mono bg-amber-950/60 px-2 py-0.5 rounded-lg border border-amber-800/40">
-                      {assocGrammar.cefrLevel} CEFR
-                    </span>
-                  </div>
+              {/* 4 Interactive Masterclass Tabs */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-stone-950/90 p-1.5 rounded-2xl border border-stone-800">
+                <button
+                  onClick={() => setMasterclassTab('grammar')}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                    masterclassTab === 'grammar'
+                      ? 'bg-rose-900 border border-amber-400 text-amber-200 shadow-lg font-extrabold scale-[1.02]'
+                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
+                  }`}
+                >
+                  <span>🎯 1. Grammaire</span>
+                </button>
+                <button
+                  onClick={() => setMasterclassTab('vocab')}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                    masterclassTab === 'vocab'
+                      ? 'bg-amber-950 border border-amber-400 text-amber-300 shadow-lg font-extrabold scale-[1.02]'
+                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
+                  }`}
+                >
+                  <span>📖 2. Vocabulaire ({vocabCluster.length})</span>
+                </button>
+                <button
+                  onClick={() => setMasterclassTab('dialogue')}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                    masterclassTab === 'dialogue'
+                      ? 'bg-sky-950 border border-sky-400 text-sky-200 shadow-lg font-extrabold scale-[1.02]'
+                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
+                  }`}
+                >
+                  <span>🗣️ 3. Dialogue IA</span>
+                </button>
+                <button
+                  onClick={() => setMasterclassTab('immersion')}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+                    masterclassTab === 'immersion'
+                      ? 'bg-rose-950 border border-rose-500 text-rose-200 shadow-lg font-extrabold scale-[1.02]'
+                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
+                  }`}
+                >
+                  <span>🏛️ 4. Immersion</span>
+                </button>
+              </div>
 
-                  <h3 className="text-lg font-extrabold text-stone-100 font-heading">{assocGrammar.title}</h3>
-                  <p className="text-xs text-stone-300 leading-relaxed font-sans">{assocGrammar.explanation}</p>
+              {/* TAB 1: MAIN GRAMMAR MASTERCLASS & VOWEL HARMONY */}
+              {masterclassTab === 'grammar' && (
+                <div className="space-y-5 animate-fade-in">
+                  {assocGrammar && (
+                    <div className="bg-stone-950/90 border border-amber-500/40 rounded-2xl p-5 space-y-4 shadow-xl border-glow-iznik">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-2">
+                          <BookOpen className="w-4 h-4 text-amber-400" />
+                          <span>1. Masterclass Grammaticale Principale</span>
+                        </span>
+                        <span className="text-[11px] text-amber-400/80 font-mono bg-amber-950/60 px-2.5 py-0.5 rounded-lg border border-amber-800/40">
+                          {assocGrammar.cefrLevel} CEFR
+                        </span>
+                      </div>
 
-                  {assocGrammar.patternFormula && (
-                    <div className="bg-stone-900 border border-rose-900/80 rounded-xl p-4 space-y-1 font-mono text-xs shadow-inner">
-                      <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
-                        Formule Morphologique :
-                      </span>
-                      <div className="text-amber-200 text-sm font-bold">{assocGrammar.patternFormula}</div>
+                      <h3 className="text-lg font-extrabold text-stone-100 font-heading">{assocGrammar.title}</h3>
+                      <p className="text-xs text-stone-300 leading-relaxed font-sans">{assocGrammar.explanation}</p>
+
+                      {assocGrammar.patternFormula && (
+                        <div className="bg-stone-900 border border-rose-900/80 rounded-xl p-4 space-y-1 font-mono text-xs shadow-inner">
+                          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
+                            Formule Morphologique :
+                          </span>
+                          <div className="text-amber-200 text-sm font-bold">{assocGrammar.patternFormula}</div>
+                        </div>
+                      )}
+
+                      {/* Harmony Rules */}
+                      {(assocGrammar.vowelHarmonyRules || assocGrammar.consonantHarmonyRules) && (
+                        <div className="bg-stone-900/70 border border-stone-800 rounded-xl p-3.5 space-y-2 text-xs">
+                          <span className="text-amber-300 font-bold block text-[11px]">Règles d'Harmonie & Assimilation :</span>
+                          <div className="flex flex-wrap gap-2">
+                            {assocGrammar.vowelHarmonyRules?.map((v, i) => (
+                              <span key={i} className="bg-rose-950 border border-rose-800 text-rose-200 text-[11px] px-2.5 py-0.5 rounded-lg font-mono">
+                                {v}
+                              </span>
+                            ))}
+                            {assocGrammar.consonantHarmonyRules?.map((c, i) => (
+                              <span key={i} className="bg-amber-950 border border-amber-700 text-amber-300 text-[11px] px-2.5 py-0.5 rounded-lg font-mono">
+                                {c}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Mnemonics & Pitfalls */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
+                        {assocGrammar.mnemonic && (
+                          <div className="bg-rose-950/50 border border-rose-800/60 rounded-xl p-3.5 space-y-1">
+                            <span className="text-amber-300 font-bold flex items-center space-x-1.5">
+                              <span>💡</span>
+                              <span>Astuce Mémoire Grammaire :</span>
+                            </span>
+                            <p className="text-stone-300 text-[11px] leading-relaxed">{assocGrammar.mnemonic}</p>
+                          </div>
+                        )}
+                        {assocGrammar.pitfalls && assocGrammar.pitfalls.length > 0 && (
+                          <div className="bg-amber-950/50 border border-amber-800/60 rounded-xl p-3.5 space-y-1">
+                            <span className="text-amber-400 font-bold flex items-center space-x-1.5">
+                              <span>⚠️</span>
+                              <span>Piège Synthétique :</span>
+                            </span>
+                            {assocGrammar.pitfalls.map((pit, idx) => (
+                              <p key={idx} className="text-stone-300 text-[11px] leading-relaxed">{pit}</p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   )}
 
-                  {/* Harmony Rules */}
-                  {(assocGrammar.vowelHarmonyRules || assocGrammar.consonantHarmonyRules) && (
-                    <div className="bg-stone-900/70 border border-stone-800 rounded-xl p-3.5 space-y-2 text-xs">
-                      <span className="text-amber-300 font-bold block text-[11px]">Règles d'Harmonie & Assimilation :</span>
-                      <div className="flex flex-wrap gap-2">
-                        {assocGrammar.vowelHarmonyRules?.map((v, i) => (
-                          <span key={i} className="bg-rose-950 border border-rose-800 text-rose-200 text-[11px] px-2.5 py-0.5 rounded-lg font-mono">
-                            {v}
-                          </span>
-                        ))}
-                        {assocGrammar.consonantHarmonyRules?.map((c, i) => (
-                          <span key={i} className="bg-amber-950 border border-amber-700 text-amber-300 text-[11px] px-2.5 py-0.5 rounded-lg font-mono">
-                            {c}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Mnemonics & Pitfalls */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
-                    {assocGrammar.mnemonic && (
-                      <div className="bg-rose-950/50 border border-rose-800/60 rounded-xl p-3.5 space-y-1">
-                        <span className="text-amber-300 font-bold flex items-center space-x-1.5">
-                          <span>💡</span>
-                          <span>Astuce Mémoire Grammaire :</span>
-                        </span>
-                        <p className="text-stone-300 text-[11px] leading-relaxed">{assocGrammar.mnemonic}</p>
-                      </div>
-                    )}
-                    {assocGrammar.pitfalls && assocGrammar.pitfalls.length > 0 && (
-                      <div className="bg-amber-950/50 border border-amber-800/60 rounded-xl p-3.5 space-y-1">
-                        <span className="text-amber-400 font-bold flex items-center space-x-1.5">
-                          <span>⚠️</span>
-                          <span>Piège Synthétique :</span>
-                        </span>
-                        {assocGrammar.pitfalls.map((pit, idx) => (
-                          <p key={idx} className="text-stone-300 text-[11px] leading-relaxed">{pit}</p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  {/* Interactive Vowel Harmony Visualizer */}
+                  <VowelHarmonyVisualizer />
                 </div>
               )}
 
-              {/* SECTION 2: THEMATIC VOCABULARY CLUSTER (15-20 WORDS) */}
-              <div className="bg-stone-950/90 border border-rose-900/60 rounded-2xl p-5 space-y-4 shadow-xl">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-2">
-                    <Layers className="w-4 h-4 text-amber-400" />
-                    <span>2. Cluster Vocabulaire de la Leçon ({vocabCluster.length} Mots Clés)</span>
-                  </span>
-                  <span className="text-[11px] text-stone-400 font-mono">Vocabulaire Thématisé</span>
-                </div>
-
-                {/* Quick Word Selector Chips */}
-                <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1.5 bg-stone-900 rounded-xl border border-stone-800">
-                  {vocabCluster.map((v, vIdx) => (
-                    <button
-                      key={v.id || vIdx}
-                      onClick={() => setSelectedVocabIndex(vIdx)}
-                      className={`px-3 py-1 text-xs rounded-lg font-mono transition-all cursor-pointer ${
-                        selectedVocabIndex === vIdx
-                          ? 'bg-amber-400 text-stone-950 font-extrabold shadow-md scale-[1.03]'
-                          : 'bg-stone-950 text-stone-300 hover:bg-stone-800 border border-stone-800'
-                      }`}
-                    >
-                      {v.word}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Focused Word Detail View */}
-                {vocabCluster[selectedVocabIndex] && (
-                  <div className="bg-stone-900 border border-amber-500/30 rounded-xl p-4 space-y-3 shadow-inner">
-                    <div className="flex items-baseline justify-between">
-                      <div className="flex items-center space-x-3">
-                        <h4 className="text-xl font-black text-amber-300 font-heading">{vocabCluster[selectedVocabIndex].word}</h4>
-                        <AudioButton text={vocabCluster[selectedVocabIndex].word} size="sm" />
-                      </div>
-                      <div className="text-right">
-                        <span className="text-sm font-bold text-stone-100">{vocabCluster[selectedVocabIndex].translation}</span>
-                        <span className="block text-[10px] font-mono text-amber-400 uppercase">{vocabCluster[selectedVocabIndex].partOfSpeech}</span>
-                      </div>
-                    </div>
-
-                    {vocabCluster[selectedVocabIndex].exampleSentence && (
-                      <div className="bg-stone-950 border border-stone-800 rounded-lg p-3 space-y-1.5 text-xs">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-stone-400 uppercase">Exemple en contexte :</span>
-                          <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.turkish} size="sm" />
-                        </div>
-                        <p className="font-semibold text-amber-200">"{vocabCluster[selectedVocabIndex].exampleSentence.turkish}"</p>
-                        <p className="text-stone-400 italic">"{vocabCluster[selectedVocabIndex].exampleSentence.english}"</p>
-                      </div>
-                    )}
-
-                    {vocabCluster[selectedVocabIndex].morphology && (
-                      <div className="flex flex-wrap gap-1.5 items-center text-xs">
-                        <span className="text-[10px] text-stone-400 uppercase font-bold">Morphologie:</span>
-                        <span className="bg-rose-950 border border-rose-800 text-rose-200 px-2 py-0.5 rounded font-mono text-[11px]">
-                          Racine: {vocabCluster[selectedVocabIndex].morphology!.root}
-                        </span>
-                        {vocabCluster[selectedVocabIndex].morphology!.suffixes.map((s, idx) => (
-                          <span key={idx} className="bg-amber-950 border border-amber-800 text-amber-300 px-2 py-0.5 rounded font-mono text-[11px]">
-                            +{s.suffix} ({s.meaningFr})
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* SECTION 3: FULL IMMERSION TEXT (300-500 WORDS) */}
-              {dense?.immersionText && (
-                <div className="bg-stone-950/90 border border-rose-900/60 rounded-2xl p-5 space-y-3 shadow-xl">
+              {/* TAB 2: THEMATIC VOCABULARY CLUSTER & MEMORY CAROUSEL */}
+              {masterclassTab === 'vocab' && (
+                <div className="bg-stone-950/90 border border-rose-900/60 rounded-2xl p-5 space-y-4 shadow-xl animate-fade-in">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-2">
+                      <Layers className="w-4 h-4 text-amber-400" />
+                      <span>2. Cluster Vocabulaire de la Leçon ({vocabCluster.length} Mots Clés)</span>
+                    </span>
+                    <span className="text-[11px] text-stone-400 font-mono">Carrousel Mémoriel 3D</span>
+                  </div>
+
+                  {/* Quick Word Selector Chips */}
+                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-stone-900 rounded-xl border border-stone-800">
+                    {vocabCluster.map((v, vIdx) => (
+                      <button
+                        key={v.id || vIdx}
+                        onClick={() => setSelectedVocabIndex(vIdx)}
+                        className={`px-3 py-1.5 text-xs rounded-lg font-mono transition-all cursor-pointer ${
+                          selectedVocabIndex === vIdx
+                            ? 'bg-amber-400 text-stone-950 font-extrabold shadow-md scale-[1.03]'
+                            : 'bg-stone-950 text-stone-300 hover:bg-stone-800 border border-stone-800'
+                        }`}
+                      >
+                        {v.word}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Focused Word Detail Card */}
+                  {vocabCluster[selectedVocabIndex] && (
+                    <div className="bg-stone-900 border border-amber-500/40 rounded-2xl p-6 space-y-4 shadow-2xl relative overflow-hidden">
+                      <div className="flex items-baseline justify-between border-b border-rose-900/40 pb-3">
+                        <div className="flex items-center space-x-3">
+                          <h4 className="text-2xl font-black text-amber-300 font-heading">{vocabCluster[selectedVocabIndex].word}</h4>
+                          <AudioButton text={vocabCluster[selectedVocabIndex].word} label="Vitesse normale" size="md" />
+                          <AudioButton text={vocabCluster[selectedVocabIndex].word} rate={0.60} label="0.60x Lente" size="sm" />
+                        </div>
+                        <div className="text-right">
+                          <span className="text-base font-extrabold text-stone-100">{vocabCluster[selectedVocabIndex].translation}</span>
+                          <span className="block text-[11px] font-mono text-amber-400 uppercase font-bold">{vocabCluster[selectedVocabIndex].partOfSpeech}</span>
+                        </div>
+                      </div>
+
+                      {vocabCluster[selectedVocabIndex].exampleSentence && (
+                        <div className="bg-stone-950 border border-stone-800 rounded-xl p-4 space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Exemple Authentique en Contexte :</span>
+                            <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.turkish} size="sm" />
+                          </div>
+                          <p className="font-bold text-amber-200 text-sm">"{vocabCluster[selectedVocabIndex].exampleSentence.turkish}"</p>
+                          <p className="text-stone-300 italic text-xs">"{vocabCluster[selectedVocabIndex].exampleSentence.english}"</p>
+                        </div>
+                      )}
+
+                      {vocabCluster[selectedVocabIndex].morphology && (
+                        <div className="flex flex-wrap gap-2 items-center text-xs bg-stone-950/70 p-3 rounded-xl border border-rose-900/30">
+                          <span className="text-[10px] text-stone-400 uppercase font-bold">Découpage Morphologique:</span>
+                          <span className="bg-rose-950 border border-rose-800 text-rose-200 px-2.5 py-0.5 rounded-lg font-mono text-[11px] font-bold">
+                            Racine: {vocabCluster[selectedVocabIndex].morphology!.root}
+                          </span>
+                          {vocabCluster[selectedVocabIndex].morphology!.suffixes.map((s, idx) => (
+                            <span key={idx} className="bg-amber-950 border border-amber-800 text-amber-300 px-2.5 py-0.5 rounded-lg font-mono text-[11px] font-bold">
+                              +{s.suffix} ({s.meaningFr})
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 3: AI DIALOGUE SCENARIO */}
+              {masterclassTab === 'dialogue' && (
+                <div className="bg-stone-950/90 border border-sky-900/60 rounded-2xl p-5 space-y-4 shadow-xl animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-sky-900/40 pb-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center space-x-2">
+                      <Sparkles className="w-4 h-4 text-sky-400" />
+                      <span>3. Dialogue Immergé & Scénario Oral Adaptatif</span>
+                    </span>
+                    <span className="text-[10px] font-mono text-sky-300 bg-sky-950 px-2.5 py-0.5 rounded-lg border border-sky-800">
+                      Persona : {dense?.dialogueScenario?.aiRole || 'Locuteur Natif Turc'}
+                    </span>
+                  </div>
+
+                  {dense?.dialogueScenario ? (
+                    <div className="space-y-3">
+                      <h3 className="text-base font-bold text-stone-100 font-heading">{dense.dialogueScenario.title}</h3>
+                      <p className="text-xs text-stone-300 leading-relaxed">{dense.dialogueScenario.situation}</p>
+                      
+                      <div className="bg-stone-900 border border-stone-800 rounded-xl p-4 space-y-3 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider flex items-center space-x-1">
+                            <span>🤖 Locuteur IA ({dense.dialogueScenario.aiRole}) :</span>
+                          </span>
+                          <AudioButton text={dense.dialogueScenario.initialGreeting} size="sm" />
+                        </div>
+                        <p className="text-sky-200 font-bold text-sm bg-sky-950/50 p-3 rounded-lg border border-sky-900/50">
+                          "{dense.dialogueScenario.initialGreeting}"
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-stone-400 italic">Dialogue oral disponible lors de la pratique guidée.</p>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 4: IMMERSION TEXT */}
+              {masterclassTab === 'immersion' && (
+                <div className="bg-stone-950/90 border border-rose-900/60 rounded-2xl p-5 space-y-4 shadow-xl animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-rose-900/40 pb-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-2">
                       <BookOpen className="w-4 h-4 text-amber-400" />
-                      <span>3. Texte d'Immersion Complète ({dense.immersionText.wordCount || 350} Mots)</span>
+                      <span>4. Texte d'Immersion Culturelle Ottoman ({dense?.immersionText?.wordCount || 350} Mots)</span>
                     </span>
                     <span className="text-[10px] font-mono text-amber-300 bg-amber-950 px-2 py-0.5 rounded border border-amber-800/60">
                       Comprehensible Input
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-stone-100 font-heading">{dense.immersionText.title}</h3>
-                  <p className="text-xs text-amber-100/90 leading-relaxed font-sans bg-stone-900 border border-stone-800 p-4 rounded-xl max-h-48 overflow-y-auto">
-                    {dense.immersionText.turkishText}
-                  </p>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[11px] text-stone-400 italic">Traduction complète & découpage interactif disponibles dans l'exercice pratique.</span>
-                    <AudioButton text={dense.immersionText.turkishText.slice(0, 200)} label="Écouter le début" size="sm" />
-                  </div>
-                </div>
-              )}
-
-              {/* SECTION 4: AI DIALOGUE SCENARIO PROMPT */}
-              {dense?.dialogueScenario && (
-                <div className="bg-stone-950/90 border border-sky-900/60 rounded-2xl p-5 space-y-3 shadow-xl">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center space-x-2">
-                      <Sparkles className="w-4 h-4 text-sky-400" />
-                      <span>4. Scénario de Dialogue Oral Adaptatif</span>
-                    </span>
-                    <span className="text-[10px] font-mono text-sky-300 bg-sky-950 px-2 py-0.5 rounded border border-sky-800">
-                      Persona : {dense.dialogueScenario.aiRole}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-stone-100 font-heading">{dense.dialogueScenario.title}</h3>
-                  <p className="text-xs text-stone-300 leading-relaxed">{dense.dialogueScenario.situation}</p>
-                  <div className="bg-stone-900 border border-stone-800 rounded-lg p-3 text-xs space-y-1">
-                    <span className="text-[10px] font-bold text-stone-400 uppercase">Message d'amorce IA :</span>
-                    <p className="text-sky-300 font-medium">"{dense.dialogueScenario.initialGreeting}"</p>
-                  </div>
-                </div>
-              )}
-
-              {/* Fallback if single vocab/grammar card display needed */}
-              {!dense && !assocVocab && !assocGrammar && (
-                <div className="bg-stone-950/80 border border-stone-800 rounded-2xl p-5 space-y-3">
-                  <h3 className="text-lg font-bold text-amber-300 font-heading">Aperçu du Concept</h3>
-                  <p className="text-xs text-stone-300">{currentExercise.prompt}</p>
-                  <AudioButton text={currentExercise.prompt} size="sm" />
+                  {dense?.immersionText ? (
+                    <div className="space-y-3">
+                      <h3 className="text-base font-bold text-stone-100 font-heading">{dense.immersionText.title}</h3>
+                      <p className="text-xs text-amber-100/90 leading-relaxed font-sans bg-stone-900 border border-stone-800 p-4 rounded-xl max-h-56 overflow-y-auto">
+                        {dense.immersionText.turkishText}
+                      </p>
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[11px] text-stone-400 italic">Traduction complète disponible dans le lecteur interactif.</span>
+                        <AudioButton text={dense.immersionText.turkishText.slice(0, 200)} label="Écouter l'extrait" size="sm" />
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-stone-400 italic">Texte d'immersion disponible dans le module pratique.</p>
+                  )}
                 </div>
               )}
 
@@ -354,9 +423,9 @@ export function StepByStepFlowController({
                 id="start-exercises-btn"
                 data-testid="start-exercises-btn"
                 onClick={() => setSubStep(2)}
-                className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 via-amber-600 to-amber-500 hover:from-rose-800 hover:to-amber-400 text-stone-950 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer transform hover:scale-[1.01] flex items-center justify-center space-x-2 border border-amber-400/40"
+                className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 via-amber-600 to-amber-500 hover:from-rose-800 hover:to-amber-400 text-stone-950 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer transform hover:scale-[1.01] flex items-center justify-center space-x-2 border border-amber-400/40 mt-4"
               >
-                <span>Passer à l'Évaluation & Pratique (Phase 2 : Exercices)</span>
+                <span>Compris ! Passer à l'Évaluation & Pratique (Phase 2 : Exercices)</span>
                 <ChevronRight className="w-4 h-4 stroke-[3]" />
               </button>
             </div>

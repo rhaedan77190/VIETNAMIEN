@@ -6,16 +6,19 @@ interface AudioButtonProps {
   size?: 'sm' | 'md' | 'lg';
   label?: string;
   speed?: number; // 0.85 by default, 0.60 for slow
+  rate?: number;
 }
 
 export const AudioButton: React.FC<AudioButtonProps> = ({
   text,
   size = 'md',
   label,
-  speed = 0.85
+  speed = 0.85,
+  rate
 }) => {
+  const targetSpeed = rate || speed;
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [currentRate, setCurrentRate] = useState<number>(speed);
+  const [currentRate, setCurrentRate] = useState<number>(targetSpeed);
 
   const speak = (rate: number) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {

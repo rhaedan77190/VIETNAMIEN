@@ -164,84 +164,73 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
         <div className="bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in backdrop-blur-xl glass-card-glow">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800/80 pb-4 gap-3">
             <div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-rose-400 bg-rose-950/80 border border-rose-800 px-3 py-1 rounded-full">
-                Phase 1 — Enseignement Dense & Dialecte d'Hanoï
+              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-3.5 py-1 rounded-full shadow-sm">
+                Phase 1 — Masterclass Enseignement & Dialecte d'Hanoï
               </span>
               <h2 className="text-2xl font-black text-slate-100 mt-2">{dense?.title || 'Masterclass de Vietnamien du Nord'}</h2>
               <p className="text-xs text-slate-400 mt-0.5">{dense?.subtitle || '6 Tons, Pronoms Sociaux & Classificateurs'}</p>
             </div>
-            <span className="self-start sm:self-auto text-xs text-teal-300 font-mono px-3.5 py-1.5 bg-teal-950/80 rounded-xl border border-teal-800 shadow-sm">
+            <span className="self-start sm:self-auto text-xs text-emerald-300 font-mono px-3.5 py-1.5 bg-emerald-950/80 rounded-xl border border-emerald-800 shadow-sm">
               Module {session.level}
             </span>
           </div>
 
           {/* Module Navigation Tabs */}
-          <div className="flex items-center space-x-2 overflow-x-auto pb-2 text-xs border-b border-slate-800/80">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800">
             <button
               onClick={() => setActiveTab('masterclass')}
-              className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
                 activeTab === 'masterclass'
-                  ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-lg ring-1 ring-rose-500/30'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-lg font-extrabold scale-[1.02]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
-              <span>🎓 1. Grammaire & Vocabulaire</span>
+              <span>🎯 1. Grammaire & 6 Tons</span>
             </button>
 
             <button
               onClick={() => setActiveTab('tones')}
-              className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
                 activeTab === 'tones'
-                  ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-lg ring-1 ring-rose-500/30'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'bg-emerald-950 border border-emerald-500 text-emerald-300 shadow-lg font-extrabold scale-[1.02]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
-              <span>🇻🇳 2. Guide des 6 Tons (Hanoï)</span>
+              <span>📖 2. Vocabulaire ({vocabCluster.length})</span>
             </button>
 
             <button
               onClick={() => setActiveTab('pronouns')}
-              className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
                 activeTab === 'pronouns'
-                  ? 'bg-teal-950 border border-teal-500 text-teal-300 shadow-lg ring-1 ring-teal-500/30'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'bg-teal-950 border border-teal-500 text-teal-300 shadow-lg font-extrabold scale-[1.02]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
-              <span>👥 3. Pronoms Sociaux</span>
+              <span>👥 3. Pronoms & Etiquette</span>
             </button>
 
             <button
               onClick={() => setActiveTab('classifiers')}
-              className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
                 activeTab === 'classifiers'
-                  ? 'bg-purple-950 border border-purple-500 text-purple-300 shadow-lg ring-1 ring-purple-500/30'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'bg-purple-950 border border-purple-500 text-purple-300 shadow-lg font-extrabold scale-[1.02]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
               }`}
             >
               <span>📦 4. Classificateurs Noun</span>
             </button>
-
-            <button
-              onClick={() => setActiveTab('immersion')}
-              className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
-                activeTab === 'immersion'
-                  ? 'bg-amber-950 border border-amber-500 text-amber-300 shadow-lg ring-1 ring-amber-500/30'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-              }`}
-            >
-              <span>📰 5. Immersion Hanoï</span>
-            </button>
           </div>
 
-          {/* TAB 1: MASTERCLASS & VOCAB CLUSTER */}
+          {/* TAB 1: MASTERCLASS & 6-TONE INTENSITY */}
           {activeTab === 'masterclass' && (
-            <div className="space-y-6">
+            <div className="space-y-6 animate-fade-in">
               {assocGrammar && (
                 <div className="bg-slate-950/80 border border-rose-900/50 rounded-2xl p-5 space-y-4 shadow-md">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1.5">
                       <GraduationCap className="w-4 h-4 text-rose-400" />
-                      <span>Masterclass Grammaticale Principale</span>
+                      <span>Masterclass Grammaticale & Syntaxique Hanoï</span>
                     </span>
                     <span className="text-[11px] text-slate-400 font-mono">{assocGrammar.cefrLevel} CEFR</span>
                   </div>
@@ -268,14 +257,21 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                 </div>
               )}
 
-              {/* Vocab Cluster Selector */}
+              {/* Integrated Tone Visualizer */}
+              <ToneVisualizer />
+            </div>
+          )}
+
+          {/* TAB 2: VOCAB CLUSTER & DUAL-SPEED AUDIO CAROUSEL */}
+          {activeTab === 'tones' && (
+            <div className="space-y-4 animate-fade-in">
               <div className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1.5">
                     <BookOpen className="w-4 h-4 text-rose-400" />
                     <span>Cluster Vocabulaire du Module ({vocabCluster.length} Mots)</span>
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">Accent du Nord</span>
+                  <span className="text-[11px] text-slate-400 font-mono">Accent du Nord (Hanoï)</span>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1.5 bg-slate-900/90 rounded-xl border border-slate-800/80">
@@ -285,7 +281,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                       onClick={() => setSelectedVocabIndex(vIdx)}
                       className={`px-3 py-1.5 text-xs rounded-xl font-mono transition-all cursor-pointer ${
                         selectedVocabIndex === vIdx
-                          ? 'bg-rose-500 text-slate-950 font-black shadow-md scale-[1.03]'
+                          ? 'bg-emerald-400 text-slate-950 font-black shadow-md scale-[1.03]'
                           : 'bg-slate-950 text-slate-300 hover:bg-slate-800 border border-slate-800/80'
                       }`}
                     >
@@ -295,22 +291,23 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                 </div>
 
                 {vocabCluster[selectedVocabIndex] && (
-                  <div className="bg-slate-900/90 border border-rose-900/60 rounded-2xl p-5 space-y-4">
-                    <div className="flex items-baseline justify-between">
+                  <div className="bg-slate-900/90 border border-rose-900/60 rounded-2xl p-6 space-y-4 shadow-xl">
+                    <div className="flex items-baseline justify-between border-b border-slate-800 pb-3">
                       <div className="flex items-center space-x-3">
                         <h4 className="text-2xl font-black text-rose-300">{vocabCluster[selectedVocabIndex].word}</h4>
-                        <AudioButton text={vocabCluster[selectedVocabIndex].word} size="md" />
+                        <AudioButton text={vocabCluster[selectedVocabIndex].word} label="Normale" size="md" />
+                        <AudioButton text={vocabCluster[selectedVocabIndex].word} rate={0.60} label="0.60x Lente" size="sm" />
                       </div>
                       <div className="text-right">
-                        <span className="text-sm font-bold text-slate-100">{vocabCluster[selectedVocabIndex].translation}</span>
-                        <span className="block text-[10px] font-mono text-teal-400 uppercase">{vocabCluster[selectedVocabIndex].partOfSpeech}</span>
+                        <span className="text-base font-extrabold text-slate-100">{vocabCluster[selectedVocabIndex].translation}</span>
+                        <span className="block text-[10px] font-mono text-teal-400 uppercase font-bold">{vocabCluster[selectedVocabIndex].partOfSpeech}</span>
                       </div>
                     </div>
 
                     {vocabCluster[selectedVocabIndex].exampleSentence && (
                       <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-4 space-y-2 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Exemple en contexte :</span>
+                          <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Exemple Authentique à Hanoï :</span>
                           <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.vietnamese} size="sm" />
                         </div>
                         <p className="font-bold text-rose-200 text-sm">"{vocabCluster[selectedVocabIndex].exampleSentence.vietnamese}"</p>
@@ -323,42 +320,18 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
             </div>
           )}
 
-          {/* TAB 2: TONE VISUALIZER */}
-          {activeTab === 'tones' && <ToneVisualizer />}
-
           {/* TAB 3: SOCIAL PRONOUNS */}
           {activeTab === 'pronouns' && <SocialPronounsMatrix />}
 
           {/* TAB 4: CLASSIFIERS */}
           {activeTab === 'classifiers' && <ClassifierBuilder />}
 
-          {/* TAB 5: IMMERSION TEXT */}
-          {activeTab === 'immersion' && dense?.immersionText && (
-            <div className="bg-slate-950/80 border border-amber-900/60 rounded-2xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center space-x-1.5">
-                  <span>📰</span>
-                  <span>Texte d'Immersion Hanoï ({dense.immersionText.wordCount} Mots)</span>
-                </span>
-                <AudioButton text={dense.immersionText.vietnameseText} size="sm" />
-              </div>
-
-              <h3 className="text-base font-extrabold text-slate-100">{dense.immersionText.title}</h3>
-              <p className="text-sm text-amber-200/90 leading-relaxed font-sans bg-slate-900/90 border border-slate-800/80 p-4 rounded-xl">
-                {dense.immersionText.vietnameseText}
-              </p>
-              <p className="text-xs text-slate-400 italic bg-slate-950 p-3 rounded-lg border border-slate-800/80">
-                "{dense.immersionText.frenchTranslation}"
-              </p>
-            </div>
-          )}
-
           {/* SINGLE PROMINENT ACTION BUTTON TO PHASE 2 */}
           <button
             onClick={() => setSubStep(2)}
-            className="w-full py-4 px-6 bg-gradient-to-r from-rose-500 via-teal-500 to-emerald-500 hover:from-rose-400 hover:to-emerald-400 text-slate-950 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer transform hover:scale-[1.005] flex items-center justify-center space-x-2"
+            className="w-full py-4 px-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-rose-500 hover:from-emerald-400 hover:to-rose-400 text-slate-950 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer transform hover:scale-[1.005] flex items-center justify-center space-x-2 mt-4"
           >
-            <span>Passer à l'Évaluation & Pratique (Phase 2 : Exercices) ➔</span>
+            <span>Compris ! Passer à l'Évaluation & Pratique (Phase 2 : Exercices) ➔</span>
             <ArrowRight className="w-4 h-4 text-slate-950" />
           </button>
         </div>
