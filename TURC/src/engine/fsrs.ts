@@ -117,11 +117,11 @@ export function updateFSRSState(
     const retrievability = calculateRetrievability(elapsedDays, currentState.stability);
     const hardPenalty = rating === 2 ? 1 : 1.3;
     const factor = Math.exp(W[8]) * (11 - newD) * Math.pow(currentState.stability, -W[9]) * (Math.exp((1 - retrievability) * W[10]) - 1) * hardPenalty;
-    newS = Math.max(1.0, currentState.stability * (1 + factor));
+    newS = Math.min(36500, Math.max(1.0, currentState.stability * (1 + factor)));
   }
 
   // 3. Compute Next Review Date
-  const intervalDays = Math.max(1, Math.round(newS));
+  const intervalDays = Math.min(36500, Math.max(1, Math.round(newS)));
   const nextDate = new Date(currDate.getTime());
   nextDate.setUTCDate(nextDate.getUTCDate() + intervalDays);
   const nextReviewDateStr = formatDateString(nextDate);

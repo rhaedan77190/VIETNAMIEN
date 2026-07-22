@@ -132,11 +132,11 @@ export function updateFSRSState(
     const hardPenalty = rating === 2 ? 1.0 : 1.35;
     const factor = Math.exp(W[8]) * (11 - newD) * Math.pow(currentState.stability, -W[9]) * (Math.exp((1 - retrievability) * W[10]) - 1) * hardPenalty;
     const stabilityGrowth = Math.max(0.2, factor);
-    newS = Math.max(1.0, currentState.stability * (1 + stabilityGrowth));
+    newS = Math.min(36500, Math.max(1.0, currentState.stability * (1 + stabilityGrowth)));
   }
 
   // 3. Compute Next Review Date
-  const intervalDays = Math.max(1, Math.round(newS));
+  const intervalDays = Math.min(36500, Math.max(1, Math.round(newS)));
   const nextDate = new Date(currDate.getTime());
   nextDate.setDate(nextDate.getDate() + intervalDays);
   const nextReviewDateStr = nextDate.toISOString().split('T')[0];
