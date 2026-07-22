@@ -94,8 +94,8 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           <button
             type="button"
             data-testid="speed-btn-065"
-            onClick={(e) => handlePlay(e, 0.6)}
-            title={`Écouter en prononciation lente (0.65x / 0.6x): "${text}"`}
+            onClick={(e) => handlePlay(e, 0.65)}
+            title={`Écouter en prononciation lente (0.65x): "${text}"`}
             className={`px-1.5 py-0.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1 ${
               isPlaying && activeRate < 0.8
                 ? 'bg-amber-400 text-stone-950 font-black shadow-sm'

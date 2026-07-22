@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Volume2 } from 'lucide-react';
+import { AudioButton } from './AudioButton';
 
 interface VowelClass {
   name: string;
@@ -116,13 +117,7 @@ export const VowelHarmonyVisualizer: React.FC = () => {
             <div key={idx} className="bg-slate-900/90 border border-slate-800 p-3 rounded-xl space-y-1">
               <div className="flex items-center justify-between">
                 <span className="font-extrabold text-amber-300 font-mono">{ex.word}</span>
-                <button
-                  onClick={() => speakText(ex.suffixed)}
-                  className="p-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 transition-all cursor-pointer"
-                  title="Écouter la prononciation"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                </button>
+                <AudioButton text={ex.suffixed} size="sm" showSpeedToggles={false} label="" />
               </div>
               <p className="text-sm font-black text-slate-100">{ex.suffixed}</p>
               <p className="text-[11px] text-slate-400 italic">{ex.translation}</p>
@@ -159,12 +154,7 @@ export const VowelHarmonyVisualizer: React.FC = () => {
               <span className="text-slate-400">Locatif (-da/-de) : </span>
               <span className="font-extrabold text-teal-300">{suggestedLocative}</span>
             </div>
-            <button
-              onClick={() => speakText(suggestedPlural)}
-              className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded font-bold transition-all cursor-pointer"
-            >
-              🔊 Prononcer
-            </button>
+            <AudioButton text={suggestedPlural} size="sm" label="Prononcer" />
           </div>
         )}
       </div>

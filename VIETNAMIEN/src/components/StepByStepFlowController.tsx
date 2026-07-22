@@ -165,11 +165,13 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
 
       {/* PHASE 1: THE 4-TAB MASTERCLASS VIEW */}
       {subStep === 1 && (
-        <div className="bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in backdrop-blur-xl glass-card-glow">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800/80 pb-4 gap-3">
+        <div className="bg-slate-900/40 border border-slate-700/50 rounded-3xl p-6 sm:p-8 shadow-[0_0_40px_rgba(16,185,129,0.15)] space-y-6 animate-fade-in backdrop-blur-3xl relative overflow-hidden group">
+          {/* Neon Glow Background Effect */}
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800/80 pb-4 gap-3 relative z-10">
             <div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-3.5 py-1 rounded-full shadow-sm">
-                Phase 1 — Vue Masterclass 4-Onglets (Hanoï C2)
+              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-3.5 py-1 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                Phase 1 — Masterclass 4-Onglets (Hanoï C2) & Thành Ngữ
               </span>
               <h2 className="text-2xl font-black text-slate-100 mt-2">{dense?.title || 'Masterclass de Vietnamien du Nord (Hanoï)'}</h2>
               <p className="text-xs text-slate-400 mt-0.5">{dense?.subtitle || '6 Tons, Racine Hán-Việt, Fillers & Dual Glossing'}</p>
@@ -183,13 +185,13 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800">
             <button
               onClick={() => setActiveTab('grammar_visualizer')}
-              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
+              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer flex items-center justify-center space-x-1.5 ${
                 activeTab === 'grammar_visualizer'
-                  ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-lg font-extrabold scale-[1.02]'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                  ? 'bg-rose-950/80 border border-rose-500/60 text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.3)] font-extrabold scale-[1.03] transform'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/50 hover:scale-[1.01]'
               }`}
             >
-              <span>🎯 Tab 1: Grammaire & Visuels</span>
+              <span className="group-hover:animate-pulse">🎯 Tab 1: Grammaire & Visuels</span>
             </button>
 
             <button
@@ -339,8 +341,9 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
           {/* SINGLE PROMINENT ACTION BUTTON TO PHASE 2 */}
           <button
             onClick={() => setSubStep(2)}
-            className="w-full py-4 px-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-rose-500 hover:from-emerald-400 hover:to-rose-400 text-slate-950 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer transform hover:scale-[1.005] flex items-center justify-center space-x-2 mt-4"
+            className="w-full py-4 px-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-rose-500 hover:from-emerald-400 hover:to-rose-400 text-slate-950 font-black text-sm rounded-2xl shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all duration-300 cursor-pointer transform hover:scale-[1.01] hover:-translate-y-0.5 flex items-center justify-center space-x-2 mt-4 relative z-10 overflow-hidden group"
           >
+            <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
             <span>Compris ! Passer à l'Évaluation & Pratique (Phase 2 : Exercices) ➔</span>
             <ArrowRight className="w-4 h-4 text-slate-950" />
           </button>
@@ -377,8 +380,11 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
             <span className="text-slate-400 font-mono">Algorithme FSRS-5 Active</span>
           </div>
 
-          <div className="bg-slate-900/90 border border-emerald-900/60 rounded-3xl p-8 shadow-2xl space-y-6 text-center backdrop-blur-xl glass-card-glow">
-            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-emerald-950 via-teal-900 to-rose-950 border border-emerald-700/80 flex items-center justify-center text-3xl shadow-xl">
+          <div className="bg-slate-900/60 border border-emerald-500/30 rounded-3xl p-8 shadow-[0_0_40px_rgba(16,185,129,0.15)] space-y-6 text-center backdrop-blur-3xl relative overflow-hidden">
+            {/* Dopamine Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/10 blur-[80px] rounded-full pointer-events-none" />
+            
+            <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-emerald-900 via-teal-800 to-rose-900 border border-emerald-500/50 flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(16,185,129,0.3)] relative z-10 animate-bounce-slow">
               🧠
             </div>
             <h4 className="text-xl font-black text-slate-100">

@@ -130,6 +130,19 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           >
             ▶ 1.0x
           </button>
+
+          <button
+            type="button"
+            onClick={() => handlePlayRate(1.25)}
+            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+              currentRate === 1.25
+                ? 'bg-blue-500/20 border-blue-400 text-blue-300 font-extrabold shadow-sm'
+                : 'border-transparent text-slate-400 hover:text-blue-300 hover:bg-slate-900'
+            }`}
+            title="Vitesse accélérée (1.25x)"
+          >
+            🚀 1.25x
+          </button>
         </div>
       )}
     </div>

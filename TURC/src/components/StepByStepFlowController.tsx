@@ -136,12 +136,12 @@ export function StepByStepFlowController({
       </div>
 
       {/* 3D VISUAL DECK WRAPPER WITH PERSPECTIVE & DEPTH LAYERS */}
-      <div className="perspective-1000 w-full relative">
+      <div className="perspective-1200 w-full relative group">
         {/* Layer 3 Stacked Card (Backmost depth) */}
-        <div className="absolute inset-0 translate-y-4 scale-[0.95] bg-stone-950/50 border border-rose-900/30 rounded-3xl pointer-events-none transition-all duration-500 blur-[0.8px]" />
+        <div className="absolute inset-0 translate-y-5 scale-[0.93] bg-stone-950/40 border border-rose-900/20 rounded-3xl pointer-events-none transition-all duration-700 blur-[1px] group-hover:translate-y-6 group-hover:scale-[0.94]" />
         
         {/* Layer 2 Stacked Card (Middle depth) */}
-        <div className="absolute inset-0 translate-y-2 scale-[0.98] bg-stone-900/70 border border-amber-500/20 rounded-3xl pointer-events-none transition-all duration-500 blur-[0.4px]" />
+        <div className="absolute inset-0 translate-y-2.5 scale-[0.97] bg-stone-900/60 border border-amber-500/10 rounded-3xl pointer-events-none transition-all duration-700 blur-[0.5px] group-hover:translate-y-3 group-hover:scale-[0.98]" />
 
         {/* Layer 1 Main Card (Front Active 3D Card) */}
         <div className="relative z-10">
@@ -150,19 +150,21 @@ export function StepByStepFlowController({
             <div
               id="teaching-concept-view"
               data-testid="teaching-concept-view"
-              className="glass-panel-sultan glass-card-glow-sultan rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl animate-fade-in border-glow-sultan deck-card-main transform-style-3d"
+              className="bg-stone-950/60 backdrop-blur-2xl rounded-3xl p-6 md:p-8 space-y-6 shadow-[0_0_40px_rgba(251,191,36,0.1)] border border-amber-500/20 animate-fade-in deck-card-main transform-style-3d relative overflow-hidden"
             >
+              {/* Dopamine ambient glow */}
+              <div className="absolute -top-32 -right-32 w-64 h-64 bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
               {/* Header Banner */}
-              <div className="flex flex-wrap items-center justify-between border-b border-rose-900/60 pb-5 gap-3">
+              <div className="flex flex-wrap items-center justify-between border-b border-rose-900/60 pb-5 gap-3 relative z-10">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 bg-rose-950 border border-amber-500/50 px-3.5 py-1 rounded-full inline-block shadow-sm">
-                    Phase 1 — Masterclass Enseignement & Immersion Sultan
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 bg-rose-950/80 border border-amber-500/50 px-3.5 py-1 rounded-full inline-block shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+                    Phase 1 — Masterclass Sultan & Deyimler (Idiomes)
                   </span>
-                  <h2 className="text-2xl font-black text-amber-100 mt-2 font-heading tracking-tight">
+                  <h2 className="text-2xl font-black text-amber-100 mt-2 font-heading tracking-tight drop-shadow-md">
                     {dense?.title || 'Masterclass de Langue Turque'}
                   </h2>
                   <p className="text-xs text-stone-300 mt-0.5 font-medium">
-                    {dense?.subtitle || '15-20 Mots, Grammaire Complexe & Dialogue Immertif Sultan'}
+                    {dense?.subtitle || 'Mots Zipf, Grammaire Complexe & Expressions Idiomatiques'}
                   </p>
                 </div>
                 <span className="text-xs text-amber-300 font-mono px-3.5 py-1.5 bg-amber-950/80 rounded-xl border border-amber-500/50 shadow-inner">
@@ -450,10 +452,11 @@ export function StepByStepFlowController({
                 id="start-exercises-btn"
                 data-testid="start-exercises-btn"
                 onClick={() => setSubStep(2)}
-                className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 via-amber-600 to-amber-500 hover:from-rose-800 hover:to-amber-400 text-stone-950 font-black text-sm rounded-2xl shadow-xl transition-all cursor-pointer transform hover:scale-[1.01] flex items-center justify-center space-x-2 border border-amber-400/40 mt-4"
+                className="w-full py-4 px-6 bg-gradient-to-r from-rose-900 via-amber-600 to-amber-500 hover:from-rose-800 hover:to-amber-400 text-stone-950 font-black text-sm rounded-2xl shadow-[0_0_30px_rgba(251,191,36,0.3)] transition-all duration-300 cursor-pointer transform hover:scale-[1.01] hover:-translate-y-1 flex items-center justify-center space-x-2 border border-amber-400/40 mt-4 relative overflow-hidden group"
               >
-                <span>Compris ! Passer à l'Évaluation & Pratique (Phase 2 : Exercices)</span>
-                <ChevronRight className="w-4 h-4 stroke-[3]" />
+                <div className="absolute inset-0 bg-white/20 -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
+                <span className="relative z-10">Compris ! Passer à l'Évaluation & Pratique (Phase 2 : Exercices)</span>
+                <ChevronRight className="w-4 h-4 stroke-[3] relative z-10 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           )}
