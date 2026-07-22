@@ -1,0 +1,255 @@
+[
+  {
+    "id": "lesson-a2-1",
+    "level": "A2",
+    "title": "Classificateurs Noun & Gastronomie de Hanoï",
+    "description": "Maîtrisez les 9 classificateurs essentiels (cái, con, quả, bát, cốc, chiếc, tờ, bức, ngôi) pour commander et acheter à Hanoï.",
+    "vocabulary": [
+      {
+        "id": "v-a2-1",
+        "word": "Phở",
+        "translation": "Soupe de nouilles traditionnelle de Hanoï",
+        "cefrLevel": "A2",
+        "partOfSpeech": "noun",
+        "tone": "hoi",
+        "phoneticsHint": "[fəː˧˩˧]",
+        "classifier": "bát",
+        "hanoiDialectNote": "À Hanoï, le Phở bò (bœuf) se sert avec des bâtonnets de pâte friture (Quẩy).",
+        "exampleSentence": {
+          "vietnamese": "Cho em một bát phở bò tái ạ!",
+          "french": "Donnez-moi un bol de phở au bœuf saignant s'il vous plaît !"
+        },
+        "mnemonic": "💡 Le classificateur pour un bol de soupe est 'bát'.",
+        "pitfalls": ["⚠️ Ne dites pas 'một phở', il faut le classificateur 'một bát phở'."]
+      },
+      {
+        "id": "v-a2-2",
+        "word": "Cà phê trứng",
+        "translation": "Café à l'œuf (Spécialité d'Hanoï)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "classifier": "cốc",
+        "phoneticsHint": "[kaː˨˩ fe˧ tɕɨŋ˧˥]",
+        "hanoiDialectNote": "Inventé au café Giảng à Hanoï. Se dit 'một cốc cà phê trứng'.",
+        "exampleSentence": {
+          "vietnamese": "Anh ơi, cho em một cốc cà phê trứng nóng!",
+          "french": "Monsieur, donnez-moi un café à l'œuf chaud s'il vous plaît !"
+        },
+        "mnemonic": "💡 'cốc' est le classificateur pour un verre ou une tasse à Hanoï.",
+        "pitfalls": ["⚠️ Dans le Sud on dit 'ly', mais à Hanoï on utilise toujours 'cốc'."]
+      },
+      {
+        "id": "v-a2-3",
+        "word": "Cái",
+        "translation": "Classificateur pour objets inanimés",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "sac",
+        "phoneticsHint": "[kaːj˥]",
+        "exampleSentence": {
+          "vietnamese": "Một cái bàn gỗ",
+          "french": "Une table en bois"
+        }
+      },
+      {
+        "id": "v-a2-4",
+        "word": "Con",
+        "translation": "Classificateur animaux et objets animés",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "ngang",
+        "phoneticsHint": "[kɔn˧]",
+        "exampleSentence": {
+          "vietnamese": "Một con mèo trắng",
+          "french": "Un chat blanc"
+        }
+      },
+      {
+        "id": "v-a2-5",
+        "word": "Quả",
+        "translation": "Classificateur fruits et objets sphériques (Nord)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "hoi",
+        "phoneticsHint": "[kwaː˧˩˧]",
+        "exampleSentence": {
+          "vietnamese": "Một quả bưởi ngọt",
+          "french": "Un pamplemousse doux"
+        }
+      },
+      {
+        "id": "v-a2-6",
+        "word": "Bát",
+        "translation": "Classificateur bol de nourriture (Nord)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "sac",
+        "phoneticsHint": "[baːt˥]",
+        "exampleSentence": {
+          "vietnamese": "Một bát bún chả",
+          "french": "Un bol de bún chả"
+        }
+      },
+      {
+        "id": "v-a2-7",
+        "word": "Cốc",
+        "translation": "Classificateur verre de boisson (Nord)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "sac",
+        "phoneticsHint": "[kawkt˥]",
+        "exampleSentence": {
+          "vietnamese": "Một cốc trà đá",
+          "french": "Un verre de thé glacé"
+        }
+      },
+      {
+        "id": "v-a2-8",
+        "word": "Chiếc",
+        "translation": "Classificateur véhicules et objets d'une paire",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "sac",
+        "phoneticsHint": "[tɕiək˥]",
+        "exampleSentence": {
+          "vietnamese": "Một chiếc xe máy",
+          "french": "Une moto"
+        }
+      },
+      {
+        "id": "v-a2-9",
+        "word": "Tờ",
+        "translation": "Classificateur feuilles et papiers",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "huyen",
+        "phoneticsHint": "[təː˨˩]",
+        "exampleSentence": {
+          "vietnamese": "Một tờ báo Hà Nội",
+          "french": "Un journal de Hanoï"
+        }
+      },
+      {
+        "id": "v-a2-10",
+        "word": "Bức",
+        "translation": "Classificateur tableaux, murs et photos",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "sac",
+        "phoneticsHint": "[bɨk˥]",
+        "exampleSentence": {
+          "vietnamese": "Một bức tranh đẹp",
+          "french": "Un beau tableau"
+        }
+      },
+      {
+        "id": "v-a2-11",
+        "word": "Ngôi",
+        "translation": "Classificateur édifices et maisons",
+        "cefrLevel": "A2",
+        "partOfSpeech": "classifier",
+        "tone": "ngang",
+        "phoneticsHint": "[ŋoj˧]",
+        "exampleSentence": {
+          "vietnamese": "Một ngôi nhà cổ",
+          "french": "Une maison ancienne"
+        }
+      },
+      {
+        "id": "v-a2-12",
+        "word": "Trà đá",
+        "translation": "Thé glacé (Incontournable à Hanoï)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "classifier": "cốc",
+        "exampleSentence": {
+          "vietnamese": "Bác ơi, cho cháu một cốc trà đá ạ!",
+          "french": "Oncle/Tante, donnez-moi un verre de thé glacé s'il vous plaît !"
+        }
+      },
+      {
+        "id": "v-a2-13",
+        "word": "Bún chả",
+        "translation": "Nouilles au porc grillé d'Hanoï",
+        "cefrLevel": "A2",
+        "partOfSpeech": "noun",
+        "tone": "hoi",
+        "classifier": "bát",
+        "exampleSentence": {
+          "vietnamese": "Bún chả Hà Nội rất ngon!",
+          "french": "Le bún chả de Hanoï est très délicieux !"
+        }
+      },
+      {
+        "id": "v-a2-14",
+        "word": "Bao nhiêu",
+        "translation": "Combien",
+        "cefrLevel": "A2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Cốc cà phê này bao nhiêu tiền ạ?",
+          "french": "Combien coûte ce verre de café s'il vous plaît ?"
+        }
+      },
+      {
+        "id": "v-a2-15",
+        "word": "Ngon",
+        "translation": "Délicieux",
+        "cefrLevel": "A2",
+        "partOfSpeech": "adjective",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Phở bò này ngon quá!",
+          "french": "Ce phở au bœuf est tellement délicieux !"
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g-a2-1",
+        "title": "Les Classificateurs Objets ('Cái', 'Bát', 'Cốc', 'Quả', 'Chiếc', 'Tờ', 'Bức', 'Ngôi')",
+        "cefrLevel": "A2",
+        "explanation": "En vietnamien, les noms ne se comptent jamais directement. On doit interposer un classificateur spécifiant la forme, l'espèce ou le récipient.",
+        "patternFormula": "[Nombre] + [Classificateur] + [Nom] (+ [Adjectif])",
+        "hanoiUsageNote": "'Bát' (bol), 'Cốc' (verre) et 'Quả' (fruit/sphère) sont le vocabulaire fondamental du parler du Nord.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Một bát phở và hai cốc trà đá.",
+            "french": "Un bol de phở et deux verres de thé glacé."
+          }
+        ],
+        "mnemonic": "💡 N'oubliez jamais d'insérer le classificateur entre le nombre et le nom.",
+        "pitfalls": ["⚠️ Dites 'Một cốc cà phê' et jamais 'Một cà phê'."]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-a2-1",
+        "type": "classifier_builder",
+        "prompt": "Choisissez le bon classificateur pour commander un bol de phở à Hanoï :",
+        "targetAnswer": "bát",
+        "classifierChoices": ["bát", "cái", "con", "cốc"],
+        "explanation": "'bát' est le classificateur spécifique pour un bol de soupe."
+      },
+      {
+        "id": "ex-a2-2",
+        "type": "classifier_builder",
+        "prompt": "Quel classificateur s'utilise pour une moto (xe máy) ?",
+        "targetAnswer": "chiếc",
+        "classifierChoices": ["chiếc", "quả", "tờ", "ngôi"],
+        "explanation": "'chiếc' s'emploie pour les véhicules."
+      },
+      {
+        "id": "ex-a2-3",
+        "type": "sentence_ordering",
+        "prompt": "Reconstituez la phrase : 'Un verre de café à l'œuf chaud s'il vous plaît'.",
+        "targetAnswer": "Một cốc cà phê trứng nóng ạ",
+        "tokensForOrdering": ["ạ", "Một", "nóng", "cốc", "cà phê trứng"],
+        "explanation": "Formule : Nombre (Một) + Classificateur (cốc) + Nom (cà phê trứng) + Adjectif (nóng) + Particule (ạ)."
+      }
+    ]
+  }
+]

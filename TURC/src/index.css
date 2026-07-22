@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Outfit', 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0c0a09;
+    color: #fcf5e5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 15% 15%, rgba(136, 19, 55, 0.25) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(217, 119, 6, 0.20) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(159, 18, 57, 0.15) 0%, transparent 60%),
+      radial-gradient(circle at 50% 0%, rgba(28, 25, 23, 0.95) 0%, rgba(12, 10, 9, 1) 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Glassmorphism Sultan Crimson & Iznik Gold Design Tokens */
+.glass-panel-sultan {
+  background: rgba(28, 25, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(136, 19, 55, 0.35), inset 0 0 15px rgba(251, 191, 36, 0.05);
+}
+
+.glass-card-glow-sultan {
+  position: relative;
+}
+
+.glass-card-glow-sultan::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(136, 19, 55, 0.7), rgba(251, 191, 36, 0.7), rgba(2, 132, 199, 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glowing Border Tokens */
+.border-glow-sultan {
+  border-color: rgba(136, 19, 55, 0.6);
+  box-shadow: 0 0 15px rgba(136, 19, 55, 0.4), inset 0 0 15px rgba(136, 19, 55, 0.15);
+}
+
+.border-glow-iznik {
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.35), inset 0 0 10px rgba(251, 191, 36, 0.12);
+}
+
+.border-glow-iznik-blue {
+  border-color: rgba(2, 132, 199, 0.5);
+  box-shadow: 0 0 15px rgba(2, 132, 199, 0.35), inset 0 0 10px rgba(2, 132, 199, 0.12);
+}
+
+/* Flame Micro-Animation */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.8));
+  }
+  25% {
+    transform: scale(1.12) rotate(-3deg);
+    filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.9));
+  }
+  50% {
+    transform: scale(0.98) rotate(2deg);
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.85));
+  }
+  75% {
+    transform: scale(1.15) rotate(-1deg);
+    filter: drop-shadow(0 0 16px rgba(251, 146, 60, 1));
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 2.2s infinite ease-in-out;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Visual Deck Perspective Tokens */
+.perspective-1000 {
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.deck-layer-base {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.deck-card-main {
+  transform: translateZ(0px) rotateX(0deg);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.deck-card-main:hover {
+  transform: translateZ(12px) rotateX(1deg) rotateY(-0.5deg);
+  box-shadow: 0 20px 40px -10px rgba(136, 19, 55, 0.5), 0 0 25px rgba(251, 191, 36, 0.3);
+}
+
+/* Audio Wave Equalizer Keyframes */
+@keyframes eqBarPulse {
+  0%, 100% {
+    height: 4px;
+    opacity: 0.6;
+  }
+  50% {
+    height: 16px;
+    opacity: 1;
+  }
+}
+
+.animate-eq-bar-1 { animation: eqBarPulse 0.55s ease-in-out infinite; }
+.animate-eq-bar-2 { animation: eqBarPulse 0.75s ease-in-out infinite 0.15s; }
+.animate-eq-bar-3 { animation: eqBarPulse 0.45s ease-in-out infinite 0.3s; }
+.animate-eq-bar-4 { animation: eqBarPulse 0.65s ease-in-out infinite 0.1s; }
+
+/* Custom Iznik Gold & Sultan Crimson Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(12, 10, 9, 0.95);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(136, 19, 55, 0.85) 0%, rgba(251, 191, 36, 0.85) 50%, rgba(2, 132, 199, 0.85) 100%);
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(225, 29, 72, 1) 0%, rgba(251, 191, 36, 1) 50%, rgba(56, 189, 248, 1) 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+}

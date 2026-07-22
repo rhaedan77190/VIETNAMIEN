@@ -1,0 +1,232 @@
+[
+  {
+    "id": "lesson-b2-1",
+    "level": "B2",
+    "title": "Subordination Complexifiée, Architecture & Discours d'Affaires à Hanoï",
+    "description": "Apprenez les connecteurs logiques tuy nhiên, mặc dù... nhưng... et le vocabulaire d'affaires et d'architecture d'Hanoï.",
+    "vocabulary": [
+      {
+        "id": "v-b2-1",
+        "word": "Tuy nhiên",
+        "translation": "Cependant / Toutefois",
+        "cefrLevel": "B2",
+        "partOfSpeech": "conjunction",
+        "tone": "ngang",
+        "phoneticsHint": "[twi˧ ɲiən˧]",
+        "exampleSentence": {
+          "vietnamese": "Thời tiết Hà Nội rất đẹp, tuy nhiên trời hơi lạnh.",
+          "french": "Le temps à Hanoï est très beau, cependant il fait un peu frais."
+        },
+        "mnemonic": "💡 Utilisé au début de la proposition concessive formelle.",
+        "pitfalls": ["⚠️ Ne confondez pas avec 'nhưng' qui est plus informel."]
+      },
+      {
+        "id": "v-b2-2",
+        "word": "Mặc dù",
+        "translation": "Bien que / Quoique",
+        "cefrLevel": "B2",
+        "partOfSpeech": "conjunction",
+        "tone": "nang",
+        "phoneticsHint": "[mak˧˨ʔ zu˨˩]",
+        "hanoiDialectNote": "'dù' se prononce avec le son /z/ initial à Hanoï : [zu].",
+        "exampleSentence": {
+          "vietnamese": "Mặc dù trời mưa, nhưng anh Nam vẫn đi ăn phở.",
+          "french": "Bien qu'il pleuve, M. Nam va quand même manger un phở."
+        }
+      },
+      {
+        "id": "v-b2-3",
+        "word": "Bởi vì",
+        "translation": "Parce que / En raison de",
+        "cefrLevel": "B2",
+        "partOfSpeech": "conjunction",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Bởi vì xe hỏng nên em đến muộn ạ.",
+          "french": "Parce que la voiture était en panne, je suis arrivé en retard."
+        }
+      },
+      {
+        "id": "v-b2-4",
+        "word": "Do đó",
+        "translation": "Par conséquent / C'est pourquoi",
+        "cefrLevel": "B2",
+        "partOfSpeech": "conjunction",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Dự án này rất quan trọng, do đó chúng ta cần làm việc cẩn thận.",
+          "french": "Ce projet est très important, par conséquent nous devons travailler soigneusement."
+        }
+      },
+      {
+        "id": "v-b2-5",
+        "word": "Nhà ống",
+        "translation": "Maison-tube (Architecture emblématique d'Hanoï)",
+        "cefrLevel": "B2",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "classifier": "ngôi",
+        "exampleSentence": {
+          "vietnamese": "Nhà ống là nét kiến trúc độc đáo của Phố Cổ Hà Nội.",
+          "french": "La maison-tube est un trait architectural unique du Vieux Quartier de Hanoï."
+        }
+      },
+      {
+        "id": "v-b2-6",
+        "word": "Kiến trúc",
+        "translation": "Architecture",
+        "cefrLevel": "B2",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Kiến trúc Pháp cổ tại Hà Nội rất quyến rũ.",
+          "french": "L'architecture française ancienne à Hanoï est très charmante."
+        }
+      },
+      {
+        "id": "v-b2-7",
+        "word": "Hợp tác",
+        "translation": "Coopérer / Partenariat",
+        "cefrLevel": "B2",
+        "partOfSpeech": "verb",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Chúng tôi muốn hợp tác lâu dài với công ty anh.",
+          "french": "Nous souhaitons coopérer à long terme avec votre entreprise."
+        }
+      },
+      {
+        "id": "v-b2-8",
+        "word": "Phát triển",
+        "translation": "Développer / Développement",
+        "cefrLevel": "B2",
+        "partOfSpeech": "verb",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hà Nội đang phát triển rất nhanh chóng.",
+          "french": "Hanoï se développe très rapidement."
+        }
+      },
+      {
+        "id": "v-b2-9",
+        "word": "Dự án",
+        "translation": "Projet / Programme",
+        "cefrLevel": "B2",
+        "partOfSpeech": "noun",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Dự án mới sẽ được khởi công vào tháng sau.",
+          "french": "Le nouveau projet débutera le mois prochain."
+        }
+      },
+      {
+        "id": "v-b2-10",
+        "word": "Bảo tồn",
+        "translation": "Conserver / Préserver",
+        "cefrLevel": "B2",
+        "partOfSpeech": "verb",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Việc bảo tồn di sản văn hóa Hà Nội là rất cấp thiết.",
+          "french": "La préservation du patrimoine culturel d'Hanoï est très urgente."
+        }
+      },
+      {
+        "id": "v-b2-11",
+        "word": "Cổ kính",
+        "translation": "Vénérable / Antique",
+        "cefrLevel": "B2",
+        "partOfSpeech": "adjective",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Ngôi chùa cổ kính nằm yên bình bên hồ.",
+          "french": "La vénérable pagode repose paisiblement au bord du lac."
+        }
+      },
+      {
+        "id": "v-b2-12",
+        "word": "Độc đáo",
+        "translation": "Unique / Original",
+        "cefrLevel": "B2",
+        "partOfSpeech": "adjective",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Món cà phê trứng có hương vị rất độc đáo.",
+          "french": "Le café à l'œuf possède une saveur très unique."
+        }
+      },
+      {
+        "id": "v-b2-13",
+        "word": "Thủ đô",
+        "translation": "Capitale",
+        "cefrLevel": "B2",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Hà Nội là thủ đô nghìn năm văn hiến.",
+          "french": "Hanoï est la capitale au patrimoine lettré millénaire."
+        }
+      },
+      {
+        "id": "v-b2-14",
+        "word": "Đàm phán",
+        "translation": "Négocier / Négociation",
+        "cefrLevel": "B2",
+        "partOfSpeech": "verb",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Hai bên đang đàm phán hợp đồng kinh tế.",
+          "french": "Les deux parties sont en train de négocier le contrat économique."
+        }
+      },
+      {
+        "id": "v-b2-15",
+        "word": "Thành công",
+        "translation": "Succès / Réussir",
+        "cefrLevel": "B2",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Chúc cuộc hội thảo thành công tốt đẹp!",
+          "french": "Nous vous souhaitons un grand succès pour ce séminaire !"
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g-b2-1",
+        "title": "La Structure Concessive 'Mặc dù... nhưng...'",
+        "cefrLevel": "B2",
+        "explanation": "Permet d'exprimer 'Bien que / Quoique... cependant...' dans un registre soutenu.",
+        "patternFormula": "Mặc dù + [Proposition Concessive], nhưng + [Proposition Principale]",
+        "hanoiUsageNote": "Fortement recommandé dans la rhétorique professionnelle d'Hanoï.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Mặc dù dự án khó khăn, nhưng chúng tôi vẫn quyết tâm hoàn thành.",
+            "french": "Bien que le projet soit difficile, nous sommes déterminés à l'achever."
+          }
+        ],
+        "mnemonic": "💡 Exprime le contraste élégant entre l'obstacle et la résolution.",
+        "pitfalls": ["⚠️ N'oubliez pas d'employer 'nhưng' dans la seconde proposition."]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-b2-1",
+        "type": "multiple_choice",
+        "prompt": "Quel mot signifie 'Cependant / Toutefois' dans un registre soutenu à Hanoï ?",
+        "targetAnswer": "Tuy nhiên",
+        "options": ["Tuy nhiên", "Vì vậy", "Cho nên", "Bởi vì"],
+        "explanation": "'Tuy nhiên' est le connecteur de concession formelle."
+      },
+      {
+        "id": "ex-b2-2",
+        "type": "sentence_ordering",
+        "prompt": "Reconstituez la phrase : 'Bien qu'il pleuve, il va manger un phở'.",
+        "targetAnswer": "Mặc dù trời mưa nhưng anh vẫn đi ăn phở",
+        "tokensForOrdering": ["ăn phở", "Mặc dù", "trời mưa", "nhưng", "anh vẫn đi"],
+        "explanation": "Formule : Mặc dù... nhưng..."
+      }
+    ]
+  }
+]

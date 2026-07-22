@@ -1,0 +1,237 @@
+[
+  {
+    "id": "lesson-b1-1",
+    "level": "B1",
+    "title": "Nuances Temporelles & Orientation dans Hanoï (Đã, Đang, Sẽ, Chưa)",
+    "description": "Maîtrisez les aspects temporels et la négation nuancée không/chưa ainsi que les orientations spatiales dans le Vieux Quartier d'Hanoï.",
+    "vocabulary": [
+      {
+        "id": "v-b1-1",
+        "word": "Chưa",
+        "translation": "Pas encore (Négation temporelle ouverte)",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adverb",
+        "tone": "ngang",
+        "phoneticsHint": "[tɕɨə˧]",
+        "hanoiDialectNote": "À Hanoï, répondre 'Chưa' sous-entend qu'on a l'intention d'accomplir l'action plus tard.",
+        "exampleSentence": {
+          "vietnamese": "Anh đã ăn cơm chưa? - Em chưa ăn ạ.",
+          "french": "As-tu déjà mangé ? - Je n'ai pas encore mangé (monsieur)."
+        },
+        "mnemonic": "💡 'Chưa' laisse la porte ouverte au futur.",
+        "pitfalls": ["⚠️ Ne répondez pas 'Không' si vous comptez le faire bientôt, dites 'Chưa ạ'."]
+      },
+      {
+        "id": "v-b1-2",
+        "word": "Đã",
+        "translation": "Déjà / Marqueur du passé",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adverb",
+        "tone": "nga",
+        "phoneticsHint": "[ɗaː˧˥ʔ]",
+        "hanoiDialectNote": "Ton Ngã avec rupture glottale nette à Hanoï.",
+        "exampleSentence": {
+          "vietnamese": "Em đã đi đến hồ Hoàn Kiếm rồi ạ.",
+          "french": "Je suis déjà allé au lac Hoàn Kiếm."
+        }
+      },
+      {
+        "id": "v-b1-3",
+        "word": "Đang",
+        "translation": "En train de (Présent continu)",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adverb",
+        "tone": "ngang",
+        "phoneticsHint": "[ɗaːŋ˧]",
+        "exampleSentence": {
+          "vietnamese": "Anh Nam đang uống cà phê trứng.",
+          "french": "M. Nam est en train de boire un café à l'œuf."
+        }
+      },
+      {
+        "id": "v-b1-4",
+        "word": "Sẽ",
+        "translation": "Marqueur du futur (Fera / Ira)",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adverb",
+        "tone": "nga",
+        "phoneticsHint": "[sɛː˧˥ʔ]",
+        "exampleSentence": {
+          "vietnamese": "Ngày mai em sẽ đi Văn Miếu ạ.",
+          "french": "Demain j'irai au Temple de la Littérature."
+        }
+      },
+      {
+        "id": "v-b1-5",
+        "word": "Vừa",
+        "translation": "Venir tout juste de",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adverb",
+        "tone": "huyen",
+        "phoneticsHint": "[vɨə˨˩]",
+        "exampleSentence": {
+          "vietnamese": "Em vừa mới đến Hà Nội hôm qua ạ.",
+          "french": "Je viens tout juste d'arriver à Hanoï hier."
+        }
+      },
+      {
+        "id": "v-b1-6",
+        "word": "Rẽ trái",
+        "translation": "Tourner à gauche",
+        "cefrLevel": "B1",
+        "partOfSpeech": "verb",
+        "tone": "hoi",
+        "phoneticsHint": "[rɛ˧˩˧ tʂaːj˥]",
+        "hanoiDialectNote": "À Hanoï 'rẽ' porte le son /z/ initial : [zɛ].",
+        "exampleSentence": {
+          "vietnamese": "Chú rẽ trái ở ngã tư này ạ.",
+          "french": "Tournez à gauche à ce carrefour (oncle/monsieur)."
+        }
+      },
+      {
+        "id": "v-b1-7",
+        "word": "Rẽ phải",
+        "translation": "Tourner à droite",
+        "cefrLevel": "B1",
+        "partOfSpeech": "verb",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Đến chợ Đồng Xuân thì rẽ phải ạ.",
+          "french": "Arrivé au marché Đồng Xuân, tournez à droite."
+        }
+      },
+      {
+        "id": "v-b1-8",
+        "word": "Đi thẳng",
+        "translation": "Aller tout droit",
+        "cefrLevel": "B1",
+        "partOfSpeech": "verb",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Bác cứ đi thẳng khoảng 100 mét ạ.",
+          "french": "Continuez tout droit environ 100 mètres."
+        }
+      },
+      {
+        "id": "v-b1-9",
+        "word": "Hồ Hoàn Kiếm",
+        "translation": "Lac de l'Épée Restituée",
+        "cefrLevel": "B1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Hồ Hoàn Kiếm là trái tim của Hà Nội.",
+          "french": "Le lac Hoàn Kiếm est le cœur de Hanoï."
+        }
+      },
+      {
+        "id": "v-b1-10",
+        "word": "Văn Miếu",
+        "translation": "Temple de la Littérature",
+        "cefrLevel": "B1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Văn Miếu Quốc Tử Giám rất cổ kính.",
+          "french": "Le Temple de la Littérature est très ancien."
+        }
+      },
+      {
+        "id": "v-b1-11",
+        "word": "Hỏi đường",
+        "translation": "Demander son chemin",
+        "cefrLevel": "B1",
+        "partOfSpeech": "verb",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Cho cháu hỏi đường ạ!",
+          "french": "Permettez-moi de demander mon chemin s'il vous plaît !"
+        }
+      },
+      {
+        "id": "v-b1-12",
+        "word": "Bao xa",
+        "translation": "À quelle distance / Combien de kilomètres",
+        "cefrLevel": "B1",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Từ đây đến Phố Cổ bao xa ạ?",
+          "french": "À quelle distance d'ici se trouve le Vieux Quartier ?"
+        }
+      },
+      {
+        "id": "v-b1-13",
+        "word": "Gần",
+        "translation": "Près / Proche",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adjective",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Nhà tôi rất gần hồ.",
+          "french": "Ma maison est très près du lac."
+        }
+      },
+      {
+        "id": "v-b1-14",
+        "word": "Xa",
+        "translation": "Loin",
+        "cefrLevel": "B1",
+        "partOfSpeech": "adjective",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Sân bay Nội Bài hơi xa ạ.",
+          "french": "L'aéroport de Nội Bài est un peu loin."
+        }
+      },
+      {
+        "id": "v-b1-15",
+        "word": "Cốm",
+        "translation": "Riz vert jeune pilé (Spécialité d'Hanoï)",
+        "cefrLevel": "B1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Cốm làng Vòng thơm mùi lá sen.",
+          "french": "Le cốm du village de Vòng a le parfum des feuilles de lotus."
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g-b1-1",
+        "title": "La Différence Nuancée entre 'Không' et 'Chưa'",
+        "cefrLevel": "B1",
+        "explanation": "'Không' exprime une négation catégorique ou définitive, tandis que 'Chưa' indique que l'action n'est pas encore accomplie à ce jour mais aura lieu dans le futur.",
+        "patternFormula": "[Pronom] + chưa + [Verbe] + ạ",
+        "hanoiUsageNote": "À Hanoï, répondre 'Em chưa ăn ạ' est beaucoup plus courtois que 'Em không ăn'.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Em chưa đi Hà Nội.",
+            "french": "Je n'ai pas encore été à Hanoï (mais j'y irai)."
+          }
+        ],
+        "mnemonic": "💡 'Chưa' préserve l'harmonie et la politesse de la conversation.",
+        "pitfalls": ["⚠️ Attention à la structure interrogative : [Verbe] + chưa ạ?"]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-b1-1",
+        "type": "fill_in_the_blank",
+        "prompt": "Complétez la phrase pour dire 'Je n'ai PAS ENCORE mangé' : Em _____ ăn ạ.",
+        "targetAnswer": "chưa",
+        "options": ["chưa", "không", "đã", "sẽ"],
+        "explanation": "'chưa' exprime la négation temporelle ouverte."
+      },
+      {
+        "id": "ex-b1-2",
+        "type": "multiple_choice",
+        "prompt": "Quelle expression signifie 'Tourner à gauche' en demandant son chemin à Hanoï ?",
+        "targetAnswer": "Rẽ trái",
+        "options": ["Rẽ trái", "Rẽ phải", "Đi thẳng", "Dừng lại"],
+        "explanation": "'Rẽ trái' signifie tourner à gauche."
+      }
+    ]
+  }
+]

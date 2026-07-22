@@ -1,0 +1,234 @@
+[
+  {
+    "id": "lesson-c2-1",
+    "level": "C2",
+    "title": "Maîtrise Bilingue C2, Thành Ngữ (Proverbes à 4 Mots) & Subtilités Dialectales",
+    "description": "Niveau bilingue fluide C2 : proverbes anciens (Thành ngữ), poésie d'Hanoï et maîtrise des ruptures glottales.",
+    "vocabulary": [
+      {
+        "id": "v-c2-1",
+        "word": "Nét đẹp nghìn năm văn hiến",
+        "translation": "La beauté millénaire de la tradition lettrée (Éloge d'Hanoï)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "phoneticsHint": "[nɛt˥ ɗɛp˧˨ʔ ŋin˨˩ nam˧ van˧ hiən˥]",
+        "exampleSentence": {
+          "vietnamese": "Hà Nội nổi tiếng với nét đẹp nghìn năm văn hiến.",
+          "french": "Hanoï est célèbre pour la beauté de sa tradition lettrée millénaire."
+        },
+        "mnemonic": "💡 Formule poétique consacrée célébrant Hanoï.",
+        "pitfalls": ["⚠️ Réservé aux discours littéraires et officiels."]
+      },
+      {
+        "id": "v-c2-2",
+        "word": "Ăn quả nhớ kẻ trồng cây",
+        "translation": "Quand on mange le fruit, on se souvient de celui qui a planté l'arbre",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Đó là đạo lý ăn quả nhớ kẻ trồng cây của người Việt.",
+          "french": "C'est la morale de gratitude envers les ancêtres chez les Vietnamiens."
+        }
+      },
+      {
+        "id": "v-c2-3",
+        "word": "Uống nước nhớ nguồn",
+        "translation": "En buvant l'eau, souviens-toi de la source",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Truyền thống uống nước nhớ nguồn được lưu giữ qua nhiều thế hệ.",
+          "french": "La tradition d'exprimer sa reconnaissance est préservée à travers les générations."
+        }
+      },
+      {
+        "id": "v-c2-4",
+        "word": "Người Tràng An",
+        "translation": "Habitant raffiné de Hanoï",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Phong thái nhẹ nhàng của người Tràng An.",
+          "french": "L'allure empreinte de douceur de l'habitant de Hanoï."
+        }
+      },
+      {
+        "id": "v-c2-5",
+        "word": "Thành ngữ",
+        "translation": "Expression idiomatique (généralement à 4 caractères)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "nga",
+        "exampleSentence": {
+          "vietnamese": "Sử dụng thành ngữ giúp câu văn thêm phong phú.",
+          "french": "L'usage d'idiomes enrichit l'expression littéraire."
+        }
+      },
+      {
+        "id": "v-c2-6",
+        "word": "Khép thanh môn",
+        "translation": "Fermeture glottale / Occlusion des cordes vocales",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Tiếng khép thanh môn tạo nên sắc thái thanh Ngã ở Hà Nội.",
+          "french": "La fermeture glottale crée la nuance exacte du ton Ngã à Hanoï."
+        }
+      },
+      {
+        "id": "v-c2-7",
+        "word": "Âm gió",
+        "translation": "Chuchotement / Glottalisation finale",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Sự kết hợp giữa âm gió và thanh Nặng.",
+          "french": "La combinaison du coup de glotte et du ton Nặng."
+        }
+      },
+      {
+        "id": "v-c2-8",
+        "word": "Sắc thái",
+        "translation": "Nuance / Subtilité sémantique",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hiểu rõ từng sắc thái biểu cảm của ngôn ngữ.",
+          "french": "Comprendre chaque nuance expressive de la langue."
+        }
+      },
+      {
+        "id": "v-c2-9",
+        "word": "Thanh điệu",
+        "translation": "Système des tons et intonation",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Thanh điệu Hà Nội chuẩn xác và mélodique.",
+          "french": "Les tons de Hanoï sont précis et mélodiques."
+        }
+      },
+      {
+        "id": "v-c2-10",
+        "word": "Ứng xử",
+        "translation": "Savoir-vivre / Conduite relationnelle",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Văn hóa ứng xử thanh lịch của người thủ đô.",
+          "french": "La culture du savoir-vivre élégant des habitants de la capitale."
+        }
+      },
+      {
+        "id": "v-c2-11",
+        "word": "Phong thái",
+        "translation": "Prestance / Allure noble",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Phong thái ung dung, tự tại.",
+          "french": "Une prestance sereine et aisée."
+        }
+      },
+      {
+        "id": "v-c2-12",
+        "word": "Đỉnh cao",
+        "translation": "Sommet / Apogée / Paroxysme",
+        "cefrLevel": "C2",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Đạt đến đỉnh cao làm chủ ngôn ngữ.",
+          "french": "Atteindre le sommet de la maîtrise linguistique."
+        }
+      },
+      {
+        "id": "v-c2-13",
+        "word": "Thấu hiểu",
+        "translation": "Compréhension empathique et profonde",
+        "cefrLevel": "C2",
+        "partOfSpeech": "verb",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Thấu hiểu sâu sắc tâm hồn người Hà Nội.",
+          "french": "Comprendre en profondeur l'âme des Hanoïens."
+        }
+      },
+      {
+        "id": "v-c2-14",
+        "word": "Thanh lịch",
+        "translation": "Élégant / Distingué",
+        "cefrLevel": "C2",
+        "partOfSpeech": "adjective",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Nói năng thanh lịch, chuẩn xác.",
+          "french": "S'exprimer de manière élégante et exacte."
+        }
+      },
+      {
+        "id": "v-c2-15",
+        "word": "Chẳng thơm cũng thể hoa nhài",
+        "translation": "Même sans grand parfum, c'est du jasmin (Proverbe poétique d'Hanoï)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Chẳng thơm cũng thể hoa nhài / Chẳng phong lưu cũng thể người Tràng An.",
+          "french": "Même sans fort parfum c'est un jasmin / Même sans grande fortune on reste un habitant de Tràng An."
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g-c2-1",
+        "title": "Structure des Thành Ngữ (Idiomes à 4 Caractères) et Rhétorique Poétique",
+        "cefrLevel": "C2",
+        "explanation": "Les expressions idiomatiques à 4 caractères (Thành ngữ 4 chữ) représentent le sommet de l'éloquence en vietnamien C2. Elles équilibrent 2 paires de syllabes en opposition rhétorique et tonale.",
+        "patternFormula": "[Mot 1 + Mot 2] // [Mot 3 + Mot 4]",
+        "hanoiUsageNote": "À Hanoï, insérer des Thành ngữ dans votre discours démontre une érudition parfaite.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Uống nước nhớ nguồn, ăn quả nhớ kẻ trồng cây.",
+            "french": "En buvant l'eau souviens-toi de la source, en mangeant le fruit rappelle-toi du planteur."
+          }
+        ],
+        "mnemonic": "💡 Recherchez la symétrie tonale (Bằng / Trắc) entre les syllabes.",
+        "pitfalls": ["⚠️ Modifiez ne serait-ce qu'une syllabe et le proverbe perd sa valeur rythmique."]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-c2-1",
+        "type": "multiple_choice",
+        "prompt": "Quelle expression littéraire célèbre désigne l'héritage intellectuel et culturel millénaire de Hanoï ?",
+        "targetAnswer": "Nét đẹp nghìn năm văn hiến",
+        "options": [
+          "Nét đẹp nghìn năm văn hiến",
+          "Ăn quả nhớ kẻ trồng cây",
+          "Uống nước nhớ nguồn",
+          "Một con ngựa đau cả tàu bỏ cỏ"
+        ],
+        "explanation": "'Nét đẹp nghìn năm văn hiến' désigne le patrimoine lettré millénaire d'Hanoï."
+      },
+      {
+        "id": "ex-c2-2",
+        "type": "multiple_choice",
+        "prompt": "Complétez le vers poétique célèbre d'Hanoï : 'Chẳng thơm cũng thể hoa nhài / Chẳng phong lưu cũng thể người _____'.",
+        "targetAnswer": "Tràng An",
+        "options": ["Tràng An", "Thăng Long", "Hà Nội", "Nam Định"],
+        "explanation": "'Tràng An' est le mot rimé traditionnel."
+      }
+    ]
+  }
+]

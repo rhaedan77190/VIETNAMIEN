@@ -1,0 +1,230 @@
+[
+  {
+    "id": "lesson-c1-1",
+    "level": "C1",
+    "title": "Littérature, Histoire & Tournures Sino-Vietnamiennes (Hán-Việt) à Hanoï",
+    "description": "Exploration du vocabulaire sino-vietnamien érudit, du patrimoine de Thăng Long et de la rhétorique diplomatique.",
+    "vocabulary": [
+      {
+        "id": "v-c1-1",
+        "word": "Văn hóa",
+        "translation": "Culture / Patrimoine culturel",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "phoneticsHint": "[van˧ hwaː˥]",
+        "exampleSentence": {
+          "vietnamese": "Hà Nội là trung tâm văn hóa lâu đời của Việt Nam.",
+          "french": "Hanoï est le centre culturel séculaire du Vietnam."
+        },
+        "mnemonic": "💡 Terme Hán-Việt : Văn (écrit/lettre) + Hóa (transformation).",
+        "pitfalls": ["⚠️ Les composés Hán-Việt inversent souvent l'ordre des qualificatifs."]
+      },
+      {
+        "id": "v-c1-2",
+        "word": "Văn hiến",
+        "translation": "Tradition lettrée / Érudition séculaire",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "phoneticsHint": "[van˧ hiən˥]",
+        "exampleSentence": {
+          "vietnamese": "Hà Nội tự hào với truyền thống nghìn năm văn hiến.",
+          "french": "Hanoï est fière de sa tradition lettrée millénaire."
+        }
+      },
+      {
+        "id": "v-c1-3",
+        "word": "Tràng An",
+        "translation": "Habitant élégant d'Hanoï (Allusion à l'ancienne capitale)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Phong thái lịch sự của người Tràng An.",
+          "french": "L'élégance et la courtoisie de l'habitant d'Hanoï."
+        }
+      },
+      {
+        "id": "v-c1-4",
+        "word": "Thăng Long",
+        "translation": "Envol du Dragon (Nom historique d'Hanoï fondé en 1010)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Kinh thành Thăng Long được thành lập năm 1010.",
+          "french": "La cité impériale de Thăng Long fut fondée en l'an 1010."
+        }
+      },
+      {
+        "id": "v-c1-5",
+        "word": "Tri thức",
+        "translation": "Connaissance / Savoir académique",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Nền kinh tế tri thức đòi hỏi sự đổi mới sáng tạo.",
+          "french": "L'économie du savoir exige de l'innovation créative."
+        }
+      },
+      {
+        "id": "v-c1-6",
+        "word": "Ngoại giao",
+        "translation": "Diplomatie / Relations extérieures",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Nghệ thuật ngoại giao cây tre của Việt Nam.",
+          "french": "L'art de la diplomatie du bambou du Vietnam."
+        }
+      },
+      {
+        "id": "v-c1-7",
+        "word": "Bản lĩnh",
+        "translation": "Caractère / Courage / Maîtrise de soi",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Bản lĩnh kiên cường của người dân thủ đô.",
+          "french": "Le courage résolu des habitants de la capitale."
+        }
+      },
+      {
+        "id": "v-c1-8",
+        "word": "Di sản",
+        "translation": "Patrimoine / Héritage sacré",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Hoàng thành Thăng Long là di sản thế giới.",
+          "french": "La cité impériale de Thăng Long est un patrimoine mondial."
+        }
+      },
+      {
+        "id": "v-c1-9",
+        "word": "Tiến sĩ",
+        "translation": "Docteur / Érudit reçu aux examens royaux",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "82 tấm bia tiến sĩ tại Văn Miếu.",
+          "french": "Les 82 stèles des docteurs au Temple de la Littérature."
+        }
+      },
+      {
+        "id": "v-c1-10",
+        "word": "Trường tồn",
+        "translation": "Pérenne / Immortel",
+        "cefrLevel": "C1",
+        "partOfSpeech": "adjective",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Giá trị văn hóa tinh thần sẽ trường tồn với thời gian.",
+          "french": "Les valeurs culturelles et spirituelles traverseront le temps."
+        }
+      },
+      {
+        "id": "v-c1-11",
+        "word": "Lịch thiệp",
+        "translation": "Courtois / Raffiné / Élégant",
+        "cefrLevel": "C1",
+        "partOfSpeech": "adjective",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Cách ứng xử rất lịch thiệp của người Hà Nội.",
+          "french": "Le comportement très courtois des Hanoïens."
+        }
+      },
+      {
+        "id": "v-c1-12",
+        "word": "Tao nhã",
+        "translation": "Gracieux / Délicat",
+        "cefrLevel": "C1",
+        "partOfSpeech": "adjective",
+        "tone": "nga",
+        "exampleSentence": {
+          "vietnamese": "Nghệ thuật thưởng trà vô cùng tao nhã.",
+          "french": "L'art de dégustation du thé est d'une grande délicatesse."
+        }
+      },
+      {
+        "id": "v-c1-13",
+        "word": "Khát vọng",
+        "translation": "Aspiration / Ambition noble",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Khát vọng vươn lên của dân tộc.",
+          "french": "L'aspiration noble de la nation à s'élever."
+        }
+      },
+      {
+        "id": "v-c1-14",
+        "word": "Tinh tế",
+        "translation": "Subtil / Raffiné",
+        "cefrLevel": "C1",
+        "partOfSpeech": "adjective",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Ẩm thực Hà Nội nổi tiếng bởi sự tinh tế.",
+          "french": "La gastronomie d'Hanoï est célèbre pour sa subtilité."
+        }
+      },
+      {
+        "id": "v-c1-15",
+        "word": "Trọng đạo",
+        "translation": "Respect de la morale et des maîtres",
+        "cefrLevel": "C1",
+        "partOfSpeech": "phrase",
+        "tone": "nang",
+        "exampleSentence": {
+          "vietnamese": "Tradition Tôn sư trọng đạo.",
+          "french": "La tradition de vénération envers les maîtres et la morale."
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g-c1-1",
+        "title": "Tournures Sino-Vietnamiennes Élevées (Hán-Việt)",
+        "cefrLevel": "C1",
+        "explanation": "Les termes Hán-Việt forment l'armature du vocabulaire universitaire, politique et diplomatique. Ils placent généralement le modificateur avant le nom principal (ex: Văn hóa, Di sản, Ngoại giao).",
+        "patternFormula": "[Radical Hán 1] + [Radical Hán 2]",
+        "hanoiUsageNote": "À Hanoï, l'usage des mots Hán-Việt est un marqueur d'érudition et de prestige social.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Hà Nội là trung tâm kinh tế và văn hóa hàng đầu.",
+            "french": "Hanoï est le centre économique et culturel de premier plan."
+          }
+        ],
+        "mnemonic": "💡 Repérez les racines Sino-Vietnamiennes récurrentes (Văn, Quốc, Kinh, Đại).",
+        "pitfalls": ["⚠️ Ne pas utiliser de mots très formels Hán-Việt dans le langage de rue sans raison."]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-c1-1",
+        "type": "multiple_choice",
+        "prompt": "Que signifie le terme sino-vietnamien 'Văn hóa' ?",
+        "targetAnswer": "Culture / Patrimoine",
+        "options": ["Culture / Patrimoine", "Histoire politique", "Économie", "Géographie"],
+        "explanation": "'Văn hóa' désigne la culture et le patrimoine."
+      },
+      {
+        "id": "ex-c1-2",
+        "type": "multiple_choice",
+        "prompt": "Quel nom historique désigne Hanoï lors de sa fondation en 1010 par Lý Thái Tổ ?",
+        "targetAnswer": "Thăng Long",
+        "options": ["Thăng Long", "Tràng An", "Phú Xuân", "Gia Định"],
+        "explanation": "'Thăng Long' (Le dragon prenant son envol) est le nom historique d'Hanoï."
+      }
+    ]
+  }
+]

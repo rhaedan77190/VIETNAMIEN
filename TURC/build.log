@@ -1,0 +1,6 @@
+
+> turkish-learning-app@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...

@@ -1,0 +1,355 @@
+[
+  {
+    "id": "lesson-a1-1",
+    "level": "A1",
+    "title": "Salutations & Matrice des Pronoms Sociaux du Nord",
+    "description": "Maîtrisez les salutations courantes, la hiérarchie sociale et la particule de politesse 'ạ' indispensable à Hanoï.",
+    "vocabulary": [
+      {
+        "id": "v-a1-1",
+        "word": "Xin chào",
+        "translation": "Bonjour / Salutations",
+        "cefrLevel": "A1",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "phoneticsHint": "[sin tɕaːw˨˩]",
+        "hanoiDialectNote": "À Hanoï, 'chào' porte le ton Huyền (grave descendant) bien articulé.",
+        "exampleSentence": {
+          "vietnamese": "Xin chào anh, anh có khỏe không ạ?",
+          "french": "Bonjour monsieur, comment allez-vous (très poli) ?",
+          "tokens": [
+            { "token": "Xin chào", "meaning": "Bonjour" },
+            { "token": "anh", "meaning": "vous (homme)" },
+            { "token": "có khỏe không", "meaning": "allez-vous bien ?" },
+            { "token": "ạ", "meaning": "particule de politesse" }
+          ]
+        },
+        "mnemonic": "💡 'Xin' signifie solliciter politement et 'chào' veut dire saluer.",
+        "pitfalls": ["⚠️ Ne dites pas 'Xin chào' à un ami intime, préférez 'Chào em' ou 'Chào anh'."]
+      },
+      {
+        "id": "v-a1-2",
+        "word": "Cảm ơn",
+        "translation": "Merci",
+        "cefrLevel": "A1",
+        "partOfSpeech": "phrase",
+        "tone": "hoi",
+        "phoneticsHint": "[kam˧˩˧ ən]",
+        "hanoiDialectNote": "À Hanoï, le ton Hỏi (interrogatif) s'incurve nettement vers le bas puis remonte.",
+        "exampleSentence": {
+          "vietnamese": "Em cảm ơn chị rất nhiều ạ!",
+          "french": "Je vous remercie beaucoup madame (très poli) !",
+          "tokens": [
+            { "token": "Em", "meaning": "Je" },
+            { "token": "cảm ơn", "meaning": "merci" },
+            { "token": "chị", "meaning": "vous" },
+            { "token": "rất nhiều", "meaning": "beaucoup" },
+            { "token": "ạ", "meaning": "particule de politesse" }
+          ]
+        },
+        "mnemonic": "💡 'Cảm' signifie sentiment de gratitude et 'ơn' la faveur reçue.",
+        "pitfalls": ["⚠️ N'oubliez pas le pronom du destinataire pour être poli : Cảm ơn anh ạ / Cảm ơn chị ạ."]
+      },
+      {
+        "id": "v-a1-3",
+        "word": "Anh",
+        "translation": "Vous (homme plus âgé) / Frère aîné",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "ngang",
+        "phoneticsHint": "[ajŋ˧]",
+        "hanoiDialectNote": "Ton Ngang (plat). Pour tout homme de votre génération ou légèrement plus âgé.",
+        "exampleSentence": {
+          "vietnamese": "Anh tên là gì ạ?",
+          "french": "Comment vous appelez-vous monsieur ?",
+          "tokens": [
+            { "token": "Anh", "meaning": "Vous" },
+            { "token": "tên là", "meaning": "s'appeler" },
+            { "token": "gì", "meaning": "quoi" },
+            { "token": "ạ", "meaning": "particule" }
+          ]
+        },
+        "mnemonic": "💡 S'utilise pour un homme respecté de votre tranche d'âge.",
+        "pitfalls": ["⚠️ Ne vous désignez pas par 'tôi' face à un aîné, utilisez 'em'."]
+      },
+      {
+        "id": "v-a1-4",
+        "word": "Chị",
+        "translation": "Vous (femme plus âgée) / Sœur aînée",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "nang",
+        "phoneticsHint": "[tɕi˧˨ʔ]",
+        "hanoiDialectNote": "Le ton Nặng à Hanoï est lourd, très court avec un coup de glotte sec à la fin.",
+        "exampleSentence": {
+          "vietnamese": "Chị là người Việt Nam phải không ạ?",
+          "french": "Êtes-vous vietnamienne madame ?",
+          "tokens": [
+            { "token": "Chị", "meaning": "Vous (femme)" },
+            { "token": "người Việt Nam", "meaning": "personne vietnamienne" },
+            { "token": "phải không", "meaning": "n'est-ce pas ?" }
+          ]
+        },
+        "mnemonic": "💡 Pronoms pour toutes les femmes légèrement plus âgées.",
+        "pitfalls": ["⚠️ Le ton Nặng sous le 'i' impose une chute glottale rapide."]
+      },
+      {
+        "id": "v-a1-5",
+        "word": "Em",
+        "translation": "Je / Moi (face à un aîné) ou Vous (cadet/cadette)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "ngang",
+        "phoneticsHint": "[ɛm˧]",
+        "hanoiDialectNote": "Ton Ngang plat. Terme de politesse réciproque universel.",
+        "exampleSentence": {
+          "vietnamese": "Em chào chị ạ!",
+          "french": "Je vous salue madame !",
+          "tokens": [
+            { "token": "Em", "meaning": "Je" },
+            { "token": "chào", "meaning": "saluer" },
+            { "token": "chị", "meaning": "vous" },
+            { "token": "ạ", "meaning": "particule" }
+          ]
+        },
+        "mnemonic": "💡 'Em' vous place dans la position modeste du plus jeune.",
+        "pitfalls": ["⚠️ Terminez toujours la phrase par 'ạ' lorsque vous dites 'Em chào... ạ'."]
+      },
+      {
+        "id": "v-a1-6",
+        "word": "Ông",
+        "translation": "Monsieur (âgé) / Grand-père",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "ngang",
+        "phoneticsHint": "[awŋ˧]",
+        "hanoiDialectNote": "S'emploie pour les hommes âgés de plus de 60-70 ans.",
+        "exampleSentence": {
+          "vietnamese": "Cháu chào ông ạ!",
+          "french": "Je vous salue grand-père / monsieur !",
+          "tokens": [
+            { "token": "Cháu", "meaning": "Je (petit-enfant)" },
+            { "token": "chào", "meaning": "saluer" },
+            { "token": "ông", "meaning": "monsieur (âgé)" },
+            { "token": "ạ", "meaning": "particule" }
+          ]
+        },
+        "mnemonic": "💡 Vous devez répondre 'cháu' (petit-enfant) quand vous vous adressez à 'ông'.",
+        "pitfalls": ["⚠️ Ne dites jamais 'tôi' à un 'ông'."]
+      },
+      {
+        "id": "v-a1-7",
+        "word": "Bà",
+        "translation": "Madame (âgée) / Grand-mère",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "huyen",
+        "phoneticsHint": "[baː˨˩]",
+        "hanoiDialectNote": "Ton Huyền grave descendant fluide.",
+        "exampleSentence": {
+          "vietnamese": "Cháu chúc bà khỏe mạnh ạ!",
+          "french": "Je vous souhaite une bonne santé grand-mère !",
+          "tokens": [
+            { "token": "Cháu", "meaning": "Je" },
+            { "token": "chúc", "meaning": "souhaiter" },
+            { "token": "bà", "meaning": "grand-mère" },
+            { "token": "khỏe mạnh", "meaning": "en bonne santé" }
+          ]
+        },
+        "mnemonic": "💡 S'emploie pour toute femme de la génération de vos grands-parents.",
+        "pitfalls": ["⚠️ Associez toujours 'bà' avec le pronom réciproque 'cháu'."]
+      },
+      {
+        "id": "v-a1-8",
+        "word": "Chú",
+        "translation": "Oncle (plus jeune que le père) / Homme d'âge moyen",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "sac",
+        "phoneticsHint": "[tɕu˥]",
+        "hanoiDialectNote": "Ton Sắc aigu montant vif.",
+        "exampleSentence": {
+          "vietnamese": "Chú cho cháu hỏi đường ạ!",
+          "french": "Oncle / Monsieur, permettez-moi de vous demander mon chemin !",
+          "tokens": [
+            { "token": "Chú", "meaning": "Oncle" },
+            { "token": "cho cháu hỏi", "meaning": "laissez-moi demander" },
+            { "token": "đường", "meaning": "chemin" }
+          ]
+        },
+        "mnemonic": "💡 Homme de la génération de vos parents mais plus jeune qu'eux.",
+        "pitfalls": ["⚠️ Le ton Sắc remonte brusquement."]
+      },
+      {
+        "id": "v-a1-9",
+        "word": "Cô",
+        "translation": "Tante / Enseignante / Femme d'âge moyen",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "ngang",
+        "phoneticsHint": "[ko˧]",
+        "hanoiDialectNote": "Terme universel pour s'adresser à une enseignante à Hanoï.",
+        "exampleSentence": {
+          "vietnamese": "Em chào cô ạ!",
+          "french": "Bonjour professeure !",
+          "tokens": [
+            { "token": "Em", "meaning": "Je" },
+            { "token": "chào", "meaning": "saluer" },
+            { "token": "cô", "meaning": "professeure" },
+            { "token": "ạ", "meaning": "particule" }
+          ]
+        },
+        "mnemonic": "💡 'Cô giáo' = la professeure.",
+        "pitfalls": ["⚠️ Pour une institutrice, l'élève se désigne par 'em'."]
+      },
+      {
+        "id": "v-a1-10",
+        "word": "Cụ",
+        "translation": "Vénérable aîné(e) (>80 ans)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "nang",
+        "phoneticsHint": "[ku˧˨ʔ]",
+        "hanoiDialectNote": "Chute glottale très brève du ton Nặng.",
+        "exampleSentence": {
+          "vietnamese": "Cháu kính chúc cụ thọ ạ!",
+          "french": "Je souhaite une longue vie au vénérable aîné !",
+          "tokens": [
+            { "token": "Cháu", "meaning": "Je" },
+            { "token": "kính chúc", "meaning": "souhaiter très respectueusement" },
+            { "token": "cụ", "meaning": "vénérable aîné" }
+          ]
+        },
+        "mnemonic": "💡 Marque suprême de déférence et de respect à Hanoï.",
+        "pitfalls": ["⚠️ S'emploie uniquement pour les très grands aînés."]
+      },
+      {
+        "id": "v-a1-11",
+        "word": "Bác",
+        "translation": "Oncle / Tante aîné(e) (plus âgé que les parents)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "pronoun",
+        "tone": "sac",
+        "phoneticsHint": "[baːk˥]",
+        "hanoiDialectNote": "Ton Sắc montant aigu.",
+        "exampleSentence": {
+          "vietnamese": "Bác ơi, bác uống trà chưa ạ?",
+          "french": "Bác ơi, avez-vous bu du thé ?",
+          "tokens": [
+            { "token": "Bác", "meaning": "Oncle/Tante aîné" },
+            { "token": "uống trà", "meaning": "boire du thé" }
+          ]
+        },
+        "mnemonic": "💡 S'utilise pour les personnes plus âgées que vos propres parents.",
+        "pitfalls": ["⚠️ S'emploie indifféremment pour les hommes et femmes plus âgés que vos parents."]
+      },
+      {
+        "id": "v-a1-12",
+        "word": "Ạ",
+        "translation": "Particule de politesse absolue (Nord)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "particle",
+        "tone": "nang",
+        "phoneticsHint": "[aː˧˨ʔ]",
+        "hanoiDialectNote": "Placement obligatoire à la fin de la phrase à Hanoï.",
+        "exampleSentence": {
+          "vietnamese": "Dạ, em cảm ơn anh ạ!",
+          "french": "Oui, je vous remercie monsieur (très poli) !"
+        },
+        "mnemonic": "💡 Terminez toujours vos phrases par 'ạ' pour séduire vos interlocuteurs d'Hanoï.",
+        "pitfalls": ["⚠️ Sans 'ạ', une phrase adressée à un aîné peut paraître sèche ou impolie."]
+      },
+      {
+        "id": "v-a1-13",
+        "word": "Dạ",
+        "translation": "Oui courtois (Nord)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "interjection",
+        "tone": "nang",
+        "phoneticsHint": "[zaː˧˨ʔ]",
+        "hanoiDialectNote": "Se prononce [zaː] avec le son /z/ initial propre à Hanoï.",
+        "exampleSentence": {
+          "vietnamese": "Dạ, em hiểu rồi ạ.",
+          "french": "Oui, j'ai compris (monsieur/madame)."
+        },
+        "mnemonic": "💡 Dites 'Dạ' au début de votre réponse à un aîné.",
+        "pitfalls": ["⚠️ À Hanoï la consonne 'd' dans 'Dạ' se prononce /z/ et non /j/."]
+      },
+      {
+        "id": "v-a1-14",
+        "word": "Tên",
+        "translation": "Nom / Prénom",
+        "cefrLevel": "A1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "phoneticsHint": "[ten˧]",
+        "exampleSentence": {
+          "vietnamese": "Em tên là Nam ạ.",
+          "french": "Je m'appelle Nam."
+        }
+      },
+      {
+        "id": "v-a1-15",
+        "word": "Khỏe",
+        "translation": "En bonne santé / Fort",
+        "cefrLevel": "A1",
+        "partOfSpeech": "adjective",
+        "tone": "hoi",
+        "phoneticsHint": "[xwɛ˧˩˧]",
+        "exampleSentence": {
+          "vietnamese": "Em rất khỏe, cảm ơn chị ạ!",
+          "french": "Je vais très bien, merci madame !"
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g-a1-1",
+        "title": "La Politesse Sociale et la Particule 'Ạ' à Hanoï",
+        "cefrLevel": "A1",
+        "explanation": "À Hanoï et dans le Nord du Vietnam, la particule 'ạ' placée à la toute fin d'une phrase exprime un respect absolu envers les interlocuteurs plus âgés ou les clients.",
+        "patternFormula": "Dạ + [Pronom Sujet] + [Verbe] + [Pronom Objet] + ạ",
+        "hanoiUsageNote": "Utiliser 'ạ' est le signe distinctif du parler courtois d'Hanoï.",
+        "exampleSentences": [
+          {
+            "vietnamese": "Dạ, em cảm ơn anh ạ!",
+            "french": "Oui, je vous remercie monsieur (très poli) !"
+          }
+        ],
+        "mnemonic": "💡 Terminez toujours vos salutations par 'ạ' pour séduire vos interlocuteurs d'Hanoï.",
+        "pitfalls": ["⚠️ Sans 'ạ', une salutation adressée à un aîné peut paraître trop sèche."]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-a1-1",
+        "type": "multiple_choice",
+        "prompt": "Comment dit-on 'Bonjour' de manière courtoise en vietnamien ?",
+        "targetAnswer": "Xin chào",
+        "options": ["Xin chào", "Cảm ơn", "Tạm biệt", "Không có gì"],
+        "explanation": "'Xin chào' est la formule standard de salutation."
+      },
+      {
+        "id": "ex-a1-2",
+        "type": "social_pronoun_selector",
+        "prompt": "Vous vous adressez à une femme légèrement plus âgée que vous. Quel pronom devez-vous utiliser ?",
+        "targetAnswer": "Chị",
+        "socialPronounChoices": [
+          { "term": "Chị", "roleFr": "Femme plus âgée" },
+          { "term": "Anh", "roleFr": "Homme plus âgé" },
+          { "term": "Em", "roleFr": "Personne plus jeune / Soi-même" },
+          { "term": "Ông", "roleFr": "Homme âgé (Grand-père)" }
+        ],
+        "explanation": "'Chị' est le pronom approprié pour une femme plus âgée."
+      },
+      {
+        "id": "ex-a1-3",
+        "type": "sentence_ordering",
+        "prompt": "Reconstituez la phrase polie d'Hanoï : 'Je vous remercie madame (très poli)'.",
+        "targetAnswer": "Em cảm ơn chị ạ",
+        "tokensForOrdering": ["ạ", "Em", "chị", "cảm ơn"],
+        "explanation": "La particule de politesse 'ạ' se place à la fin de la phrase."
+      }
+    ]
+  }
+]
