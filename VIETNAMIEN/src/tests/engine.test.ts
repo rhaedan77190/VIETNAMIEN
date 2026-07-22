@@ -92,4 +92,19 @@ describe('Moteur FSRS-5 & Progression - Vietnamien du Nord', () => {
     assert.ok(sample.phoneticsHint);
     assert.ok(sample.hanoiDialectNote);
   });
+
+  it('updateFSRSState simule 1,000 révisions le même jour sans explosion ni RangeError', () => {
+    let state = createInitialFSRSState('v-a1-same-day');
+    const today = '2026-07-22';
+    for (let i = 0; i < 1000; i++) {
+      const rating = (i % 3 === 0 ? 3 : 2) as 1 | 2 | 3;
+      state = updateFSRSState(state, rating, today);
+      assert.ok(state.stability <= 36500, `Stability exceeded max limit: ${state.stability}`);
+      assert.ok(state.stability >= 0.1, `Stability below min limit: ${state.stability}`);
+      assert.ok(state.nextReviewDate && state.nextReviewDate.length === 10);
+      assert.doesNotThrow(() => new Date(state.nextReviewDate).toISOString());
+    }
+    assert.strictEqual(state.repetitionCount, 1001);
+  });
 });
+

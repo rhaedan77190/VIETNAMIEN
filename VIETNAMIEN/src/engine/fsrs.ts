@@ -29,22 +29,44 @@ export function calculateRetrievability(elapsedDays: number, stability: number):
   return Math.pow(1 + Math.max(0, elapsedDays) / (9 * stability), -1);
 }
 
+function parseDateSafely(dateStr?: string): Date {
+  if (!dateStr || !dateStr.trim()) return new Date();
+  const clean = dateStr.split('T')[0];
+  const parts = clean.split('-').map(Number);
+  if (parts.length === 3 && !parts.some(isNaN)) {
+    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  }
+  const d = new Date(dateStr);
+  return isNaN(d.getTime()) ? new Date() : d;
+}
+
+function formatDateString(d: Date): string {
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 /**
  * Creates initial FSRS-5 state for a newly encountered item.
  */
 export function createInitialFSRSState(itemId: string, initialRating: 1 | 2 | 3 = 2): FSRSState {
   const W = DEFAULT_FSRS_WEIGHTS;
-  const initialStability = Math.max(0.5, W[initialRating - 1] || 1.0);
+  const rawStability = Math.max(0.5, W[initialRating - 1] || 1.0);
+  const initialStability = Math.min(36500, Math.max(0.1, rawStability));
   const initialDifficulty = Math.max(1.0, Math.min(10.0, W[4] - (initialRating - 2) * W[5]));
-  const today = new Date().toISOString().split('T')[0];
+  const today = formatDateString(new Date());
 
+  const intervalDays = Math.max(1, Math.min(36500, Math.round(initialStability)));
   const nextDate = new Date();
-  nextDate.setDate(nextDate.getDate() + Math.max(1, Math.round(initialStability)));
-  const nextReviewDateStr = nextDate.toISOString().split('T')[0];
+  nextDate.setUTCDate(nextDate.getUTCDate() + intervalDays);
+  const nextReviewDateStr = formatDateString(nextDate);
+
+  const stabilityRounded = Math.min(36500, Math.max(0.1, Math.round(initialStability * 100) / 100));
 
   return {
     itemId,
-    stability: Math.round(initialStability * 100) / 100,
+    stability: stabilityRounded,
     difficulty: Math.round(initialDifficulty * 100) / 100,
     repetitionCount: 1,
     lapseCount: 0,
@@ -63,46 +85,41 @@ export function updateFSRSState(
   rating: 1 | 2 | 3,
   reviewDate?: string
 ): FSRSState {
-  const now = new Date();
-  let currDate = new Date(reviewDate || '');
-  if (isNaN(currDate.getTime())) {
-    currDate = now;
-  }
-  const today = currDate.toISOString().split('T')[0];
+  const currDate = parseDateSafely(reviewDate);
+  const today = formatDateString(currDate);
 
   const W = DEFAULT_FSRS_WEIGHTS;
 
   // Case 1: Initial Review (no previous state or repetitionCount === 0)
   if (!currentState || currentState.repetitionCount === 0) {
-    const initS = Math.max(0.1, W[rating - 1] || 1.0);
+    const rawS = Math.max(0.1, W[rating - 1] || 1.0);
+    const initS = Math.min(36500, Math.max(0.1, rawS));
     const initD = Math.max(1.0, Math.min(10.0, W[4] - (rating - 3) * W[5]));
     const lapses = rating === 1 ? 1 : (currentState?.lapseCount ?? 0);
     const reps = 1;
-    const intervalDays = Math.max(1, Math.round(initS));
+    const intervalDays = Math.max(1, Math.min(36500, Math.round(initS)));
 
     const nextDate = new Date(currDate.getTime());
-    nextDate.setDate(nextDate.getDate() + intervalDays);
-    const nextReviewDateStr = nextDate.toISOString().split('T')[0];
+    nextDate.setUTCDate(nextDate.getUTCDate() + intervalDays);
+    const nextReviewDateStr = formatDateString(nextDate);
+
+    const initSRounded = Math.min(36500, Math.max(0.1, Math.round(initS * 100) / 100));
 
     return {
       itemId: currentState?.itemId || 'item-new',
-      stability: Math.round(initS * 100) / 100,
+      stability: initSRounded,
       difficulty: Math.round(initD * 100) / 100,
       repetitionCount: reps,
       lapseCount: lapses,
       lastReviewDate: today,
       nextReviewDate: nextReviewDateStr,
       retrievability: Math.round(calculateRetrievability(intervalDays, initS) * 100) / 100,
-      mastered: initS >= 21 || reps >= 4
+      mastered: initSRounded >= 21 || reps >= 4
     };
   }
 
   // Case 2: Subsequent Review (currentState.repetitionCount > 0)
-  let lastDate = new Date(currentState.lastReviewDate);
-  if (isNaN(lastDate.getTime())) {
-    lastDate = currDate;
-  }
-
+  const lastDate = parseDateSafely(currentState.lastReviewDate);
   const elapsedDays = Math.max(0, Math.floor((currDate.getTime() - lastDate.getTime()) / (1000 * 3600 * 24)));
 
   let newD = currentState.difficulty;
@@ -131,27 +148,39 @@ export function updateFSRSState(
     const retrievability = calculateRetrievability(elapsedDays, currentState.stability);
     const hardPenalty = rating === 2 ? 1.0 : 1.35;
     const factor = Math.exp(W[8]) * (11 - newD) * Math.pow(currentState.stability, -W[9]) * (Math.exp((1 - retrievability) * W[10]) - 1) * hardPenalty;
-    const stabilityGrowth = Math.max(0.2, factor);
-    newS = Math.min(36500, Math.max(1.0, currentState.stability * (1 + stabilityGrowth)));
+    const stabilityGrowth = elapsedDays === 0 ? 0 : Math.max(0, factor);
+    newS = Math.max(1.0, currentState.stability * (1 + stabilityGrowth));
   }
 
-  // 3. Compute Next Review Date
-  const intervalDays = Math.min(36500, Math.max(1, Math.round(newS)));
-  const nextDate = new Date(currDate.getTime());
-  nextDate.setDate(nextDate.getDate() + intervalDays);
-  const nextReviewDateStr = nextDate.toISOString().split('T')[0];
+  // Cap maximum stability to 36,500 days (100 years): state.stability = Math.min(36500, Math.max(0.1, newStability));
+  newS = Math.min(36500, Math.max(0.1, newS));
 
-  const mastered = newS >= 21 || reps >= 4;
+  // 3. Compute Next Review Date safely
+  const intervalDays = Math.max(1, Math.min(36500, Math.round(newS)));
+  const MAX_TIMESTAMP = 8.64e15; // JS Date max limit
+  let nextTimestamp = currDate.getTime() + intervalDays * 86400000;
+  if (isNaN(nextTimestamp) || nextTimestamp > MAX_TIMESTAMP || nextTimestamp < -MAX_TIMESTAMP) {
+    nextTimestamp = MAX_TIMESTAMP;
+  }
+  const nextDate = new Date(nextTimestamp);
+  let nextReviewDateStr: string;
+  try {
+    nextReviewDateStr = formatDateString(nextDate);
+  } catch (_e) {
+    nextReviewDateStr = formatDateString(new Date(MAX_TIMESTAMP));
+  }
+
+  const finalStability = Math.min(36500, Math.max(0.1, Math.round(newS * 100) / 100));
 
   return {
     itemId: currentState.itemId,
-    stability: Math.round(newS * 100) / 100,
+    stability: finalStability,
     difficulty: Math.round(newD * 100) / 100,
     repetitionCount: reps,
     lapseCount: lapses,
     lastReviewDate: today,
     nextReviewDate: nextReviewDateStr,
-    retrievability: Math.round(calculateRetrievability(intervalDays, newS) * 100) / 100,
-    mastered
+    retrievability: Math.round(calculateRetrievability(intervalDays, finalStability) * 100) / 100,
+    mastered: finalStability >= 21 || reps >= 4
   };
 }
