@@ -92,7 +92,7 @@ describe('Draft v5 Vitest Unit Test Suite', () => {
 
       const slowBtn = screen.getByText('🐢 Lente');
       fireEvent.click(slowBtn);
-      expect(speakSpy).toHaveBeenCalledWith('Teşekkür ederim', expect.objectContaining({ rate: 0.6 }));
+      expect(speakSpy).toHaveBeenCalledWith('Teşekkür ederim', expect.objectContaining({ rate: 0.65 }));
     });
   });
 

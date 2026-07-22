@@ -303,7 +303,7 @@ export const IMMERSION_TEXTS: ImmersionText[] = [
     level: 'A2',
     cefrLevel: 'A2',
     type: 'article',
-    description: 'Un article descriptif simple expliquant les activités quotidiennes à Istanbul.',
+    description: 'Un article descriptif illustrant la vie quotidienne, la traversée du Bosphore et l\'ambiance des quartiers d\'Istanbul.',
     topic: 'Culture & Tourisme',
     sentences: [
       {
@@ -311,57 +311,104 @@ export const IMMERSION_TEXTS: ImmersionText[] = [
         turkish: 'İstanbul, tarihi ve kültürel zenginliğiyle ünlü büyük bir şehirdir.',
         french: 'Istanbul est une grande ville célèbre pour sa richesse historique et culturelle.',
         tokens: [
-          {
-            token: 'İstanbul,',
-            frenchTranslation: 'Istanbul,',
-            chips: [{ text: 'İstanbul', tag: 'root', meaning: 'ville d\'Istanbul' }]
-          },
-          {
-            token: 'tarihi',
-            frenchTranslation: 'historique',
-            chips: [
-              { text: 'tarih', tag: 'root', meaning: 'histoire' },
-              { text: 'i', tag: 'derivation', meaning: 'adjectival' }
-            ]
-          },
-          {
-            token: 've',
-            frenchTranslation: 'et',
-            chips: [{ text: 've', tag: 'root', meaning: 'et' }]
-          },
-          {
-            token: 'kültürel',
-            frenchTranslation: 'culturelle',
-            chips: [{ text: 'kültürel', tag: 'root', meaning: 'culturel' }]
-          },
-          {
-            token: 'zenginliğiyle',
-            frenchTranslation: 'avec sa richesse',
-            chips: [
-              { text: 'zengin', tag: 'root', meaning: 'riche' },
-              { text: 'lik', tag: 'derivation', meaning: 'nominalisation' },
-              { text: 'i', tag: 'possessive', meaning: 'sa' },
-              { text: 'yle', tag: 'case', meaning: 'instrumental (avec)' }
-            ]
-          },
-          {
-            token: 'ünlü',
-            frenchTranslation: 'célèbre',
-            chips: [{ text: 'ünlü', tag: 'root', meaning: 'célèbre' }]
-          },
-          {
-            token: 'bir',
-            frenchTranslation: 'une',
-            chips: [{ text: 'bir', tag: 'root', meaning: 'une' }]
-          },
-          {
-            token: 'şehirdir.',
-            frenchTranslation: 'est une ville.',
-            chips: [
-              { text: 'şehir', tag: 'root', meaning: 'ville' },
-              { text: 'dir', tag: 'modal', meaning: 'copule assertive (est)' }
-            ]
-          }
+          { token: 'İstanbul,', frenchTranslation: 'Istanbul,', chips: [{ text: 'İstanbul', tag: 'root', meaning: 'ville d\'Istanbul' }] },
+          { token: 'tarihi', frenchTranslation: 'historique', chips: [{ text: 'tarih', tag: 'root', meaning: 'histoire' }, { text: 'i', tag: 'derivation', meaning: 'adjectival' }] },
+          { token: 've', frenchTranslation: 'et', chips: [{ text: 've', tag: 'root', meaning: 'et' }] },
+          { token: 'kültürel', frenchTranslation: 'culturelle', chips: [{ text: 'kültürel', tag: 'root', meaning: 'culturel' }] },
+          { token: 'zenginliğiyle', frenchTranslation: 'avec sa richesse', chips: [{ text: 'zengin', tag: 'root', meaning: 'riche' }, { text: 'lik', tag: 'derivation', meaning: 'nominalisation' }, { text: 'i', tag: 'possessive', meaning: 'sa' }, { text: 'yle', tag: 'case', meaning: 'instrumental (avec)' }] },
+          { token: 'ünlü', frenchTranslation: 'célèbre', chips: [{ text: 'ünlü', tag: 'root', meaning: 'célèbre' }] },
+          { token: 'bir', frenchTranslation: 'une', chips: [{ text: 'bir', tag: 'root', meaning: 'une' }] },
+          { token: 'şehirdir.', frenchTranslation: 'est une ville.', chips: [{ text: 'şehir', tag: 'root', meaning: 'ville' }, { text: 'dir', tag: 'modal', meaning: 'copule assertive (est)' }] }
+        ]
+      },
+      {
+        id: 's-a2-a1-2',
+        turkish: 'Her sabah binlerce insan Boğaz vapurlarına binerek Asya\'dan Avrupa\'ya seyahat eder.',
+        french: 'Chaque matin, des milliers de personnes prennent les ferries du Bosphore pour voyager d\'Asie en Europe.',
+        tokens: [
+          { token: 'Her', frenchTranslation: 'Chaque', chips: [{ text: 'her', tag: 'root', meaning: 'chaque' }] },
+          { token: 'sabah', frenchTranslation: 'matin', chips: [{ text: 'sabah', tag: 'root', meaning: 'matin' }] },
+          { token: 'binlerce', frenchTranslation: 'des milliers de', chips: [{ text: 'bin', tag: 'root', meaning: 'mille' }, { text: 'lerce', tag: 'derivation', meaning: 'des milliers' }] },
+          { token: 'insan', frenchTranslation: 'personnes', chips: [{ text: 'insan', tag: 'root', meaning: 'humain/personne' }] },
+          { token: 'Boğaz', frenchTranslation: 'du Bosphore', chips: [{ text: 'Boğaz', tag: 'root', meaning: 'Bosphore' }] },
+          { token: 'vapurlarına', frenchTranslation: 'à leurs ferries', chips: [{ text: 'vapur', tag: 'root', meaning: 'ferry/bateau' }, { text: 'ları', tag: 'possessive', meaning: 'leurs' }, { text: 'na', tag: 'case', meaning: 'datif (à/vers)' }] },
+          { token: 'binerek', frenchTranslation: 'en montant', chips: [{ text: 'bin', tag: 'root', meaning: 'monter' }, { text: 'erek', tag: 'derivation', meaning: 'gérondif (en faisant)' }] },
+          { token: 'Asya\'dan', frenchTranslation: 'depuis l\'Asie', chips: [{ text: 'Asya', tag: 'root', meaning: 'Asie' }, { text: 'dan', tag: 'case', meaning: 'ablatif (de/depuis)' }] },
+          { token: 'Avrupa\'ya', frenchTranslation: 'vers l\'Europe', chips: [{ text: 'Avrupa', tag: 'root', meaning: 'Europe' }, { text: 'ya', tag: 'case', meaning: 'datif (vers)' }] },
+          { token: 'seyahat eder.', frenchTranslation: 'voyagent.', chips: [{ text: 'seyahat', tag: 'root', meaning: 'voyage' }, { text: 'eder', tag: 'root', meaning: 'fait' }] }
+        ]
+      },
+      {
+        id: 's-a2-a1-3',
+        turkish: 'Tarihi Yarımada\'da yer alan Ayasofya ve Sultanahmet Camii ziyaretçileri büyülemektedir.',
+        french: 'Sainte-Sophie et la Mosquée Bleue situées sur la Péninsule Historique émerveillent les visiteurs.',
+        tokens: [
+          { token: 'Tarihi', frenchTranslation: 'Historique', chips: [{ text: 'tarih', tag: 'root', meaning: 'histoire' }, { text: 'i', tag: 'derivation', meaning: 'adjectival' }] },
+          { token: 'Yarımada\'da', frenchTranslation: 'sur la Péninsule', chips: [{ text: 'yarımada', tag: 'root', meaning: 'péninsule' }, { text: 'da', tag: 'case', meaning: 'locatif (sur)' }] },
+          { token: 'yer alan', frenchTranslation: 'située', chips: [{ text: 'yer', tag: 'root', meaning: 'lieu' }, { text: 'alan', tag: 'root', meaning: 'prenant' }] },
+          { token: 'Ayasofya', frenchTranslation: 'Sainte-Sophie', chips: [{ text: 'Ayasofya', tag: 'root', meaning: 'Sainte-Sophie' }] },
+          { token: 've', frenchTranslation: 'et', chips: [{ text: 've', tag: 'root', meaning: 'et' }] },
+          { token: 'Sultanahmet', frenchTranslation: 'Sultanahmet', chips: [{ text: 'Sultanahmet', tag: 'root', meaning: 'Mosquée Bleue' }] },
+          { token: 'Camii', frenchTranslation: 'sa Mosquée', chips: [{ text: 'cami', tag: 'root', meaning: 'mosquée' }, { text: 'i', tag: 'possessive', meaning: 'sa' }] },
+          { token: 'ziyaretçileri', frenchTranslation: 'les visiteurs', chips: [{ text: 'ziyaretçi', tag: 'root', meaning: 'visiteur' }, { text: 'leri', tag: 'case', meaning: 'accusatif pluriel' }] },
+          { token: 'büyülemektedir.', frenchTranslation: 'émerveillent.', chips: [{ text: 'büyüle', tag: 'root', meaning: 'fasciner/émerveiller' }, { text: 'mektedir', tag: 'derivation', meaning: 'présent formel' }] }
+        ]
+      },
+      {
+        id: 's-a2-a1-4',
+        turkish: 'Kapalıçarşı\'da geleneksel Türk çayı içmek ve baharat kokularını hissetmek unutulmaz bir deneyimdir.',
+        french: 'Boire du thé turc traditionnel au Grand Bazar et sentir le parfum des épices est une expérience inoubliable.',
+        tokens: [
+          { token: 'Kapalıçarşı\'da', frenchTranslation: 'au Grand Bazar', chips: [{ text: 'Kapalıçarşı', tag: 'root', meaning: 'Grand Bazar' }, { text: 'da', tag: 'case', meaning: 'locatif (dans/à)' }] },
+          { token: 'geleneksel', frenchTranslation: 'traditionnel', chips: [{ text: 'gelenek', tag: 'root', meaning: 'tradition' }, { text: 'sel', tag: 'derivation', meaning: 'relatif à' }] },
+          { token: 'Türk', frenchTranslation: 'turc', chips: [{ text: 'Türk', tag: 'root', meaning: 'turc' }] },
+          { token: 'çayı', frenchTranslation: 'thé', chips: [{ text: 'çay', tag: 'root', meaning: 'thé' }, { text: 'ı', tag: 'possessive', meaning: 'accusatif/spécifique' }] },
+          { token: 'içmek', frenchTranslation: 'boire', chips: [{ text: 'iç', tag: 'root', meaning: 'boire' }, { text: 'mek', tag: 'infinitive', meaning: 'infinitif' }] },
+          { token: 've', frenchTranslation: 'et', chips: [{ text: 've', tag: 'root', meaning: 'et' }] },
+          { token: 'baharat', frenchTranslation: 'épices', chips: [{ text: 'baharat', tag: 'root', meaning: 'épice' }] },
+          { token: 'kokularını', frenchTranslation: 'ses odeurs', chips: [{ text: 'koku', tag: 'root', meaning: 'odeur' }, { text: 'ları', tag: 'possessive', meaning: 'ses/leurs' }, { text: 'nı', tag: 'case', meaning: 'accusatif' }] },
+          { token: 'hissetmek', frenchTranslation: 'sentir/ressentir', chips: [{ text: 'hisset', tag: 'root', meaning: 'sentir' }, { text: 'mek', tag: 'infinitive', meaning: 'infinitif' }] },
+          { token: 'unutulmaz', frenchTranslation: 'inoubliable', chips: [{ text: 'unut', tag: 'root', meaning: 'oublier' }, { text: 'ul', tag: 'derivation', meaning: 'passif' }, { text: 'maz', tag: 'modal', meaning: 'impossible (inoubliable)' }] },
+          { token: 'bir', frenchTranslation: 'une', chips: [{ text: 'bir', tag: 'root', meaning: 'une' }] },
+          { token: 'deneyimdir.', frenchTranslation: 'est une expérience.', chips: [{ text: 'deneyim', tag: 'root', meaning: 'expérience' }, { text: 'dir', tag: 'modal', meaning: 'est' }] }
+        ]
+      },
+      {
+        id: 's-a2-a1-5',
+        turkish: 'Mahalle kültürünün hâlâ yaşadığı Kadıköy sokaklarında sıcak ve samimi sohbetler edilir.',
+        french: 'Dans les rues de Kadıköy où la culture de quartier vit toujours, des conversations chaleureuses et sincères s\'engagent.',
+        tokens: [
+          { token: 'Mahalle', frenchTranslation: 'de Quartier', chips: [{ text: 'mahalle', tag: 'root', meaning: 'quartier' }] },
+          { token: 'kültürünün', frenchTranslation: 'de sa culture', chips: [{ text: 'kültür', tag: 'root', meaning: 'culture' }, { text: 'ünün', tag: 'possessive', meaning: 'génitif' }] },
+          { token: 'hâlâ', frenchTranslation: 'toujours', chips: [{ text: 'hâlâ', tag: 'root', meaning: 'encore/toujours' }] },
+          { token: 'yaşadığı', frenchTranslation: 'où elle vit', chips: [{ text: 'yaşa', tag: 'root', meaning: 'vivre' }, { text: 'dığı', tag: 'derivation', meaning: 'proposition relative' }] },
+          { token: 'Kadıköy', frenchTranslation: 'Kadıköy', chips: [{ text: 'Kadıköy', tag: 'root', meaning: 'quartier Kadıköy' }] },
+          { token: 'sokaklarında', frenchTranslation: 'dans ses rues', chips: [{ text: 'sokak', tag: 'root', meaning: 'rue' }, { text: 'ları', tag: 'possessive', meaning: 'ses' }, { text: 'nda', tag: 'case', meaning: 'locatif (dans)' }] },
+          { token: 'sıcak', frenchTranslation: 'chaleureuses', chips: [{ text: 'sıcak', tag: 'root', meaning: 'chaud/chaleureux' }] },
+          { token: 've', frenchTranslation: 'et', chips: [{ text: 've', tag: 'root', meaning: 'et' }] },
+          { token: 'samimi', frenchTranslation: 'sincères', chips: [{ text: 'samimi', tag: 'root', meaning: 'sincère' }] },
+          { token: 'sohbetler', frenchTranslation: 'discussions', chips: [{ text: 'sohbet', tag: 'root', meaning: 'discussion' }, { text: 'ler', tag: 'plural', meaning: 'pluriel' }] },
+          { token: 'edilir.', frenchTranslation: 'sont faites.', chips: [{ text: 'et', tag: 'root', meaning: 'faire' }, { text: 'ilir', tag: 'derivation', meaning: 'passif présent' }] }
+        ]
+      },
+      {
+        id: 's-a2-a1-6',
+        turkish: 'Akşamları Boğaz kenarında taze balık yemek ve gün batımını izlemek kent yaşamının ayrılmaz parçasıdır.',
+        french: 'Le soir, manger du poisson frais au bord du Bosphore et regarder le coucher du soleil fait partie intégrante de la vie urbaine.',
+        tokens: [
+          { token: 'Akşamları', frenchTranslation: 'Les soirs', chips: [{ text: 'akşam', tag: 'root', meaning: 'soir' }, { text: 'ları', tag: 'plural', meaning: 'habitude du soir' }] },
+          { token: 'Boğaz', frenchTranslation: 'du Bosphore', chips: [{ text: 'Boğaz', tag: 'root', meaning: 'Bosphore' }] },
+          { token: 'kenarında', frenchTranslation: 'au bord de', chips: [{ text: 'kenar', tag: 'root', meaning: 'bord' }, { text: 'ında', tag: 'case', meaning: 'locatif (au bord de)' }] },
+          { token: 'taze', frenchTranslation: 'frais', chips: [{ text: 'taze', tag: 'root', meaning: 'frais' }] },
+          { token: 'balık', frenchTranslation: 'poisson', chips: [{ text: 'balık', tag: 'root', meaning: 'poisson' }] },
+          { token: 'yemek', frenchTranslation: 'manger', chips: [{ text: 'ye', tag: 'root', meaning: 'manger' }, { text: 'mek', tag: 'infinitive', meaning: 'infinitif' }] },
+          { token: 've', frenchTranslation: 'et', chips: [{ text: 've', tag: 'root', meaning: 'et' }] },
+          { token: 'gün batımını', frenchTranslation: 'le coucher du soleil', chips: [{ text: 'gün batımı', tag: 'root', meaning: 'coucher du soleil' }, { text: 'nı', tag: 'case', meaning: 'accusatif' }] },
+          { token: 'izlemek', frenchTranslation: 'regarder/observer', chips: [{ text: 'izle', tag: 'root', meaning: 'regarder' }, { text: 'mek', tag: 'infinitive', meaning: 'infinitif' }] },
+          { token: 'kent', frenchTranslation: 'ville', chips: [{ text: 'kent', tag: 'root', meaning: 'ville/cité' }] },
+          { token: 'yaşamının', frenchTranslation: 'de sa vie', chips: [{ text: 'yaşam', tag: 'root', meaning: 'vie' }, { text: 'ının', tag: 'possessive', meaning: 'génitif' }] },
+          { token: 'ayrılmaz', frenchTranslation: 'indissociable', chips: [{ text: 'ayrıl', tag: 'root', meaning: 'séparer' }, { text: 'maz', tag: 'derivation', meaning: 'inseparable' }] },
+          { token: 'parçasıdır.', frenchTranslation: 'est une partie.', chips: [{ text: 'parça', tag: 'root', meaning: 'partie' }, { text: 'sı', tag: 'possessive', meaning: 'sa' }, { text: 'dır', tag: 'modal', meaning: 'est' }] }
         ]
       }
     ]

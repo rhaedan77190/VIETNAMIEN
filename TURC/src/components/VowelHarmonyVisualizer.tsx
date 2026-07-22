@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Volume2 } from 'lucide-react';
 import { AudioButton } from './AudioButton';
 
 interface VowelClass {
@@ -47,15 +46,6 @@ const VOWEL_CLASSES: VowelClass[] = [
 export const VowelHarmonyVisualizer: React.FC = () => {
   const [selectedClass, setSelectedClass] = useState<VowelClass>(VOWEL_CLASSES[0]);
   const [testInput, setTestInput] = useState<string>('kitap');
-
-  const speakText = (text: string) => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'tr-TR';
-      u.rate = 0.85;
-      window.speechSynthesis.speak(u);
-    }
-  };
 
   // Determine last vowel of test input for live harmony calculation
   const vowelsInInput = testInput.toLocaleLowerCase('tr-TR').match(/[aeıioöuü]/g) || [];
