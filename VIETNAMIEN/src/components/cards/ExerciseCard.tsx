@@ -65,8 +65,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
         </div>
       )}
 
-      {/* FILL IN THE BLANK */}
-      {exercise.type === 'fill_in_the_blank' && (
+      {/* FILL IN THE BLANK / TRANSLATION / OPEN INPUT */}
+      {(exercise.type === 'fill_in_the_blank' || exercise.type === 'translation' || (!exercise.options && !exercise.tokensForOrdering && !exercise.classifierChoices && !exercise.socialPronounChoices)) && (
         <div className="space-y-4">
           <input
             type="text"
@@ -77,8 +77,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
                 handleSubmit(textInput);
               }
             }}
-            placeholder="Tapez votre réponse en vietnamien..."
-            className="w-full bg-slate-950 border border-slate-800 focus:border-rose-500 text-slate-100 text-base rounded-2xl p-4 outline-none focus:ring-2 focus:ring-rose-500/30 font-mono shadow-inner"
+            placeholder="Tapez votre réponse ici..."
+            className="w-full bg-slate-950/90 border border-slate-800 focus:border-rose-500 text-slate-100 text-base rounded-2xl p-4 outline-none focus:ring-2 focus:ring-rose-500/30 font-mono shadow-inner"
           />
           <button
             onClick={() => handleSubmit(textInput)}

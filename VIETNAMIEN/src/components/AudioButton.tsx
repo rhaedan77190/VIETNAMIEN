@@ -5,8 +5,9 @@ interface AudioButtonProps {
   text: string;
   size?: 'sm' | 'md' | 'lg';
   label?: string;
-  speed?: number; // 0.85 by default, 0.60 for slow
+  speed?: number; // default rate
   rate?: number;
+  showSpeedToggles?: boolean;
 }
 
 export const AudioButton: React.FC<AudioButtonProps> = ({
@@ -14,13 +15,14 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   size = 'md',
   label,
   speed = 0.85,
-  rate
+  rate,
+  showSpeedToggles = true
 }) => {
-  const targetSpeed = rate || speed;
+  const initialSpeed = rate || speed || 0.85;
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [currentRate, setCurrentRate] = useState<number>(targetSpeed);
+  const [currentRate, setCurrentRate] = useState<number>(initialSpeed);
 
-  const speak = (rate: number) => {
+  const speak = (selectedRate: number) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       console.warn('Web Speech API not supported in this browser.');
       return;
@@ -30,7 +32,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'vi-VN'; // Northern Vietnamese locale
-      utterance.rate = rate;
+      utterance.rate = selectedRate;
 
       const voices = window.speechSynthesis.getVoices();
       const viVoice = voices.find(v => v.lang === 'vi-VN' || v.lang.startsWith('vi'));
@@ -49,6 +51,11 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
     }
   };
 
+  const handlePlayRate = (targetRate: number) => {
+    setCurrentRate(targetRate);
+    speak(targetRate);
+  };
+
   const iconSizes = {
     sm: 'w-3.5 h-3.5',
     md: 'w-4 h-4',
@@ -62,39 +69,71 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   };
 
   return (
-    <div className="inline-flex items-center space-x-1">
+    <div className="inline-flex items-center space-x-1.5 flex-wrap gap-y-1">
+      {/* Primary Listen Button */}
       <button
         type="button"
-        onClick={() => {
-          setCurrentRate(0.85);
-          speak(0.85);
-        }}
-        className={`inline-flex items-center space-x-1.5 rounded-xl font-bold transition-all cursor-pointer border ${
-          isPlaying && currentRate === 0.85
+        onClick={() => handlePlayRate(currentRate)}
+        className={`inline-flex items-center space-x-1.5 rounded-xl font-bold transition-all cursor-pointer border shadow-sm ${
+          isPlaying
             ? 'bg-rose-950 border-rose-500 text-rose-300 shadow-md animate-pulse'
             : 'bg-slate-900 border-slate-800 text-rose-400 hover:border-rose-700 hover:bg-slate-850'
         } ${btnPadding[size]}`}
-        title="Écouter la prononciation de Hanoï (Vitesse normale 0.85x)"
+        title={`Écouter la prononciation Hanoï (${currentRate}x)`}
       >
-        {isPlaying && currentRate === 0.85 ? (
+        {isPlaying ? (
           <VolumeX className={iconSizes[size]} />
         ) : (
           <Volume2 className={iconSizes[size]} />
         )}
-        <span>{label || '🔊 Écouter'}</span>
+        <span>{label || `🔊 Écouter (${currentRate}x)`}</span>
       </button>
 
-      <button
-        type="button"
-        onClick={() => {
-          setCurrentRate(0.60);
-          speak(0.60);
-        }}
-        className="px-2 py-1 text-[10px] font-mono font-bold bg-slate-950 border border-slate-800 text-amber-400 hover:border-amber-700 rounded-lg transition-all cursor-pointer"
-        title="Écouter à vitesse lente (0.60x)"
-      >
-        🐢 0.60x
-      </button>
+      {/* Explicit Speed Toggles */}
+      {showSpeedToggles && (
+        <div className="inline-flex items-center space-x-1 bg-slate-950 p-0.5 rounded-xl border border-slate-800/80">
+          <button
+            type="button"
+            onClick={() => handlePlayRate(0.65)}
+            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+              isPlaying && currentRate === 0.65
+                ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-extrabold shadow-sm'
+                : 'border-transparent text-slate-400 hover:text-amber-300 hover:bg-slate-900'
+            }`}
+            title="Vitesse très lente (0.65x)"
+          >
+            🐢 0.65x
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handlePlayRate(0.85)}
+            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+              isPlaying && currentRate === 0.85
+                ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-extrabold shadow-sm'
+                : 'border-transparent text-slate-400 hover:text-emerald-300 hover:bg-slate-900'
+            }`}
+            title="Vitesse naturelle Hanoï (0.85x)"
+          >
+            ⚡ 0.85x
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handlePlayRate(1.0)}
+            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+              isPlaying && currentRate === 1.0
+                ? 'bg-rose-500/20 border-rose-400 text-rose-300 font-extrabold shadow-sm'
+                : 'border-transparent text-slate-400 hover:text-rose-300 hover:bg-slate-900'
+            }`}
+            title="Vitesse standard (1.0x)"
+          >
+            ▶ 1.0x
+          </button>
+        </div>
+      )}
     </div>
   );
 };
+
+export default AudioButton;
