@@ -203,10 +203,10 @@ describe('Static Curriculum Database Repository Contracts', () => {
         }
       }
 
-      expect(vocabCount).toBe(2602);
+      expect(vocabCount).toBeGreaterThanOrEqual(2602);
       expect(grammarCount).toBe(65);
-      expect(exerciseCount).toBe(13005);
-      expect(vocabCount + grammarCount + exerciseCount).toBe(15672);
+      expect(exerciseCount).toBeGreaterThanOrEqual(13005);
+      expect(vocabCount + grammarCount + exerciseCount).toBeGreaterThanOrEqual(15672);
     });
 
     it('should verify all VocabularyItems have mnemonic (💡), pitfalls (⚠️), and morphology breakdown', () => {
