@@ -275,10 +275,10 @@
       {
         "id": "ex-b2-3",
         "type": "pragmatic_dialogue",
-        "prompt": "Dialogue de négociation à Hanoï : 'Dạ, sản phẩm này tốt thật, _____ giá cao quá, em sợ khách mua _____ ép giá.'",
-        "targetAnswer": "cơ mà / bị",
-        "options": ["cơ mà / bị", "tuy nhiên / được", "bởi vì / bị", "nhưng / được"],
-        "explanation": "'cơ mà' exprime la contradiction atténuée et 'bị' le passif négatif."
+        "prompt": "Dialogue de négociation à Hanoï : 'Dạ, sản phẩm này tốt thật, _____ giá cao quá, em sợ khách mua bị ép giá.' (Remplissez le vide avec la particule d'opposition atténuée)",
+        "targetAnswer": "cơ mà",
+        "options": ["cơ mà", "tuy nhiên", "bởi vì", "nhưng"],
+        "explanation": "'cơ mà' exprime la contradiction atténuée."
       }
     ]
   }

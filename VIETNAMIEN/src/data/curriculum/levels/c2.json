@@ -18,7 +18,9 @@
           "french": "Hanoï est célèbre pour la beauté de sa tradition lettrée millénaire."
         },
         "mnemonic": "💡 Formule poétique consacrée célébrant Hanoï.",
-        "pitfalls": ["⚠️ Réservé aux discours littéraires et officiels."]
+        "pitfalls": [
+          "⚠️ Réservé aux discours littéraires et officiels."
+        ]
       },
       {
         "id": "v-c2-2",
@@ -187,6 +189,106 @@
           "vietnamese": "Chẳng thơm cũng thể hoa nhài / Chẳng phong lưu cũng thể người Tràng An.",
           "french": "Même sans fort parfum c'est un jasmin / Même sans grande fortune on reste un habitant de Tràng An."
         }
+      },
+      {
+        "id": "v-c2-lit-1",
+        "word": "Tri kỉ tri bỉ, bách chiến bách thắng",
+        "translation": "Connais ton adversaire et connais-toi toi-même, cent combats cent victoires (Sun Tzu)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Trong đàm phán ngoại giao, tri kỉ tri bỉ bách chiến bách thắng là phương châm cốt lõi.",
+          "french": "En négociation diplomatique, connaître son partenaire et se connaître soi-même est la maxime fondamentale."
+        },
+        "mnemonic": "💡 Maxime stratégique d'origine Hán-Việt tricotée dans le discours érudit.",
+        "pitfalls": [
+          "⚠️ S'emploie dans les analyses géopolitiques et stratégiques C2."
+        ]
+      },
+      {
+        "id": "v-c2-lit-2",
+        "word": "Tiên học lễ, hậu học văn",
+        "translation": "D'abord apprendre la bienséance, ensuite apprendre les lettres (Précepte confucéen d'Hanoï)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Khẩu hiệu tiên học lễ, hậu học văn được khắc tại Văn Miếu - Quốc Tử Giám.",
+          "french": "La maxime 'd'abord la courtoisie, ensuite l'érudition' est gravée au Temple de la Littérature."
+        }
+      },
+      {
+        "id": "v-c2-lit-3",
+        "word": "Chân cứng đá mềm",
+        "translation": "Que tes pieds soient fermes et la pierre tendre (Vœu de ténacité héroïque)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Chúc anh chị lên đường chân cứng đá mềm, hoàn thành xuất sắc sứ mệnh.",
+          "french": "Je vous souhaite une persévérance inébranlable pour accomplir avec brio votre mission."
+        }
+      },
+      {
+        "id": "v-c2-lit-4",
+        "word": "Họa phúc tương y",
+        "translation": "Le malheur et le bonheur sont indissociables et se succèdent (Philosophie Hán-Việt)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Người xưa có câu họa phúc tương y, trong gian khó luôn ẩn chứa cơ hội.",
+          "french": "Les anciens disaient que le malheur porte en lui le bonheur, la crise recèle l'opportunité."
+        }
+      },
+      {
+        "id": "v-c2-lit-5",
+        "word": "Văn dĩ tải đạo",
+        "translation": "La littérature véhicule la morale et la vérité (Esthétique littéraire vietnamienne)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Quan niệm văn dĩ tải đạo thể hiện rõ trong các tác phẩm Nguyễn Trãi.",
+          "french": "La conception littéraire morale s'illustre clairement dans les œuvres de Nguyễn Trãi."
+        }
+      },
+      {
+        "id": "v-c2-lit-6",
+        "word": "Nhân hòa địa lợi thiên thời",
+        "translation": "L'harmonie des hommes, l'avantage du terrain et l'opportunité du climat (Trio de la réussite)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Dự án thành công nhờ hội tụ đủ thiên thời, địa lợi, nhân hòa.",
+          "french": "Le projet a réussi grâce à la réunion parfaite du moment opportun, du terrain idéal et de l'union des hommes."
+        }
+      },
+      {
+        "id": "v-c2-lit-7",
+        "word": "Đồng chu cộng tế",
+        "translation": "Traverser la même tempête sur le même bateau (Solidarité internationale inébranlable)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hai quốc gia cam kết đồng chu cộng tế vượt qua khủng hoảng toàn cầu.",
+          "french": "Les deux nations s'engagent à faire preuve d'une solidarité totale pour surmonter la crise mondiale."
+        }
+      },
+      {
+        "id": "v-c2-lit-8",
+        "word": "Hoài cổ thương kim",
+        "translation": "Nostalgie poétique des dynasties passées et réflexion mélancolique sur le présent",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Bài thơ gợi lên niềm hoài cổ thương kim trước di tích Thăng Long.",
+          "french": "Le poème éveille une profonde nostalgie du passé et une méditation sur le présent devant les vestiges de Thăng Long."
+        }
       }
     ],
     "grammar": [
@@ -204,7 +306,9 @@
           }
         ],
         "mnemonic": "💡 Recherchez la symétrie tonale (Bằng / Trắc) entre les syllabes.",
-        "pitfalls": ["⚠️ Modifiez ne serait-ce qu'une syllabe et le proverbe perd sa valeur rythmique."]
+        "pitfalls": [
+          "⚠️ Modifiez ne serait-ce qu'une syllabe et le proverbe perd sa valeur rythmique."
+        ]
       }
     ],
     "exercises": [
@@ -226,7 +330,12 @@
         "type": "multiple_choice",
         "prompt": "Complétez le vers poétique célèbre d'Hanoï : 'Chẳng thơm cũng thể hoa nhài / Chẳng phong lưu cũng thể người _____'.",
         "targetAnswer": "Tràng An",
-        "options": ["Tràng An", "Thăng Long", "Hà Nội", "Nam Định"],
+        "options": [
+          "Tràng An",
+          "Thăng Long",
+          "Hà Nội",
+          "Nam Định"
+        ],
         "explanation": "'Tràng An' est le mot rimé traditionnel."
       },
       {
@@ -241,7 +350,14 @@
         "type": "classifier_builder",
         "prompt": "Sélectionnez le classificateur d'élite poétique pour désigner un vers de poésie classique Hán-Nôm : « _____ thơ lục bát ».",
         "targetAnswer": "bài",
-        "classifierChoices": ["bài", "con", "cái", "chiếc", "bức", "ngôi"],
+        "classifierChoices": [
+          "bài",
+          "con",
+          "cái",
+          "chiếc",
+          "bức",
+          "ngôi"
+        ],
         "explanation": "'Bài' est le classificateur privilégié pour les poèmes et textes littéraires."
       },
       {
@@ -250,6 +366,114 @@
         "prompt": "Complétez le proverbe moral d'Hanoï : « Uống nước nhớ _____ ». (Rappelez-vous la source)",
         "targetAnswer": "nguồn",
         "explanation": "'Nguồn' signifie la source ou l'origine d'un cours d'eau."
+      }
+    ]
+  },
+  {
+    "id": "lesson-c2-2",
+    "level": "C2",
+    "title": "Haute Érudition, Thành Ngữ 4-Character Idioms & Philosophie Hán-Việt",
+    "description": "Masterclass de niveau bilingue diplomatique : maximes confucéennes, poésie classique et stratégies oratoriques.",
+    "vocabulary": [
+      {
+        "id": "v-c2-lit-1",
+        "word": "Tri kỉ tri bỉ, bách chiến bách thắng",
+        "translation": "Connais ton adversaire et connais-toi toi-même, cent combats cent victoires (Sun Tzu)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Trong đàm phán ngoại giao, tri kỉ tri bỉ bách chiến bách thắng là phương châm cốt lõi.",
+          "french": "En négociation diplomatique, connaître son partenaire et se connaître soi-même est la maxime fondamentale."
+        },
+        "mnemonic": "💡 Maxime stratégique d'origine Hán-Việt tricotée dans le discours érudit.",
+        "pitfalls": [
+          "⚠️ S'emploie dans les analyses géopolitiques et stratégiques C2."
+        ]
+      },
+      {
+        "id": "v-c2-lit-2",
+        "word": "Tiên học lễ, hậu học văn",
+        "translation": "D'abord apprendre la bienséance, ensuite apprendre les lettres (Précepte confucéen d'Hanoï)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Khẩu hiệu tiên học lễ, hậu học văn được khắc tại Văn Miếu - Quốc Tử Giám.",
+          "french": "La maxime 'd'abord la courtoisie, ensuite l'érudition' est gravée au Temple de la Littérature."
+        }
+      },
+      {
+        "id": "v-c2-lit-3",
+        "word": "Chân cứng đá mềm",
+        "translation": "Que tes pieds soient fermes et la pierre tendre (Vœu de ténacité héroïque)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Chúc anh chị lên đường chân cứng đá mềm, hoàn thành xuất sắc sứ mệnh.",
+          "french": "Je vous souhaite une persévérance inébranlable pour accomplir avec brio votre mission."
+        }
+      },
+      {
+        "id": "v-c2-lit-4",
+        "word": "Họa phúc tương y",
+        "translation": "Le malheur et le bonheur sont indissociables et se succèdent (Philosophie Hán-Việt)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Người xưa có câu họa phúc tương y, trong gian khó luôn ẩn chứa cơ hội.",
+          "french": "Les anciens disaient que le malheur porte en lui le bonheur, la crise recèle l'opportunité."
+        }
+      },
+      {
+        "id": "v-c2-lit-5",
+        "word": "Văn dĩ tải đạo",
+        "translation": "La littérature véhicule la morale et la vérité (Esthétique littéraire vietnamienne)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Quan niệm văn dĩ tải đạo thể hiện rõ trong các tác phẩm Nguyễn Trãi.",
+          "french": "La conception littéraire morale s'illustre clairement dans les œuvres de Nguyễn Trãi."
+        }
+      },
+      {
+        "id": "v-c2-lit-6",
+        "word": "Nhân hòa địa lợi thiên thời",
+        "translation": "L'harmonie des hommes, l'avantage du terrain et l'opportunité du climat (Trio de la réussite)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Dự án thành công nhờ hội tụ đủ thiên thời, địa lợi, nhân hòa.",
+          "french": "Le projet a réussi grâce à la réunion parfaite du moment opportun, du terrain idéal et de l'union des hommes."
+        }
+      },
+      {
+        "id": "v-c2-lit-7",
+        "word": "Đồng chu cộng tế",
+        "translation": "Traverser la même tempête sur le même bateau (Solidarité internationale inébranlable)",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hai quốc gia cam kết đồng chu cộng tế vượt qua khủng hoảng toàn cầu.",
+          "french": "Les deux nations s'engagent à faire preuve d'une solidarité totale pour surmonter la crise mondiale."
+        }
+      },
+      {
+        "id": "v-c2-lit-8",
+        "word": "Hoài cổ thương kim",
+        "translation": "Nostalgie poétique des dynasties passées et réflexion mélancolique sur le présent",
+        "cefrLevel": "C2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Bài thơ gợi lên niềm hoài cổ thương kim trước di tích Thăng Long.",
+          "french": "Le poème éveille une profonde nostalgie du passé et une méditation sur le présent devant les vestiges de Thăng Long."
+        }
       }
     ]
   }

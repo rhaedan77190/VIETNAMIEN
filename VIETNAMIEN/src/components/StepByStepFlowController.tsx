@@ -11,7 +11,7 @@ import { CovertDialogue } from './CovertDialogue';
 import { ExerciseCard } from './cards/ExerciseCard';
 import { InlineFeedbackCard } from './cards/InlineFeedbackCard';
 import { updateFSRSState, type FSRSState } from '../engine/fsrs';
-import { loadUserProgress, saveUserProgress, logExerciseToHistory } from '../engine/progress';
+import { loadUserProgress, saveUserProgress, logExerciseToHistory, saveActiveSession } from '../engine/progress';
 import { ArrowRight, BookOpen, GraduationCap, CheckCircle2, RotateCcw, Sparkles, MessageSquare, Layers, Network } from 'lucide-react';
 
 interface StepByStepFlowControllerProps {
@@ -31,6 +31,13 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
   useEffect(() => {
     setSessionState(session);
   }, [session]);
+
+  // Persist every sessionState change to localStorage
+  useEffect(() => {
+    if (sessionState && sessionState.exercises && sessionState.exercises.length > 0) {
+      saveActiveSession(sessionState);
+    }
+  }, [sessionState]);
 
   const currentExercise = sessionState.exercises[sessionState.currentIndex] || sessionState.exercises[0];
   const dense = sessionState.denseLesson;
@@ -145,21 +152,44 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
     <div className="w-full space-y-6">
       {/* Step Banner */}
       <div className="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg backdrop-blur-md">
-        <div className="flex items-center space-x-3 text-xs font-bold">
-          <span className="px-3 py-1 bg-rose-950/90 border border-rose-700/80 text-rose-300 rounded-full font-mono uppercase tracking-wider shadow-sm">
+        {/* Floating Phase Step Badges */}
+        <div className="flex flex-wrap items-center space-x-2 text-xs font-bold">
+          <span className="px-3 py-1.5 rounded-lg bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 font-mono shadow-sm">
             {sessionState.level} CEFR
           </span>
-          <span className="text-slate-200">
-            {subStep === 1 && '📚 Phase 1 : Masterclass 4-Onglets & Immersion C2'}
-            {subStep === 2 && '✏️ Phase 2 : Évaluation & Pratique Interactive'}
-            {subStep === 3 && '🧠 Phase 3 : Rétention FSRS-5 & Ancrage Mémoriel'}
-          </span>
-        </div>
 
-        <div className="text-xs font-mono text-slate-400">
-          {subStep === 1 && `Module : ${dense?.title || 'Masterclass Vietnamien C2'}`}
-          {subStep === 2 && `Progression : ${sessionState.currentIndex + 1} / ${sessionState.exercises.length}`}
-          {subStep === 3 && `Algorithme FSRS-5 Active`}
+          <div className="flex items-center bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+            <button
+              onClick={() => setSubStep(1)}
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
+                subStep === 1
+                  ? 'bg-emerald-700/80 text-emerald-100 shadow-md'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <span>1. Apprendre</span>
+            </button>
+            <button
+              onClick={() => setSubStep(2)}
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
+                subStep === 2
+                  ? 'bg-emerald-700/80 text-emerald-100 shadow-md'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <span>2. Pratiquer</span>
+            </button>
+            <button
+              onClick={() => setSubStep(3)}
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
+                subStep === 3
+                  ? 'bg-emerald-700/80 text-emerald-100 shadow-md'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <span>3. Réviser</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -182,50 +212,26 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
           </div>
 
           {/* 4-Tab Masterclass Navigation Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800">
-            <button
-              onClick={() => setActiveTab('grammar_visualizer')}
-              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'grammar_visualizer'
-                  ? 'bg-rose-950/80 border border-rose-500/60 text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.3)] font-extrabold scale-[1.03] transform'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/50 hover:scale-[1.01]'
-              }`}
-            >
-              <span className="group-hover:animate-pulse">🎯 Tab 1: Grammaire & Visuels</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('vocab_cluster')}
-              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'vocab_cluster'
-                  ? 'bg-emerald-950 border border-emerald-500 text-emerald-300 shadow-lg font-extrabold scale-[1.02]'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-              }`}
-            >
-              <span>📚 Tab 2: Vocab & Hán-Việt</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('covert_dialogue')}
-              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'covert_dialogue'
-                  ? 'bg-purple-950 border border-purple-500 text-purple-300 shadow-lg font-extrabold scale-[1.02]'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-              }`}
-            >
-              <span>🕵️ Tab 3: Covert Dialogue</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('immersion_literature')}
-              className={`py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                activeTab === 'immersion_literature'
-                  ? 'bg-teal-950 border border-teal-500 text-teal-300 shadow-lg font-extrabold scale-[1.02]'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-              }`}
-            >
-              <span>📜 Tab 4: Dual Glossing</span>
-            </button>
+          <div className="flex flex-wrap items-center bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800 gap-1 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'grammar_visualizer', icon: '🎯', label: 'Tab 1: Grammaire & Visuels' },
+              { id: 'vocab_cluster', icon: '📚', label: 'Tab 2: Vocab & Hán-Việt' },
+              { id: 'covert_dialogue', icon: '🕵️', label: 'Tab 3: Covert Dialogue' },
+              { id: 'immersion_literature', icon: '📜', label: 'Tab 4: Dual Glossing' },
+              { id: 'everyday_repetition', icon: '🔄', label: 'Tab 5: Répétition Utile' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as MasterclassTab)}
+                className={`py-2 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 whitespace-nowrap ${
+                  activeTab === tab.id
+                    ? 'bg-emerald-900/60 border border-emerald-500/50 text-emerald-200 shadow-md'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                }`}
+              >
+                <span>{tab.icon} {tab.label}</span>
+              </button>
+            ))}
           </div>
 
           {/* TAB 1: GRAMMAR & VISUALIZER (Grammar Rules, ToneVisualizer, SocialPronounsMatrix & ClassifierBuilder) */}

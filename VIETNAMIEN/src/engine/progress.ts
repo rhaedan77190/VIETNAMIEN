@@ -1,6 +1,41 @@
 import type { UserProgressState, CEFRLevel, ExerciseHistoryLogEntry } from '../types';
+import type { DailySession } from './types';
 
 const STORAGE_KEY = 'vietnamien_nord_user_progress_v1';
+export const ACTIVE_SESSION_STORAGE_KEY = 'vietnamien_nord_active_session_v1';
+
+export function loadActiveSession(): DailySession | null {
+  try {
+    if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') return null;
+    const raw = localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.exercises) && typeof parsed.currentIndex === 'number') {
+      return parsed as DailySession;
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+export function saveActiveSession(session: DailySession): void {
+  try {
+    if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+      localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, JSON.stringify(session));
+    }
+  } catch (e) {
+    console.error('Failed to save active session', e);
+  }
+}
+
+export function clearActiveSession(): void {
+  try {
+    if (typeof localStorage !== 'undefined' && typeof localStorage.removeItem === 'function') {
+      localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+    }
+  } catch (e) {}
+}
 
 export function getInitialUserProgress(): UserProgressState {
   return {
@@ -49,7 +84,9 @@ export function loadUserProgress(): UserProgressState {
 
 export function saveUserProgress(progress: UserProgressState): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
   } catch (e) {
     console.error('Failed to save progress', e);
   }

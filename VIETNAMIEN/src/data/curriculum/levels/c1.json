@@ -18,7 +18,9 @@
           "french": "Hanoï est le centre culturel séculaire du Vietnam."
         },
         "mnemonic": "💡 Terme Hán-Việt : Văn (écrit/lettre) + Hóa (transformation).",
-        "pitfalls": ["⚠️ Les composés Hán-Việt inversent souvent l'ordre des qualificatifs."]
+        "pitfalls": [
+          "⚠️ Les composés Hán-Việt inversent souvent l'ordre des qualificatifs."
+        ]
       },
       {
         "id": "v-c1-2",
@@ -188,6 +190,108 @@
           "vietnamese": "Tradition Tôn sư trọng đạo.",
           "french": "La tradition de vénération envers les maîtres et la morale."
         }
+      },
+      {
+        "id": "v-c1-dip-1",
+        "word": "Ngoại giao cây tre",
+        "translation": "Diplomatie du bambou (Souplesse stratégique et fermeté des principes)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "phoneticsHint": "[ŋwaːi˧˨ʔ ʝaːw˧ kay˧ ʈɛ˧]",
+        "exampleSentence": {
+          "vietnamese": "Chính sách ngoại giao cây tre giúp Việt Nam giữ vững cân bằng chiến lược.",
+          "french": "La politique de la diplomatie du bambou aide le Vietnam à maintenir son équilibre stratégique."
+        },
+        "mnemonic": "💡 Le bambou a des racines solides (principes) et des branches souples (diplomatie).",
+        "pitfalls": [
+          "⚠️ Expression politique consacrée en diplomatie vietnamienne."
+        ]
+      },
+      {
+        "id": "v-c1-dip-2",
+        "word": "Chủ quyền quốc gia",
+        "translation": "Souveraineté nationale (Hán-Việt : Chủ + Quyền + Quốc + Gia)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "phoneticsHint": "[tɕu˧˩ quyən˨˩ quoc˥ ʝa˧]",
+        "exampleSentence": {
+          "vietnamese": "Bảo vệ chủ quyền quốc gia là nhiệm vụ thiêng liêng hàng đầu.",
+          "french": "La défense de la souveraineté nationale est le devoir sacré suprême."
+        }
+      },
+      {
+        "id": "v-c1-dip-3",
+        "word": "Đối tác chiến lược toàn diện",
+        "translation": "Partenariat stratégique global (Statut diplomatique d'alliance suprême)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hai nước đã nâng cấp quan hệ lên đối tác chiến lược toàn diện.",
+          "french": "Les deux pays ont élevé leurs relations au rang de partenariat stratégique global."
+        }
+      },
+      {
+        "id": "v-c1-dip-4",
+        "word": "Hiệp định song phương",
+        "translation": "Accord bilatéral / Traité entre deux parties",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hiệp định song phương mở ra nhiều cơ hội hợp tác kinh tế.",
+          "french": "L'accord bilatéral ouvre de nombreuses opportunités de coopération économique."
+        }
+      },
+      {
+        "id": "v-c1-dip-5",
+        "word": "Toàn vẹn lãnh thổ",
+        "translation": "Intégrité territoriale",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Tuyên bố chung nhấn mạnh sự tôn trọng toàn vẹn lãnh thổ.",
+          "french": "La déclaration commune souligne le respect de l'intégrité territoriale."
+        }
+      },
+      {
+        "id": "v-c1-dip-6",
+        "word": "Đa phương hóa",
+        "translation": "Multilatéralisation des relations diplomatiques",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Đường lối đa phương hóa quan hệ quốc tế của Nhà nước.",
+          "french": "La ligne de multilatéralisation des relations internationales de l'État."
+        }
+      },
+      {
+        "id": "v-c1-dip-7",
+        "word": "Công pháp quốc tế",
+        "translation": "Droit international public (Formule juridique Hán-Việt)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Giải quyết mọi tranh chấp trên cơ sở công pháp quốc tế.",
+          "french": "Régler tous les différends sur la base du droit international public."
+        }
+      },
+      {
+        "id": "v-c1-dip-8",
+        "word": "Bảo hộ công dân",
+        "translation": "Protection consulaire et des citoyens à l'étranger",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Đại sứ quán thực hiện tốt công tác bảo hộ công dân.",
+          "french": "L'ambassade accomplit avec succès sa mission de protection consulaire."
+        }
       }
     ],
     "grammar": [
@@ -205,7 +309,9 @@
           }
         ],
         "mnemonic": "💡 Repérez les racines Sino-Vietnamiennes récurrentes (Văn, Quốc, Kinh, Đại).",
-        "pitfalls": ["⚠️ Ne pas utiliser de mots très formels Hán-Việt dans le langage de rue sans raison."]
+        "pitfalls": [
+          "⚠️ Ne pas utiliser de mots très formels Hán-Việt dans le langage de rue sans raison."
+        ]
       }
     ],
     "exercises": [
@@ -213,8 +319,13 @@
         "id": "ex-c1-1",
         "type": "multiple_choice",
         "prompt": "Que signifie le terme sino-vietnamien 'Văn hóa' ?",
-        "targetAnswer": "Culture / Patrimoine",
-        "options": ["Culture / Patrimoine", "Histoire politique", "Économie", "Géographie"],
+        "targetAnswer": "Culture",
+        "options": [
+          "Culture",
+          "Histoire politique",
+          "Économie",
+          "Géographie"
+        ],
         "explanation": "'Văn hóa' désigne la culture et le patrimoine."
       },
       {
@@ -222,8 +333,123 @@
         "type": "multiple_choice",
         "prompt": "Quel nom historique désigne Hanoï lors de sa fondation en 1010 par Lý Thái Tổ ?",
         "targetAnswer": "Thăng Long",
-        "options": ["Thăng Long", "Tràng An", "Phú Xuân", "Gia Định"],
+        "options": [
+          "Thăng Long",
+          "Tràng An",
+          "Phú Xuân",
+          "Gia Định"
+        ],
         "explanation": "'Thăng Long' (Le dragon prenant son envol) est le nom historique d'Hanoï."
+      }
+    ]
+  },
+  {
+    "id": "lesson-c1-2",
+    "level": "C1",
+    "title": "Diplomatie, Traités Internationaux & Relations Multilatérales à Hanoï",
+    "description": "Maîtrise de la rhétorique diplomatique vietnamienne, du droit international et des discours d'État.",
+    "vocabulary": [
+      {
+        "id": "v-c1-dip-1",
+        "word": "Ngoại giao cây tre",
+        "translation": "Diplomatie du bambou (Souplesse stratégique et fermeté des principes)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "phoneticsHint": "[ŋwaːi˧˨ʔ ʝaːw˧ kay˧ ʈɛ˧]",
+        "exampleSentence": {
+          "vietnamese": "Chính sách ngoại giao cây tre giúp Việt Nam giữ vững cân bằng chiến lược.",
+          "french": "La politique de la diplomatie du bambou aide le Vietnam à maintenir son équilibre stratégique."
+        },
+        "mnemonic": "💡 Le bambou a des racines solides (principes) et des branches souples (diplomatie).",
+        "pitfalls": [
+          "⚠️ Expression politique consacrée en diplomatie vietnamienne."
+        ]
+      },
+      {
+        "id": "v-c1-dip-2",
+        "word": "Chủ quyền quốc gia",
+        "translation": "Souveraineté nationale (Hán-Việt : Chủ + Quyền + Quốc + Gia)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "phoneticsHint": "[tɕu˧˩ quyən˨˩ quoc˥ ʝa˧]",
+        "exampleSentence": {
+          "vietnamese": "Bảo vệ chủ quyền quốc gia là nhiệm vụ thiêng liêng hàng đầu.",
+          "french": "La défense de la souveraineté nationale est le devoir sacré suprême."
+        }
+      },
+      {
+        "id": "v-c1-dip-3",
+        "word": "Đối tác chiến lược toàn diện",
+        "translation": "Partenariat stratégique global (Statut diplomatique d'alliance suprême)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hai nước đã nâng cấp quan hệ lên đối tác chiến lược toàn diện.",
+          "french": "Les deux pays ont élevé leurs relations au rang de partenariat stratégique global."
+        }
+      },
+      {
+        "id": "v-c1-dip-4",
+        "word": "Hiệp định song phương",
+        "translation": "Accord bilatéral / Traité entre deux parties",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Hiệp định song phương mở ra nhiều cơ hội hợp tác kinh tế.",
+          "french": "L'accord bilatéral ouvre de nombreuses opportunités de coopération économique."
+        }
+      },
+      {
+        "id": "v-c1-dip-5",
+        "word": "Toàn vẹn lãnh thổ",
+        "translation": "Intégrité territoriale",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Tuyên bố chung nhấn mạnh sự tôn trọng toàn vẹn lãnh thổ.",
+          "french": "La déclaration commune souligne le respect de l'intégrité territoriale."
+        }
+      },
+      {
+        "id": "v-c1-dip-6",
+        "word": "Đa phương hóa",
+        "translation": "Multilatéralisation des relations diplomatiques",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Đường lối đa phương hóa quan hệ quốc tế của Nhà nước.",
+          "french": "La ligne de multilatéralisation des relations internationales de l'État."
+        }
+      },
+      {
+        "id": "v-c1-dip-7",
+        "word": "Công pháp quốc tế",
+        "translation": "Droit international public (Formule juridique Hán-Việt)",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Giải quyết mọi tranh chấp trên cơ sở công pháp quốc tế.",
+          "french": "Régler tous les différends sur la base du droit international public."
+        }
+      },
+      {
+        "id": "v-c1-dip-8",
+        "word": "Bảo hộ công dân",
+        "translation": "Protection consulaire et des citoyens à l'étranger",
+        "cefrLevel": "C1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Đại sứ quán thực hiện tốt công tác bảo hộ công dân.",
+          "french": "L'ambassade accomplit avec succès sa mission de protection consulaire."
+        }
       }
     ]
   }

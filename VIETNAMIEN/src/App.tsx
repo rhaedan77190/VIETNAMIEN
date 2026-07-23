@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { loadUserProgress, updateStreak, saveUserProgress } from './engine/progress';
+import { loadUserProgress, updateStreak, saveUserProgress, loadActiveSession, saveActiveSession, clearActiveSession } from './engine/progress';
 import { calculateNextDailySession } from './engine/scheduler';
 import type { DailySession, SessionCompletionSummary } from './engine/types';
 import type { CEFRLevel } from './types/curriculum';
@@ -16,7 +16,13 @@ export function App() {
   });
 
   const [activeSession, setActiveSession] = useState<DailySession>(() => {
-    return calculateNextDailySession(userProgress);
+    const saved = loadActiveSession();
+    if (saved && saved.level === userProgress.currentLevel && Array.isArray(saved.exercises) && saved.exercises.length > 0) {
+      return saved;
+    }
+    const newSession = calculateNextDailySession(userProgress);
+    saveActiveSession(newSession);
+    return newSession;
   });
 
   const [isVaultOpen, setIsVaultOpen] = useState<boolean>(false);
@@ -61,13 +67,17 @@ export function App() {
     };
     saveUserProgress(updatedProgress);
     setUserProgress(updatedProgress);
-    setActiveSession(calculateNextDailySession(updatedProgress));
+    const newSess = calculateNextDailySession(updatedProgress);
+    saveActiveSession(newSess);
+    setActiveSession(newSess);
   };
 
   const handleContinueNextSession = () => {
     const updatedProgress = loadUserProgress();
     setUserProgress(updatedProgress);
-    setActiveSession(calculateNextDailySession(updatedProgress));
+    const newSess = calculateNextDailySession(updatedProgress);
+    saveActiveSession(newSess);
+    setActiveSession(newSess);
   };
 
   return (

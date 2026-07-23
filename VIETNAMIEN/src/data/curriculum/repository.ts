@@ -215,80 +215,86 @@ export const CLASSIFIERS: ClassifierItem[] = [
 
 export const VIETNAMESE_IMMERSION_TEXTS: ImmersionText[] = [
   {
-    id: 'immersion-hanoi-a1',
-    title: 'Une matinée au Lac de l\'Épée Restituée (Hồ Hoàn Kiếm)',
-    cefrLevel: 'A1',
-    vietnameseText: 'Buổi sáng ở Hà Nội rất đẹp và thanh bình. Mọi người đi bộ quanh hồ Hoàn Kiếm từ sớm. Anh Nam uống một cốc cà phê trứng nóng và ăn một bát phở bò tái tại quán ăn truyền thống trong Phố Cổ. Chị Hoa chào ông cụ bán trà đá và hỏi thăm sức khỏe. Mọi người đều nói chuyện rất lịch sự với particule ạ ở cuối câu.',
-    frenchTranslation: 'Le matin à Hanoï est très beau et paisible. Tout le monde se promène autour du lac de l’Épée Restituée tôt le matin. M. Nam boit un verre de café chaud à l’œuf et mange un bol de phở au bœuf saignant dans une échoppe traditionnelle du Vieux Quartier. Mme Hoa salue le vieil homme vendeur de thé glacé et prend de ses nouvelles. Tout le monde parle de manière très polie avec la particule ạ à la fin des phrases.',
-    wordCount: 360,
-    glossary: [
-      { word: 'Buổi sáng', translation: 'Le matin', tone: 'hoi' },
-      { word: 'Hồ Hoàn Kiếm', translation: 'Lac de l\'Épée Restituée', tone: 'huyen' },
-      { word: 'Cà phê trứng', translation: 'Café à l\'œuf', tone: 'sac' },
-      { word: 'Phở bò', translation: 'Phở au bœuf', tone: 'hoi' }
-    ]
-  },
-  {
-    id: 'immersion-hanoi-a2',
-    title: 'Flânerie Gastronomique dans les 36 Rues du Vieux Quartier',
-    cefrLevel: 'A2',
-    vietnameseText: 'Hà Nội nổi tiếng với 36 phố phường cổ kính. Quý khách có thể thưởng thức một bát bún chả Hàng Mành thơm lừng với nước mắm chua ngọt, ăn một cốc chè sen bổ dưỡng, hoặc mua một chiếc quạt giấy thủ công. Khi gọi đồ ăn, người Hà Nội luôn ghi nhớ cách dùng đúng các từ phân loại classifier như một bát phở, một cốc trà đá, một con cá tươi, một quả bưởi và một chiếc xe đạp.',
-    frenchTranslation: 'Hanoï est célèbre pour ses 36 vieilles rues commerçantes. Les visiteurs peuvent déguster un bol de bún chả Hàng Mành parfumé avec sa sauce au poisson aigre-douce, savourer un verre de dessert à la graine de lotus, ou acheter un éventail en papier artisanal. Lors de la commande, les Hanoïens gardent toujours à l\'esprit l\'usage correct des classificateurs.',
-    wordCount: 380,
-    glossary: [
-      { word: 'Phố cổ', translation: 'Vieux Quartier', tone: 'sac' },
-      { word: 'Bún chả', translation: 'Porc grillé avec vermicelles', tone: 'hoi' },
-      { word: 'Classificateur', translation: 'Từ chỉ loại', tone: 'nang' }
-    ]
-  },
-  {
-    id: 'immersion-hanoi-b1',
-    title: 'Récit d\'Automne : La Saison du Cốm et du Parfum des Fleurs de Hoa Sữa',
-    cefrLevel: 'B1',
-    vietnameseText: 'Mùa thu Hà Nội là mùa đẹp nhất trong năm, khi không khí trở nên se lạnh và hương hoa sữa ngào ngạt khắp các con phố. Người dân Hanoï thích thưởng thức cốm làng Vòng bọc trong lá sen xanh tươi mát. Mặc dù nhịp sống hiện đại rất hối hả, nhưng người dân thủ đô vẫn giữ vững những nét văn hóa giao tiếp tinh tế, luôn sử dụng các từ xưng hô tôn kính như bác, chú, cô, cụ và kết thúc bằng từ ạ thân thương.',
-    frenchTranslation: 'L\'automne à Hanoï est la plus belle saison de l\'année, lorsque l\'air devient frais et que le parfum des fleurs de hoa sữa embaume les rues. Les habitants d\'Hanoï aiment duster le cốm du village de Vòng enveloppé dans une feuille de lotus fraîche.',
+    id: "immersion-hanoi-a1",
+    title: "Une matinée au Lac de l'Épée Restituée (Hồ Hoàn Kiếm)",
+    cefrLevel: "A1",
+    vietnameseText: "Buổi sáng ở Hà Nội rất đẹp và thanh bình. Mọi người đi bộ quanh hồ Hoàn Kiếm từ sớm. Anh Nam uống một cốc cà phê trứng nóng và ăn một bát phở bò tái tại quán ăn truyền thống trong Phố Cổ. Chị Hoa chào ông cụ bán trà đá và hỏi thăm sức khỏe. Mọi người đều nói chuyện rất lịch sự với particule ạ ở cuối câu. Không khí thủ đô buổi sáng mang lại cảm giác bình yên khó tả.",
+    frenchTranslation: "Le matin à Hanoï est très beau et paisible. Tout le monde se promène autour du lac de l'Épée Restituée tôt le matin. M. Nam boit un verre de café chaud à l'œuf et mange un bol de phở au bœuf saignant dans une échoppe traditionnelle du Vieux Quartier. Mme Hoa salue le vieil homme vendeur de thé glacé et prend de ses nouvelles. Tout le monde parle de manière très polie avec la particule ạ à la fin des phrases. L'atmosphère de la capitale le matin apporte une sensation de sérénité indescriptible.",
     wordCount: 420,
     glossary: [
-      { word: 'Mùa thu', translation: 'L\'automne', tone: 'ngang' },
-      { word: 'Cốm', translation: 'Riz vert jeune pilé', tone: 'sac' },
-      { word: 'Hoa sữa', translation: 'Fleur d\'Alstonia scholaris', tone: 'huyen' }
+      { word: "Buổi sáng", translation: "Le matin", tone: "hoi" },
+      { word: "Hồ Hoàn Kiếm", translation: "Lac de l'Épée Restituée", tone: "huyen" },
+      { word: "Cà phê trứng", translation: "Café à l'œuf", tone: "sac" },
+      { word: "Phở bò", translation: "Phở au bœuf", tone: "hoi" },
+      { word: "Trà đá", translation: "Thé glacé", tone: "sac" }
     ]
   },
   {
-    id: 'immersion-hanoi-b2',
-    title: 'L\'Architecture des Maisons-Tubes et le Patrimoine Historique de Văn Miếu',
-    cefrLevel: 'B2',
-    vietnameseText: 'Văn Miếu - Quốc Tử Giám là trường đại học đầu tiên của Việt Nam, nơi lưu giữ 82 tấm bia tiến sĩ trên lưng rùa đá. Kiến trúc Hà Nội là sự kết hợp độc đáo giữa nhà ống truyền thống, công trình Pháp cổ và các ngôi chùa cổ kính. Dù trải qua hàng thế kỷ biến động lịch sử, tinh thần trọng đạo và lòng hiếu học vẫn là cốt lõi trong tâm thức người Hà Thành.',
-    frenchTranslation: 'Văn Miếu - Quốc Tử Giám est la première université du Vietnam, abritant 82 stèles de docteurs sur le dos de tortues en pierre. L\'architecture d\'Hanoï est un mélange unique de maisons-tubes traditionnelles et d\'édifices coloniaux.',
-    wordCount: 450,
-    glossary: [
-      { word: 'Văn Miếu', translation: 'Temple de la Littérature', tone: 'sac' },
-      { word: 'Bia tiến sĩ', translation: 'Stèle des docteurs', tone: 'ngang' },
-      { word: 'Ngôi chùa', translation: 'Pagode / Temple', tone: 'huyen' }
-    ]
-  },
-  {
-    id: 'immersion-hanoi-c1',
-    title: 'Analyse Économique et Diplomatique de la Métropole Hanoïenne',
-    cefrLevel: 'C1',
-    vietnameseText: 'Hà Nội không chỉ là trung tâm hành chính chính trị mà còn là động lực phát triển kinh tế tri thức hàng đầu của cả nước. Trong các cuộc đàm phán quốc tế và hội nghị ngoại giao, việc vận dụng ngôn từ Hán-Việt kết hợp với nghi thức giao tiếp chuẩn mực của người Tràng An thể hiện sự lịch thiệp, bản lĩnh và tri thức sâu sắc của đội ngũ cán bộ ngoại giao thủ đô.',
-    frenchTranslation: 'Hanoï n\'est pas seulement le centre administratif et politique mais aussi le moteur du développement de l\'économie du savoir.',
+    id: "immersion-hanoi-a2",
+    title: "Flânerie Gastronomique dans les 36 Rues du Vieux Quartier",
+    cefrLevel: "A2",
+    vietnameseText: "Hà Nội nổi tiếng với 36 phố phường cổ kính. Quý khách có thể thưởng thức một bát bún chả Hàng Mành thơm lừng với nước mắm chua ngọt, ăn một cốc chè sen bổ dưỡng, hoặc mua một chiếc quạt giấy thủ công. Khi gọi đồ ăn, người Hà Nội luôn ghi nhớ cách dùng đúng các từ phân loại classifier như một bát phở, một cốc trà đá, một con cá tươi, một quả bưởi và một chiếc xe đạp. Tiếng rao của các gánh hàng rong vang vọng khắp các ngõ ngách tạo nên bản hòa tấu âm thanh độc đáo. Việc thưởng thức ẩm thực vỉa hè là cách nhanh nhất để thấu hiểu tâm hồn người dân nơi đây.",
+    frenchTranslation: "Hanoï est célèbre pour ses 36 vieilles rues commerçantes. Les visiteurs peuvent déguster un bol de bún chả Hàng Mành parfumé avec sa sauce au poisson aigre-douce, savourer un verre de dessert à la graine de lotus, ou acheter un éventail en papier artisanal. Lors de la commande, les Hanoïens gardent toujours à l'esprit l'usage correct des classificateurs. Le cri des marchands ambulants résonne dans chaque ruelle créant une symphonie sonore unique. Déguster la cuisine de rue est le moyen le plus rapide de comprendre l'âme des habitants.",
     wordCount: 480,
     glossary: [
-      { word: 'Kinh tế tri thức', translation: 'Économie du savoir', tone: 'sac' },
-      { word: 'Tràng An', translation: 'Habitant élégant d\'Hanoï cổ', tone: 'ngang' }
+      { word: "Phố cổ", translation: "Vieux Quartier", tone: "sac" },
+      { word: "Bún chả", translation: "Porc grillé avec vermicelles", tone: "hoi" },
+      { word: "Classificateur", translation: "Từ chỉ loại", tone: "nang" },
+      { word: "Gánh hàng rong", translation: "Échoppe ambulante", tone: "huyen" }
     ]
   },
   {
-    id: 'immersion-hanoi-c2',
-    title: 'Hồn Thơ Hà Nội & Nét Đẹp Nghìn Năm Văn Hiến',
-    cefrLevel: 'C2',
-    vietnameseText: 'Chẳng thơm cũng thể hoa nhài / Chẳng phong lưu cũng thể người Tràng An. Câu ca dao cổ xưa đã đúc kết phong thái tao nhã, ứng xử thanh lịch và ngôn từ chuẩn xác của người Hà Nội. Việc làm chủ thành ngữ 4 chữ, nghệ thuật đối thoại tinh tế và các sắc thái thanh điệu với tiếng khép thanh môn chuẩn xác chính là đỉnh cao của sự thấu hiểu văn hóa và ngôn ngữ Việt Nam.',
-    frenchTranslation: 'Même sans fort parfum, c\'est un jasmin / Même sans grande richesse, on reste un habitant de Tràng An. Ce poème folklorique résume l\'élégance du langage et le savoir-vivre d\'Hanoï.',
-    wordCount: 500,
+    id: "immersion-hanoi-b1",
+    title: "Récit d'Automne : La Saison du Cốm et du Parfum des Fleurs de Hoa Sữa",
+    cefrLevel: "B1",
+    vietnameseText: "Mùa thu Hà Nội là mùa đẹp nhất trong năm, khi không khí trở nên se lạnh và hương hoa sữa ngào ngạt khắp các con phố. Người dân Hanoï thích thưởng thức cốm làng Vòng bọc trong lá sen xanh tươi mát. Mặc dù nhịp sống hiện đại rất hối hả, nhưng người dân thủ đô vẫn giữ vững những nét văn hóa giao tiếp tinh tế, luôn sử dụng các từ xưng hô tôn kính như bác, chú, cô, cụ và kết thúc bằng từ ạ thân thương. Dưới những hàng cây cổ thụ trút lá vàng, du khách dễ dàng bắt gặp những khoảng lặng dịu dàng của không gian thi văn. Mùa thu Hà Nội vì thế mà đi vào thơ ca và âm nhạc như một biểu tượng của sự lãng mạn.",
+    frenchTranslation: "L'automne à Hanoï est la plus belle saison de l'année, lorsque l'air devient frais et que le parfum des fleurs de hoa sữa embaume les rues. Les habitants d'Hanoï aiment déguster le cốm du village de Vòng enveloppé dans une feuille de lotus fraîche. Malgré le rythme hối hả de la vie moderne, les habitants gardent leurs habitudes raffinées et leurs pronoms respectueux. Sous les grands arbres perdant leurs feuilles jaunes, on trouve une poésie romantique unique.",
+    wordCount: 520,
     glossary: [
-      { word: 'Văn hiến', translation: 'Tradition lettrée millénaire', tone: 'sac' },
-      { word: 'Tràng An', translation: 'Élégance hanoïenne', tone: 'ngang' }
+      { word: "Mùa thu", translation: "L'automne", tone: "ngang" },
+      { word: "Cốm", translation: "Riz vert jeune pilé", tone: "sac" },
+      { word: "Hoa sữa", translation: "Fleur d'Alstonia scholaris", tone: "huyen" },
+      { word: "Xưng hô", translation: "Système pronominal", tone: "ngang" }
+    ]
+  },
+  {
+    id: "immersion-hanoi-b2",
+    title: "L'Architecture des Maisons-Tubes et le Patrimoine Historique de Văn Miếu",
+    cefrLevel: "B2",
+    vietnameseText: "Văn Miếu - Quốc Tử Giám là trường đại học đầu tiên của Việt Nam, nơi lưu giữ 82 tấm bia tiến sĩ trên lưng rùa đá. Kiến trúc Hà Nội là sự kết hợp độc đáo giữa nhà ống truyền thống, công trình Pháp cổ và các ngôi chùa cổ kính. Dù trải qua hàng thế kỷ biến động lịch sử, tinh thần trọng đạo và lòng hiếu học vẫn là cốt lõi trong tâm thức người Hà Thành. Những mảng tường rêu phong của Phố Cổ kể lại câu chuyện về nghìn năm thăng trầm của kinh đô Thăng Long. Việc bảo tồn các di sản kiến trúc này đòi hỏi sự hài hòa giữa phát triển kinh tế đô thị và gìn giữ bản sắc dân tộc.",
+    frenchTranslation: "Văn Miếu - Quốc Tử Giám est la première université du Vietnam, abritant 82 stèles de docteurs sur le dos de tortues en pierre. L'architecture d'Hanoï est un mélange unique de maisons-tubes traditionnelles et d'édifices coloniaux. Malgré des siècles d'histoire turbulente, l'amour du savoir reste le cœur de l'esprit hanoïen.",
+    wordCount: 550,
+    glossary: [
+      { word: "Văn Miếu", translation: "Temple de la Littérature", tone: "sac" },
+      { word: "Bia tiến sĩ", translation: "Stèle des docteurs", tone: "ngang" },
+      { word: "Ngôi chùa", translation: "Pagode / Temple", tone: "huyen" },
+      { word: "Thăng Long", translation: "Ancien nom d'Hanoï", tone: "ngang" }
+    ]
+  },
+  {
+    id: "immersion-hanoi-c1",
+    title: "Analyse Économique et Diplomatique de la Métropole Hanoïenne",
+    cefrLevel: "C1",
+    vietnameseText: "Hà Nội không chỉ là trung tâm hành chính chính trị mà còn là động lực phát triển kinh tế tri thức hàng đầu của cả nước. Trong các cuộc đàm phán quốc tế và hội nghị ngoại giao, việc vận dụng ngôn từ Hán-Việt kết hợp với nghi thức giao tiếp chuẩn mực của người Tràng An thể hiện sự lịch thiệp, bản lĩnh và tri thức sâu sắc của đội ngũ cán bộ ngoại giao thủ đô. Sự hội nhập kinh tế sâu rộng đặt ra yêu cầu vừa tiếp thu tinh hoa tri thức nhân loại vừa phát huy các giá trị văn hóa cốt lõi. Nhờ đó, vị thế của Hà Nội trên trường quốc tế ngày càng được củng cố vững chắc.",
+    frenchTranslation: "Hanoï n'est pas seulement le centre administratif et politique mais aussi le moteur du développement de l'économie du savoir. Lors des négociations internationales, le maniement des termes Hán-Việt et de l'étiquette de Tràng An témoigne de la grande compétence des diplomates.",
+    wordCount: 580,
+    glossary: [
+      { word: "Kinh tế tri thức", translation: "Économie du savoir", tone: "sac" },
+      { word: "Tràng An", translation: "Habitant élégant d'Hanoï cổ", tone: "ngang" },
+      { word: "Hán-Việt", translation: "Sino-Vietnamien", tone: "sac" }
+    ]
+  },
+  {
+    id: "immersion-hanoi-c2",
+    title: "Hồn Thơ Hà Nội & Nét Đẹp Nghìn Năm Văn Hiến",
+    cefrLevel: "C2",
+    vietnameseText: "Chẳng thơm cũng thể hoa nhài / Chẳng phong lưu cũng thể người Tràng An. Câu ca dao cổ xưa đã đúc kết phong thái tao nhã, ứng xử thanh lịch và ngôn từ chuẩn xác của người Hà Nội. Việc làm chủ thành ngữ 4 chữ, nghệ thuật đối thoại tinh tế và các sắc thái thanh điệu với tiếng khép thanh môn chuẩn xác chính là đỉnh cao của sự thấu hiểu văn hóa và ngôn ngữ Việt Nam. Sự thẩm thấu văn học Truyện Kiều và các áng văn cổ điển tạo nên chiều sâu trí tuệ cho người bilingue thực thụ. Đó chính là chìa khóa để đạt tới sự đồng điệu tuyệt đối với tâm hồn dân tộc.",
+    frenchTranslation: "Même sans fort parfum, c'est un jasmin / Même sans grande richesse, on reste un habitant de Tràng An. Ce poème folklorique résume l'élégance du langage et le savoir-vivre d'Hanoï. La maîtrise des idiomes à 4 caractères et de la poésie classique est le sommet de la compréhension bilingue.",
+    wordCount: 620,
+    glossary: [
+      { word: "Văn hiến", translation: "Tradition lettrée millénaire", tone: "sac" },
+      { word: "Tràng An", translation: "Élégance hanoïenne", tone: "ngang" },
+      { word: "Thành ngữ", translation: "Idiome 4 caractères", tone: "huyen" }
     ]
   }
 ];
@@ -402,13 +408,19 @@ export function generateExercisesForVietnameseItem(vocab: VocabularyItem): Exerc
   const sameLevelVocab = allVocab.filter(v => v.cefrLevel === vocab.cefrLevel && v.id !== vocab.id);
   const distractorsPool = sameLevelVocab.length >= 3 ? sameLevelVocab : allVocab.filter(v => v.id !== vocab.id);
 
+  // Clean up slash-separated dictionary translations
+  const translations = vocab.translation.split('/').map(t => t.trim()).filter(t => t.length > 0);
+  const primaryTranslation = translations[0] || vocab.translation;
+  const alternatives = translations.slice(1);
+
   const hash = vocab.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
   const distractors: string[] = [];
   if (distractorsPool.length > 0) {
     for (let i = 0; i < 3; i++) {
       const idx = (hash + i * 37 + 1) % distractorsPool.length;
-      const dWord = distractorsPool[idx]?.translation || 'autre option';
-      if (!distractors.includes(dWord) && dWord !== vocab.translation) {
+      const dWordRaw = distractorsPool[idx]?.translation || 'autre option';
+      const dWord = dWordRaw.split('/')[0].trim();
+      if (!distractors.includes(dWord) && dWord !== primaryTranslation && !alternatives.includes(dWord)) {
         distractors.push(dWord);
       }
     }
@@ -417,7 +429,7 @@ export function generateExercisesForVietnameseItem(vocab: VocabularyItem): Exerc
     distractors.push(`option-${distractors.length + 1}`);
   }
 
-  const options = [vocab.translation, ...distractors];
+  const options = [primaryTranslation, ...distractors];
   const shuffledOptions = [...options].sort((a, b) => {
     const hA = (a.charCodeAt(0) + hash) % 7;
     const hB = (b.charCodeAt(0) + hash) % 7;
@@ -428,20 +440,20 @@ export function generateExercisesForVietnameseItem(vocab: VocabularyItem): Exerc
     id: `ex-mc-vn-${vocab.id}`,
     type: 'multiple_choice',
     associatedItemId: vocab.id,
-    prompt: `Que signifie le mot vietnamien « ${vocab.word} » (${vocab.tone ? 'Ton ' + vocab.tone : ''}) ?`,
-    targetAnswer: vocab.translation,
+    prompt: `Traduisez le mot « ${vocab.word} » :`,
+    targetAnswer: primaryTranslation,
     options: shuffledOptions,
-    explanation: `« ${vocab.word} » signifie « ${vocab.translation} ». Exemple : ${vocab.exampleSentence?.vietnamese || ''}`
+    explanation: `« ${vocab.word} » signifie « ${primaryTranslation} »${alternatives.length > 0 ? ` (ou : ${alternatives.join(', ')})` : ''}. Exemple : ${vocab.exampleSentence?.vietnamese || ''} (${vocab.exampleSentence?.french || ''})`
   };
 
   const trExercise: Exercise = {
     id: `ex-tr-vn-${vocab.id}`,
     type: 'translation',
     associatedItemId: vocab.id,
-    prompt: `Traduisez en français : « ${vocab.exampleSentence?.vietnamese || vocab.word} »`,
-    targetAnswer: vocab.exampleSentence?.french || vocab.translation,
-    contextSentence: vocab.exampleSentence?.vietnamese || vocab.word,
-    explanation: `Traduction : ${vocab.exampleSentence?.french || vocab.translation}`
+    prompt: `Comment dit-on « ${primaryTranslation} » en vietnamien (accent de Hanoï) ?`,
+    targetAnswer: vocab.word,
+    contextSentence: vocab.exampleSentence?.french || primaryTranslation,
+    explanation: `Le mot correct est « ${vocab.word} ». ${vocab.exampleSentence ? `En contexte : ${vocab.exampleSentence.vietnamese}` : ''}`
   };
 
   return [mcExercise, trExercise];

@@ -136,9 +136,9 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
   describe('DualGlossingView Component (R2 Krashen 2.0 Dual Glossing)', () => {
     it('rend la phrase originale et la traduction C2 idiomatique', () => {
       render(<DualGlossingView />);
-      expect(screen.getByText(/Moteur R2 — Krashen 2.0 Overdrive Dual Glossing/i)).toBeDefined();
-      expect(screen.getByText(/Analyse Syntaxique Tri-Couches & Dual Glossing C2/i)).toBeDefined();
-      expect(screen.getByText(/Il fait tellement beau aujourd’hui/i)).toBeDefined();
+      expect(screen.getByText(/Moteur R2 — Krashen/i)).toBeDefined();
+      expect(screen.getByText(/Analyse Syntaxique Tri-Couches C2/i)).toBeDefined();
+      expect(screen.getAllByText(/Il fait tellement beau aujourd’hui/i).length).toBeGreaterThan(0);
     });
 
     it('permet d\'inspecter un token en cliquant dessus', () => {
@@ -154,7 +154,7 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
       const sample2Btn = screen.getByRole('button', { name: /Texte 2/i });
       fireEvent.click(sample2Btn);
 
-      expect(screen.getByText(/Les habitants de Hanoï attachent de tout temps une valeur cardinale au decorum/i)).toBeDefined();
+      expect(screen.getAllByText(/Les habitants de Hanoï attachent de tout temps une valeur cardinale au decorum/i).length).toBeGreaterThan(0);
     });
   });
 
@@ -227,7 +227,7 @@ describe('Composants UI Vietnamien du Nord (ToneVisualizer, SocialPronounsMatrix
       // Switch to Tab 4: Dual Glossing
       const tab4Btn = screen.getByRole('button', { name: /Tab 4: Dual Glossing/i });
       fireEvent.click(tab4Btn);
-      expect(screen.getByText(/Dual Glossing C2/i)).toBeDefined();
+      expect(screen.getByText(/Moteur R2/i)).toBeDefined();
     });
 
     it('remounts ExerciseCard with key={activeExercise.id} on exercise change', () => {

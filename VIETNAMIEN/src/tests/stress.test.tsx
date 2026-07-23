@@ -156,7 +156,10 @@ describe('EMPIRICAL STRESS TEST SUITE — Northern Vietnamese C2 App', () => {
       render(<DualGlossingView />);
 
       // Switch layer filter to literal
-      const literalBtn = screen.getByRole('button', { name: /Mot-à-Mot Littéral/i });
+      fireEvent.click(screen.getByText(/Filtres Avancés/i));
+      fireEvent.click(screen.getByText(/Filtres Avancés/i));
+
+      const literalBtn = screen.getByText('Mot-à-Mot');
       fireEvent.click(literalBtn);
 
       // Switch to Text 3

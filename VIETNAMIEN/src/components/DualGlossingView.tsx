@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, Layers, Sparkles, Volume2, Search, SlidersHorizontal, Info } from 'lucide-react';
 import { AudioButton } from './AudioButton';
+import { SentenceShadowingStudio } from './SentenceShadowingStudio';
 
 export interface GlossedToken {
   token: string;
@@ -81,6 +82,7 @@ export const DualGlossingView: React.FC = () => {
   const [selectedSampleIndex, setSelectedSampleIndex] = useState<number>(0);
   const [selectedTokenIndex, setSelectedTokenIndex] = useState<number | null>(0);
   const [activeLayer, setActiveLayer] = useState<'all' | 'literal' | 'syntactic'>('all');
+  const [showAdvanced, setShowAdvanced] = useState(true);
 
   const currentSentence = IMMERSION_GLOSSED_SAMPLES[selectedSampleIndex] || IMMERSION_GLOSSED_SAMPLES[0];
   const activeToken = selectedTokenIndex !== null ? currentSentence.tokens[selectedTokenIndex] : null;
@@ -98,73 +100,101 @@ export const DualGlossingView: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-widest text-teal-400 bg-teal-950 border border-teal-800 px-2.5 py-0.5 rounded-full">
                 Moteur R2 — Krashen 2.0 Overdrive Dual Glossing
               </span>
-              <h2 className="text-xl font-black text-slate-100 mt-1">Analyse Syntaxique Tri-Couches & Dual Glossing C2</h2>
+              <h2 className="text-xl font-black text-slate-100 mt-1">Analyse Syntaxique Tri-Couches C2</h2>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-3">
             <AudioButton text={currentSentence.vietnameseOriginal} size="md" showSpeedToggles={true} />
+            <button
+              onClick={() => setShowAdvanced(!showAdvanced)}
+              className="text-xs font-bold text-teal-400 bg-teal-950/40 hover:bg-teal-900/60 px-4 py-2 rounded-xl border border-teal-800/40 transition-colors"
+            >
+              {showAdvanced ? 'Fermer Filtres Avancés' : '⚙️ Filtres Avancés'}
+            </button>
           </div>
         </div>
 
-        {/* Text Selector Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          {IMMERSION_GLOSSED_SAMPLES.map((s, idx) => (
-            <button
-              key={s.id}
-              onClick={() => {
-                setSelectedSampleIndex(idx);
-                setSelectedTokenIndex(0);
-              }}
-              className={`p-3 rounded-2xl border text-left transition-all cursor-pointer font-semibold text-xs flex items-center justify-between shadow-sm ${
-                selectedSampleIndex === idx
-                  ? 'bg-teal-950 border-teal-400 text-teal-200 font-bold ring-1 ring-teal-500/40 scale-[1.01]'
-                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-850'
-              }`}
-            >
-              <span className="truncate pr-2">Texte {idx + 1} : "{s.vietnameseOriginal.substring(0, 24)}..."</span>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-slate-950 rounded text-teal-300 border border-teal-900">
-                {s.tokens.length} tokens
-              </span>
-            </button>
-          ))}
+        {/* Text Selector Tabs */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2">
+          <div className="flex flex-wrap items-center bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
+            {IMMERSION_GLOSSED_SAMPLES.map((s, idx) => (
+              <button
+                key={s.id}
+                onClick={() => {
+                  setSelectedSampleIndex(idx);
+                  setSelectedTokenIndex(0);
+                }}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  selectedSampleIndex === idx
+                    ? 'bg-teal-950 border border-teal-500/50 text-teal-200 shadow-md'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                }`}
+              >
+                Texte {idx + 1}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={async () => {
+              const topic = prompt('Entrez le sujet C2 académique souhaité (ex: L\'élégance du café trứng, La géopolitique du Fleuve Rouge, Truyện Kiều):', 'L\'élégance de la littérature hanoïenne');
+              if (topic) {
+                const { generateDynamicC2Article } = await import('../engine/gemini_c2_generator');
+                const article = await generateDynamicC2Article(topic);
+                if (article && article.sentences.length > 0) {
+                  const newSentence = article.sentences[0];
+                  IMMERSION_GLOSSED_SAMPLES.push(newSentence);
+                  setSelectedSampleIndex(IMMERSION_GLOSSED_SAMPLES.length - 1);
+                  setSelectedTokenIndex(0);
+                  alert(`✨ Nouveau texte C2 sur "${topic}" généré avec succès !`);
+                }
+              }
+            }}
+            className="px-4 py-2.5 bg-gradient-to-r from-teal-600/90 to-emerald-600/90 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg cursor-pointer transition-all flex items-center space-x-2 border border-teal-400/30"
+          >
+            <Sparkles className="w-4 h-4 text-emerald-300" />
+            <span>Générer un article IA</span>
+          </button>
         </div>
       </div>
 
       {/* Layer Visibility Controls */}
-      <div className="flex justify-between items-center bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs">
-        <span className="text-slate-400 font-mono font-bold flex items-center space-x-1.5">
-          <SlidersHorizontal className="w-4 h-4 text-teal-400" />
-          <span>Filtres de Couches d'Analyse :</span>
-        </span>
+      {showAdvanced && (
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/60 border border-slate-800 p-4 rounded-2xl gap-4 animate-fade-in">
+          <span className="text-slate-400 font-mono font-bold flex items-center space-x-1.5 text-xs">
+            <SlidersHorizontal className="w-4 h-4 text-teal-400" />
+            <span>Filtres de Couches d'Analyse :</span>
+          </span>
 
-        <div className="flex space-x-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
-          <button
-            onClick={() => setActiveLayer('all')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-              activeLayer === 'all' ? 'bg-teal-950 border border-teal-500 text-teal-200' : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Vue Tri-Couches Complète
-          </button>
-          <button
-            onClick={() => setActiveLayer('literal')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-              activeLayer === 'literal' ? 'bg-teal-950 border border-teal-500 text-teal-200' : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Mot-à-Mot Littéral
-          </button>
-          <button
-            onClick={() => setActiveLayer('syntactic')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-              activeLayer === 'syntactic' ? 'bg-teal-950 border border-teal-500 text-teal-200' : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Graphe Syntaxique
-          </button>
+          <div className="flex flex-wrap space-x-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800 text-xs">
+            <button
+              onClick={() => setActiveLayer('all')}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                activeLayer === 'all' ? 'bg-teal-500 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+              }`}
+            >
+              Vue Tri-Couches
+            </button>
+            <button
+              onClick={() => setActiveLayer('literal')}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                activeLayer === 'literal' ? 'bg-teal-500 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+              }`}
+            >
+              Mot-à-Mot
+            </button>
+            <button
+              onClick={() => setActiveLayer('syntactic')}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                activeLayer === 'syntactic' ? 'bg-teal-500 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+              }`}
+            >
+              Graphe Syntaxique
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Dual Glossing Display Box */}
       <div className="bg-slate-950/90 border border-teal-900/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl backdrop-blur-xl">
@@ -222,6 +252,14 @@ export const DualGlossingView: React.FC = () => {
           <p className="text-xs text-slate-400 border-t border-slate-800 pt-2 font-mono">
             💡 {currentSentence.contextNote}
           </p>
+        </div>
+
+        {/* Couche 5: Interactive Motor Shadowing & Repetition Studio */}
+        <div className="pt-2">
+          <SentenceShadowingStudio 
+            vietnameseText={currentSentence.vietnameseOriginal}
+            frenchTranslation={currentSentence.frenchIdiomaticC2}
+          />
         </div>
       </div>
 

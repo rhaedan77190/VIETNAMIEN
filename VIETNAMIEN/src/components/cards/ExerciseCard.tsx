@@ -7,6 +7,53 @@ interface ExerciseCardProps {
   onAnswer: (userAnswer: string, isCorrect: boolean) => void;
 }
 
+export function evaluateVietnameseAnswer(userAns: string, targetAns: string): boolean {
+  if (!userAns || !targetAns) return false;
+
+  const rawUser = userAns.trim().toLocaleLowerCase('vi-VN');
+  const rawTarget = targetAns.trim().toLocaleLowerCase('vi-VN');
+
+  if (rawUser === rawTarget) return true;
+
+  const normalize = (str: string) =>
+    str
+      .toLocaleLowerCase('vi-VN')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[.,!?;:'"“”‘’()/\\_-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const normUser = normalize(userAns);
+  const normTarget = normalize(targetAns);
+
+  if (normUser === normTarget) return true;
+
+  const alternatives = targetAns
+    .split(/[\/,;|]/)
+    .map(alt => alt.trim())
+    .filter(Boolean);
+
+  for (const alt of alternatives) {
+    const rawAlt = alt.toLocaleLowerCase('vi-VN');
+    const normAlt = normalize(alt);
+
+    if (rawUser === rawAlt || normUser === normAlt) return true;
+
+    const userParts = userAns.split(/[\/,;|]/).map(p => p.trim().toLocaleLowerCase('vi-VN')).filter(Boolean);
+    if (userParts.some(p => p === rawAlt || normalize(p) === normAlt)) return true;
+  }
+
+  const userTokens = normUser.split(' ').filter(Boolean);
+  for (const alt of alternatives) {
+    const altTokens = normalize(alt).split(' ').filter(Boolean);
+    if (altTokens.length > 0 && altTokens.every(t => userTokens.includes(t))) return true;
+    if (userTokens.length > 0 && userTokens.every(t => altTokens.includes(t))) return true;
+  }
+
+  return false;
+}
+
 export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }) => {
   const [textInput, setTextInput] = useState<string>('');
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -15,9 +62,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
 
   const handleSubmit = (ans: string) => {
     if (!ans || !ans.trim()) return;
-    const cleanUser = ans.trim().toLocaleLowerCase('vi-VN');
-    const cleanTarget = exercise.targetAnswer.trim().toLocaleLowerCase('vi-VN');
-    const isCorrect = cleanUser === cleanTarget;
+    const isCorrect = evaluateVietnameseAnswer(ans, exercise.targetAnswer);
     onAnswer(ans, isCorrect);
   };
 

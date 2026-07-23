@@ -302,9 +302,9 @@
       {
         "id": "ex-b1-4",
         "type": "pragmatic_dialogue",
-        "prompt": "Complétez la négociation avec les bonnes particules (dạ, cơ, đấy) : '- Áo này 500 nghìn. - _____, đắt quá _____! Giảm giá đi ạ.'",
-        "targetAnswer": "Dạ / cơ",
-        "options": ["Dạ / cơ", "Vâng / đấy", "Không / ạ", "À / nhỉ"],
+        "prompt": "Complétez la négociation avec la bonne particule d'insistance expressive à la fin : '- Áo này 500 nghìn. - Dạ, đắt quá _____! Giảm giá đi ạ.'",
+        "targetAnswer": "cơ",
+        "options": ["cơ", "đấy", "ạ", "nhỉ"],
         "explanation": "'Dạ' pour adoucir le début, 'cơ' pour l'insistance expressive à la fin."
       }
     ]
