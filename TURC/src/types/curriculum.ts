@@ -19,7 +19,8 @@ export type CurriculumItemType = 'vocabulary' | 'grammar' | 'exercise';
 
 export interface SentenceBreakdown {
   turkish: string;
-  english: string;
+  english?: string;
+  french?: string;
   tokens?: Array<{
     token: string;
     meaning: string;

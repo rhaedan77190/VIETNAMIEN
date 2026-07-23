@@ -6,7 +6,7 @@ import { CEFRLevel } from '../types/curriculum';
 import { ExerciseHistoryLogEntry } from './types';
 
 export const USER_PROGRESS_STORAGE_KEY = 'turkish_app_user_progress';
-export const ACTIVE_SESSION_STORAGE_KEY = 'turkish_app_active_session';
+export const ACTIVE_SESSION_STORAGE_KEY = 'turc_active_session_v1';
 
 export function getTodayString(): string {
   return new Date().toISOString().split('T')[0];

@@ -339,7 +339,7 @@ export function StepByStepFlowController({
                             <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.turkish} size="sm" />
                           </div>
                           <p className="font-bold text-amber-200 text-sm">"{vocabCluster[selectedVocabIndex].exampleSentence.turkish}"</p>
-                          <p className="text-stone-300 italic text-xs">"{vocabCluster[selectedVocabIndex].exampleSentence.english}"</p>
+                          <p className="text-stone-300 italic text-xs">"{vocabCluster[selectedVocabIndex].exampleSentence.french || vocabCluster[selectedVocabIndex].exampleSentence.english}"</p>
                         </div>
                       )}
 

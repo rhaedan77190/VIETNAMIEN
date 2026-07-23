@@ -128,7 +128,7 @@ export function ProgressHeader({
               🧠
             </div>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block">
                 Taux de Rétention FSRS-5
               </span>
               <span className="text-sm font-extrabold text-amber-300">
@@ -148,7 +148,7 @@ export function ProgressHeader({
               📚
             </div>
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block">
                 Vocabulaire Maîtrisé
               </span>
               <span className="text-sm font-extrabold text-rose-300">

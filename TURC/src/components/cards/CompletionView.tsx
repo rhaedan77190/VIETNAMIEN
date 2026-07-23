@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { SessionCompletionSummary } from '../../engine/types';
+import { ACTIVE_SESSION_STORAGE_KEY } from '../../engine/progress';
 import { StreakFlame } from '../StreakFlame';
 import { LevelUpModal } from '../LevelUpModal';
 
@@ -109,7 +110,7 @@ export function CompletionView({ summary }: CompletionViewProps) {
           id="start-new-session-btn"
           data-testid="start-new-session-btn"
           onClick={() => {
-            localStorage.removeItem('turkish_learning_app_active_session');
+            localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
             window.location.reload();
           }}
           className="py-3.5 px-6 bg-gradient-to-r from-rose-900 to-amber-600 hover:from-rose-800 hover:to-amber-500 text-amber-100 text-xs font-black rounded-xl border border-amber-400/40 transition-all cursor-pointer shadow-lg transform hover:scale-[1.02]"

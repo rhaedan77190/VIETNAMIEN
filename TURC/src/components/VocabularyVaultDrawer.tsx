@@ -3,7 +3,7 @@ import { getAllVocabularyItems } from '../data/curriculum/repository';
 import { loadUserProgress } from '../engine/progress';
 import { calculateRetrievability } from '../engine/fsrs';
 import { AudioButton } from './AudioButton';
-import { X, Search, BookOpen, CheckCircle, Clock, Sparkles, TrendingDown, Grid } from 'lucide-react';
+import { X, Search, BookOpen, CheckCircle, Clock, Sparkles, TrendingDown, Grid, Filter, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface VocabularyVaultDrawerProps {
   isOpen: boolean;
@@ -17,6 +17,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [activeTab, setActiveTab] = useState<'vault' | 'curve' | 'heatmap'>('vault');
+  const [isFilterExpanded, setIsFilterExpanded] = useState<boolean>(true);
 
   // Interactive Forgetting Curve State
   const [curveStability, setCurveStability] = useState<number>(7);
@@ -184,19 +185,19 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
         {/* Stats Summary Bar */}
         <div className="grid grid-cols-4 gap-2 p-3 bg-slate-950/60 border-b border-slate-800 text-center font-mono">
           <div className="p-2 bg-slate-900/90 border border-emerald-900/60 rounded-xl">
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Maîtrisés</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Maîtrisés</span>
             <span className="text-base font-black text-emerald-400">{masteredCount}</span>
           </div>
           <div className="p-2 bg-slate-900/90 border border-cyan-900/60 rounded-xl">
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">En Révision</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">En Révision</span>
             <span className="text-base font-black text-cyan-400">{learningCount}</span>
           </div>
           <div className="p-2 bg-slate-900/90 border border-rose-900/60 rounded-xl">
-            <span className="text-[10px] font-bold uppercase text-slate-400 block">Nouveaux</span>
+            <span className="text-xs font-bold uppercase text-slate-400 block">Nouveaux</span>
             <span className="text-base font-black text-rose-400">{newCount}</span>
           </div>
           <div className="p-2 bg-slate-900/90 border border-amber-500/40 rounded-xl">
-            <span className="text-[10px] font-bold uppercase text-amber-400 block">Base C2</span>
+            <span className="text-xs font-bold uppercase text-amber-400 block">Base C2</span>
             <span className="text-base font-black text-amber-300">{allVocab.length}</span>
           </div>
         </div>
@@ -206,21 +207,40 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Filters & Search Toolbar */}
             <div className="p-4 border-b border-slate-800 space-y-3 bg-slate-900/90">
-              {/* Search Input */}
-              <div className="relative">
-                <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
-                <input
-                  id="vault-search-input"
-                  data-testid="vault-search-input"
-                  type="text"
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Rechercher un mot turc, une traduction, une racine, une catégorie..."
-                  className="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-slate-100 placeholder-slate-500 text-xs rounded-xl pl-10 pr-4 py-2.5 outline-none focus:ring-1 focus:ring-amber-400/40 transition-all font-sans"
-                />
+              {/* Search Input & Retractable Filter Toggle */}
+              <div className="flex items-center space-x-2">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+                  <input
+                    id="vault-search-input"
+                    data-testid="vault-search-input"
+                    type="text"
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
+                    placeholder="Rechercher un mot turc, une traduction, une racine, une catégorie..."
+                    className="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-slate-100 placeholder-slate-500 text-xs rounded-xl pl-10 pr-4 py-2.5 outline-none focus:ring-1 focus:ring-amber-400/40 transition-all font-sans"
+                  />
+                </div>
+                <button
+                  data-testid="toggle-filters-btn"
+                  onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                  className={`px-3 py-2.5 rounded-xl border text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer shrink-0 ${
+                    isFilterExpanded
+                      ? 'bg-amber-950/80 border-amber-500 text-amber-300'
+                      : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                  }`}
+                  title={isFilterExpanded ? 'Masquer les filtres' : 'Afficher les filtres'}
+                >
+                  <Filter className="w-4 h-4" />
+                  <span>Filtres</span>
+                  {isFilterExpanded ? <ChevronUp className="w-3.5 h-3.5 ml-0.5" /> : <ChevronDown className="w-3.5 h-3.5 ml-0.5" />}
+                </button>
               </div>
 
-              {/* CEFR Level Tabs */}
+              {/* Retractable / Collapsible Filter Panel */}
+              {isFilterExpanded && (
+                <div className="space-y-3 pt-1 border-t border-slate-800/80">
+                  {/* CEFR Level Tabs */}
               <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs">
                 <span className="text-slate-500 font-bold mr-1">Niveau :</span>
                 {['ALL', 'A2', 'B1', 'B2', 'C1', 'C2'].map(lvl => (
@@ -286,6 +306,8 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                   </button>
                 ))}
               </div>
+                </div>
+              )}
             </div>
 
             {/* Vocabulary Items Scrollable List */}
@@ -308,10 +330,10 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                             {item.word}
                           </h4>
                           <AudioButton text={item.word} size="sm" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400">
+                          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400">
                             {item.partOfSpeech}
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300">
+                          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300">
                             {item.cefrLevel}
                           </span>
                         </div>
@@ -321,17 +343,17 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                       {/* SRS Status Badge */}
                       <div>
                         {item.isMastered ? (
-                          <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-1 rounded-full">
+                          <span className="inline-flex items-center space-x-1 text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-1 rounded-full">
                             <CheckCircle className="w-3 h-3" />
                             <span>Maîtrisé</span>
                           </span>
                         ) : item.isLearning ? (
-                          <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-cyan-400 bg-cyan-950/80 border border-cyan-800 px-2.5 py-1 rounded-full">
+                          <span className="inline-flex items-center space-x-1 text-xs font-bold text-cyan-400 bg-cyan-950/80 border border-cyan-800 px-2.5 py-1 rounded-full">
                             <Clock className="w-3 h-3" />
                             <span>En révision</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-full">
+                          <span className="inline-flex items-center space-x-1 text-xs font-bold text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-full">
                             <Sparkles className="w-3 h-3" />
                             <span>Nouveau</span>
                           </span>
@@ -342,13 +364,13 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                     {/* Suffix Breakdown chips */}
                     {item.morphology && (
                       <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 space-y-1 text-xs">
-                        <span className="text-amber-400 font-bold block text-[11px]">Morphologie (Racine & Suffixes) :</span>
+                        <span className="text-amber-400 font-bold block text-xs">Morphologie (Racine & Suffixes) :</span>
                         <div className="flex flex-wrap gap-1.5 items-center">
-                          <span className="bg-emerald-950 border border-emerald-700 text-emerald-300 text-[11px] px-2 py-0.5 rounded-md font-bold">
+                          <span className="bg-emerald-950 border border-emerald-700 text-emerald-300 text-xs px-2 py-0.5 rounded-md font-bold">
                             Racine: {item.morphology.root}
                           </span>
                           {item.morphology.suffixes.map((suf, idx) => (
-                            <span key={idx} className="bg-cyan-950 border border-cyan-700 text-cyan-300 text-[11px] px-2 py-0.5 rounded-md">
+                            <span key={idx} className="bg-cyan-950 border border-cyan-700 text-cyan-300 text-xs px-2 py-0.5 rounded-md">
                               <strong>{suf.suffix}</strong> ({suf.type}) — {suf.meaningFr}
                             </span>
                           ))}
@@ -370,17 +392,17 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                     {/* Memory Mnemonics Callout */}
                     {item.mnemonic && (
                       <div className="bg-rose-950/40 border border-rose-800/50 rounded-xl p-2.5 space-y-1 text-xs">
-                        <span className="text-rose-400 font-bold flex items-center space-x-1 text-[11px]">
+                        <span className="text-rose-400 font-bold flex items-center space-x-1 text-xs">
                           <span>💡</span>
                           <span>Astuce Mémoire :</span>
                         </span>
-                        <p className="text-slate-300 text-[11px] leading-relaxed">{item.mnemonic}</p>
+                        <p className="text-slate-300 text-xs leading-relaxed">{item.mnemonic}</p>
                       </div>
                     )}
 
                     {/* FSRS-5 Details */}
                     {item.srs && (
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
+                      <div className="flex items-center justify-between text-xs text-slate-400 pt-1 font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
                         <span>Stabilité S: {item.stability ? item.stability.toFixed(1) + 'j' : '—'}</span>
                         <span>Rétrievabilité R: {(calculateRetrievability(1, item.stability) * 100).toFixed(0)}%</span>
                         <span>Difficulte D: {item.srs.difficulty ? item.srs.difficulty.toFixed(1) : '3.2'}</span>
@@ -430,7 +452,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-amber-300 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-800">
-                  R(t) = (1 + 9t/S)^(-1)
+                  R(t) = (1 + t/(9S))^(-1)
                 </span>
               </div>
 
@@ -452,7 +474,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                   onChange={e => setCurveStability(Number(e.target.value))}
                   className="w-full accent-amber-400 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500">
+                <div className="flex justify-between text-xs text-slate-500">
                   <span>1 jour (Apprentissage)</span>
                   <span>7 jours (Moyen terme)</span>
                   <span>30 jours (Ancrage)</span>
@@ -462,7 +484,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
 
               {/* Interactive SVG Forgetting Curve Chart */}
               <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4 space-y-2 relative">
-                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block">
+                <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block">
                   Graphique Décroissance Rétrievabilité R(t) :
                 </span>
                 
@@ -540,7 +562,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                   <span className="text-amber-300 font-bold">Jour Sélectionné : <strong className="text-slate-100">Jour {selectedDay}</strong></span>
                   <span className="text-cyan-400 font-bold">Rétrievabilité R({selectedDay}) = <strong>{(calculateRetrievability(selectedDay, curveStability) * 100).toFixed(1)}%</strong></span>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
+                <p className="text-xs text-slate-400 leading-relaxed font-sans">
                   {calculateRetrievability(selectedDay, curveStability) >= 0.90
                     ? '✅ Rappel optimal ! La rétrievabilité est supérieure à 90%. Aucun risque imminent d\'oubli.'
                     : calculateRetrievability(selectedDay, curveStability) >= 0.70
@@ -574,7 +596,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
 
               {/* Heatmap Grid Matrix (12x16 = 192 Cells representing Vocab Clusters) */}
               <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4 space-y-3">
-                <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
                   <span>Code Couleur : Dark Slate (Non vu) ➔ Sultan Crimson (#881337) ➔ Teal (Révision) ➔ Iznik Gold (#fbbf24 Maîtrisé)</span>
                 </div>
 
@@ -594,7 +616,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                       <div
                         key={cellIdx}
                         title={item ? `${item.word} (${item.cefrLevel}) — ${item.status}` : `Cluster #${cellIdx + 1}`}
-                        className={`h-7 rounded-md border transition-all transform hover:scale-110 cursor-pointer flex items-center justify-center text-[9px] font-mono font-bold text-slate-200 ${bgClass}`}
+                        className={`h-7 rounded-md border transition-all transform hover:scale-110 cursor-pointer flex items-center justify-center text-xs font-mono font-bold text-slate-200 ${bgClass}`}
                       >
                         {item ? item.word.slice(0, 3) : `#${cellIdx}`}
                       </div>
@@ -602,7 +624,7 @@ export function VocabularyVaultDrawer({ isOpen, onClose }: VocabularyVaultDrawer
                   })}
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] font-mono text-slate-400">
+                <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs font-mono text-slate-400">
                   <div className="flex items-center space-x-3">
                     <span className="flex items-center space-x-1">
                       <span className="w-3 h-3 rounded bg-slate-900 border border-slate-800 inline-block"></span>

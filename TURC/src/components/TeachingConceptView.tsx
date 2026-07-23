@@ -208,7 +208,7 @@ export function TeachingConceptView({
                             <AudioButton text={sent.turkish} size="sm" />
                           </div>
                           <span className="text-xs text-slate-400 italic">
-                            🇬🇧 {sent.english}
+                            🇫🇷 {sent.french || sent.english}
                           </span>
                         </div>
 
@@ -311,7 +311,7 @@ export function TeachingConceptView({
                       <AudioButton text={item.exampleSentence.turkish} size="sm" />
                     </div>
                     <p className="text-slate-400 italic">
-                      "{item.exampleSentence.english}"
+                      "{item.exampleSentence.french || item.exampleSentence.english}"
                     </p>
 
                     {item.exampleSentence.tokens && (

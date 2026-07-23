@@ -128,9 +128,9 @@ export function generateExercisesForVocabItem(vocab: VocabularyItem): Exercise[]
     prompt: `Traduisez en français : « ${vocab.exampleSentence?.turkish || vocab.word} »`,
     direction: 'tr_to_en',
     sourceText: vocab.exampleSentence?.turkish || vocab.word,
-    correctTranslation: vocab.exampleSentence?.english || vocab.translation,
+    correctTranslation: vocab.exampleSentence?.french || vocab.exampleSentence?.english || vocab.translation,
     acceptedAlternativeTranslations: [vocab.translation, ...(vocab.alternativeTranslations || [])],
-    explanation: `Traduction : ${vocab.exampleSentence?.english || vocab.translation}`
+    explanation: `Traduction : ${vocab.exampleSentence?.french || vocab.exampleSentence?.english || vocab.translation}`
   };
 
   return [mcExercise, trExercise];

@@ -97,15 +97,15 @@ export const SentenceShadowingStudio: React.FC<SentenceShadowingStudioProps> = (
             <h4 className="text-sm font-black text-amber-100 font-heading">
               Studio de Répétition & Shadowing Moteur (Arguelles Method)
             </h4>
-            <p className="text-[11px] text-stone-400">
+            <p className="text-xs text-stone-400">
               Écoutez le modèle natif, répétez à voix haute et comparez votre prononciation.
             </p>
           </div>
         </div>
 
         <div className="flex items-center space-x-1 bg-stone-950 px-2 py-1 rounded-xl border border-stone-800 text-xs font-mono">
-          <span className="text-[10px] text-stone-400">Vitesse :</span>
-          {[0.65, 0.85, 1.0].map((rate) => (
+          <span className="text-xs text-stone-400">Vitesse :</span>
+          {[0.65, 0.85, 1.0, 1.25].map((rate) => (
             <button
               key={rate}
               onClick={() => setSpeedRate(rate)}
@@ -121,7 +121,7 @@ export const SentenceShadowingStudio: React.FC<SentenceShadowingStudioProps> = (
 
       <div className="bg-stone-950/80 border border-rose-900/40 rounded-xl p-4 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] uppercase tracking-widest text-amber-400 font-extrabold">
+          <span className="text-xs uppercase tracking-widest text-amber-400 font-extrabold">
             🇹🇷 Phrase Cible à Répéter :
           </span>
           <AudioButton text={turkishText} rate={speedRate} size="md" />

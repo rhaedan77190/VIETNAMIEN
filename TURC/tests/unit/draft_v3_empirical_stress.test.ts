@@ -11,7 +11,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { calculateNextSRSState, calculateSRSRetentionRate } from '../../src/engine/srs';
 import { calculateNextSession, evaluateLevelProgression } from '../../src/engine/scheduler';
 import { getCurrentDailySession, submitAnswer, completeDailySession, resetActiveSession } from '../../src/engine/ui';
-import { loadUserProgress, saveUserProgress, clearUserProgress, getInitialUserProgress } from '../../src/engine/progress';
+import { loadUserProgress, saveUserProgress, clearUserProgress, getInitialUserProgress, ACTIVE_SESSION_STORAGE_KEY } from '../../src/engine/progress';
 import { speakTurkish, isSpeechSynthesisSupported } from '../../src/utils/speech';
 
 describe('Draft v3 Empirical Stress & Challenge Suite', () => {
@@ -267,7 +267,7 @@ describe('Draft v3 Empirical Stress & Challenge Suite', () => {
       };
 
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('turkish_app_active_session', JSON.stringify(emptySession));
+        localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, JSON.stringify(emptySession));
       }
 
       const session = getCurrentDailySession('2026-07-21');
@@ -297,7 +297,7 @@ describe('Draft v3 Empirical Stress & Challenge Suite', () => {
     it('STATE-3.3: Storage recovery on corrupted JSON and invalid level strings', () => {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('turkish_app_user_progress', '{ invalid json: true, ');
-        localStorage.setItem('turkish_app_active_session', 'CORRUPT_SESSION');
+        localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, 'CORRUPT_SESSION');
       }
 
       const progress = loadUserProgress();

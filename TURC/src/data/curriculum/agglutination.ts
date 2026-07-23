@@ -169,7 +169,7 @@ export const AGGLUTINATION_EXERCISES: AgglutinationExercise[] = [
         cleanText: 'dır',
         category: 'passive_causative',
         labelFr: 'Causatif (Faire faire)',
-        frenchPartial: 'Faire écrire / Imprimer',
+        frenchPartial: 'Faire écrire',
       },
       {
         id: 'yaz-pass',

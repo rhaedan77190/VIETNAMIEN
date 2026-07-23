@@ -29,9 +29,10 @@ export function resetActiveSession(): void {
  * Normalizes strings for flexible, robust comparison.
  * Handled with locale-aware Turkish casing, punctuation removal before trimming.
  */
-export function normalizeString(str: string): string {
-  if (!str) return '';
-  return str
+export function normalizeString(str?: string | null): string {
+  const cleanStr = (str ?? '').replace(/[\u200B-\u200D\uFEFF]/g, '');
+  if (!cleanStr.trim()) return '';
+  return cleanStr
     .toLocaleLowerCase('tr-TR')
     .replace(/[.,!?;:'"“”‘’]/g, '')
     .replace(/\s+/g, ' ')
@@ -45,7 +46,7 @@ export function evaluateAnswer(
   exercise: Exercise,
   userAnswer: string
 ): { isCorrect: boolean; rating: ReviewRating; correctAnswerText: string; feedback: string } {
-  const normUser = normalizeString(userAnswer);
+  const normUser = normalizeString((userAnswer ?? '').trim());
 
   let correctAnswerText = '';
   let isCorrect = false;
@@ -65,8 +66,19 @@ export function evaluateAnswer(
   } else if (exercise.type === 'translation') {
     correctAnswerText = exercise.correctTranslation || '';
     const alternatives = exercise.acceptedAlternativeTranslations || [];
-    const validTranslations = [correctAnswerText, ...alternatives];
-    isCorrect = validTranslations.some(t => normalizeString(t) === normUser);
+    const rawAnswers = [correctAnswerText, ...alternatives].filter(Boolean);
+    
+    const validNormSet = new Set<string>();
+    for (const raw of rawAnswers) {
+      validNormSet.add(normalizeString(raw));
+      const parts = raw.split('/').map(p => normalizeString(p)).filter(Boolean);
+      for (const part of parts) {
+        validNormSet.add(part);
+      }
+    }
+
+    const userParts = (userAnswer ?? '').split('/').map(p => normalizeString(p)).filter(Boolean);
+    isCorrect = validNormSet.has(normUser) || userParts.some(part => validNormSet.has(part));
   } else if (exercise.type === 'agglutination') {
     correctAnswerText = exercise.targetTurkish || '';
     isCorrect = normUser === normalizeString(correctAnswerText);
