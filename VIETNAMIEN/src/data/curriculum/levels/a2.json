@@ -20,7 +20,9 @@
           "french": "Donnez-moi un bol de phở au bœuf saignant s'il vous plaît !"
         },
         "mnemonic": "💡 Le classificateur pour un bol de soupe est 'bát'.",
-        "pitfalls": ["⚠️ Ne dites pas 'một phở', il faut le classificateur 'một bát phở'."]
+        "pitfalls": [
+          "⚠️ Ne dites pas 'một phở', il faut le classificateur 'một bát phở'."
+        ]
       },
       {
         "id": "v-a2-2",
@@ -37,7 +39,9 @@
           "french": "Monsieur, donnez-moi un café à l'œuf chaud s'il vous plaît !"
         },
         "mnemonic": "💡 'cốc' est le classificateur pour un verre ou une tasse à Hanoï.",
-        "pitfalls": ["⚠️ Dans le Sud on dit 'ly', mais à Hanoï on utilise toujours 'cốc'."]
+        "pitfalls": [
+          "⚠️ Dans le Sud on dit 'ly', mais à Hanoï on utilise toujours 'cốc'."
+        ]
       },
       {
         "id": "v-a2-3",
@@ -205,6 +209,42 @@
           "vietnamese": "Phở bò này ngon quá!",
           "french": "Ce phở au bœuf est tellement délicieux !"
         }
+      },
+      {
+        "id": "v-a2-ext-1",
+        "word": "Hồ Hoàn Kiếm",
+        "translation": "Lac de l'Épée Restituée (Cœur historique de Hanoï)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Chúng mình đi dạo quanh Hồ Hoàn Kiếm nhé.",
+          "french": "Promenons-nous autour du lac de l'Épée Restituée."
+        }
+      },
+      {
+        "id": "v-a2-ext-2",
+        "word": "Xe ôm công nghệ",
+        "translation": "Moto-taxi via application (Grab/Be/Gojek)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Đặt một chuyến xe ôm công nghệ đi cho nhanh.",
+          "french": "Réserve un moto-taxi sur l'application pour aller plus vite."
+        }
+      },
+      {
+        "id": "v-a2-ext-3",
+        "word": "Cảm ơn nhiều ạ",
+        "translation": "Merci beaucoup (Formule courtoise avec particule 'ạ' d'Hanoï)",
+        "cefrLevel": "A2",
+        "partOfSpeech": "phrase",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Em cảm ơn anh nhiều ạ!",
+          "french": "Je vous remercie infiniment !"
+        }
       }
     ],
     "grammar": [
@@ -222,7 +262,9 @@
           }
         ],
         "mnemonic": "💡 N'oubliez jamais d'insérer le classificateur entre le nombre et le nom.",
-        "pitfalls": ["⚠️ Dites 'Một cốc cà phê' et jamais 'Một cà phê'."]
+        "pitfalls": [
+          "⚠️ Dites 'Một cốc cà phê' et jamais 'Một cà phê'."
+        ]
       }
     ],
     "exercises": [
@@ -231,7 +273,12 @@
         "type": "classifier_builder",
         "prompt": "Choisissez le bon classificateur pour commander un bol de phở à Hanoï :",
         "targetAnswer": "bát",
-        "classifierChoices": ["bát", "cái", "con", "cốc"],
+        "classifierChoices": [
+          "bát",
+          "cái",
+          "con",
+          "cốc"
+        ],
         "explanation": "'bát' est le classificateur spécifique pour un bol de soupe."
       },
       {
@@ -239,7 +286,12 @@
         "type": "classifier_builder",
         "prompt": "Quel classificateur s'utilise pour une moto (xe máy) ?",
         "targetAnswer": "chiếc",
-        "classifierChoices": ["chiếc", "quả", "tờ", "ngôi"],
+        "classifierChoices": [
+          "chiếc",
+          "quả",
+          "tờ",
+          "ngôi"
+        ],
         "explanation": "'chiếc' s'emploie pour les véhicules."
       },
       {
@@ -247,7 +299,13 @@
         "type": "sentence_ordering",
         "prompt": "Reconstituez la phrase : 'Un verre de café à l'œuf chaud s'il vous plaît'.",
         "targetAnswer": "Một cốc cà phê trứng nóng ạ",
-        "tokensForOrdering": ["ạ", "Một", "nóng", "cốc", "cà phê trứng"],
+        "tokensForOrdering": [
+          "ạ",
+          "Một",
+          "nóng",
+          "cốc",
+          "cà phê trứng"
+        ],
         "explanation": "Formule : Nombre (Một) + Classificateur (cốc) + Nom (cà phê trứng) + Adjectif (nóng) + Particule (ạ)."
       }
     ]

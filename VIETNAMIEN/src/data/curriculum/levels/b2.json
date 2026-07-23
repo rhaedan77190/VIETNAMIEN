@@ -18,7 +18,9 @@
           "french": "Le temps à Hanoï est très beau, cependant il fait un peu frais."
         },
         "mnemonic": "💡 Utilisé au début de la proposition concessive formelle.",
-        "pitfalls": ["⚠️ Ne confondez pas avec 'nhưng' qui est plus informel."]
+        "pitfalls": [
+          "⚠️ Ne confondez pas avec 'nhưng' qui est plus informel."
+        ]
       },
       {
         "id": "v-b2-2",
@@ -215,6 +217,30 @@
           "vietnamese": "Đi chợ Đồng Xuân cẩn thận kẻo bị ép giá đấy!",
           "french": "Faites attention en allant au marché Đồng Xuân pour ne pas vous faire arnaquer sur le prix, hein !"
         }
+      },
+      {
+        "id": "v-b2-ext-1",
+        "word": "Kinh tế thị trường định hướng xã hội chủ nghĩa",
+        "translation": "Économie de marché à orientation socialiste (Concept institutionnel)",
+        "cefrLevel": "B2",
+        "partOfSpeech": "phrase",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
+          "french": "Développer l'économie de marché à orientation socialiste."
+        }
+      },
+      {
+        "id": "v-b2-ext-2",
+        "word": "Hội nhập quốc tế",
+        "translation": "Intégration internationale",
+        "cefrLevel": "B2",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Việt Nam đẩy mạnh quá trình hội nhập quốc tế sâu rộng.",
+          "french": "Le Vietnam accélère son processus d'intégration internationale approfondie."
+        }
       }
     ],
     "grammar": [
@@ -232,7 +258,9 @@
           }
         ],
         "mnemonic": "💡 Exprime le contraste élégant entre l'obstacle et la résolution.",
-        "pitfalls": ["⚠️ N'oubliez pas d'employer 'nhưng' dans la seconde proposition."]
+        "pitfalls": [
+          "⚠️ N'oubliez pas d'employer 'nhưng' dans la seconde proposition."
+        ]
       },
       {
         "id": "g-b2-2",
@@ -252,7 +280,9 @@
           }
         ],
         "mnemonic": "💡 Được pour l'avantage, Bị pour le désavantage, même en clause complexe.",
-        "pitfalls": ["⚠️ Omettre 'bị' ou 'được' rendrait la phrase active, modifiant totalement le sens."]
+        "pitfalls": [
+          "⚠️ Omettre 'bị' ou 'được' rendrait la phrase active, modifiant totalement le sens."
+        ]
       }
     ],
     "exercises": [
@@ -261,7 +291,12 @@
         "type": "multiple_choice",
         "prompt": "Quel mot signifie 'Cependant / Toutefois' dans un registre soutenu à Hanoï ?",
         "targetAnswer": "Tuy nhiên",
-        "options": ["Tuy nhiên", "Vì vậy", "Cho nên", "Bởi vì"],
+        "options": [
+          "Tuy nhiên",
+          "Vì vậy",
+          "Cho nên",
+          "Bởi vì"
+        ],
         "explanation": "'Tuy nhiên' est le connecteur de concession formelle."
       },
       {
@@ -269,7 +304,13 @@
         "type": "sentence_ordering",
         "prompt": "Reconstituez la phrase : 'Bien qu'il pleuve, il va manger un phở'.",
         "targetAnswer": "Mặc dù trời mưa nhưng anh vẫn đi ăn phở",
-        "tokensForOrdering": ["ăn phở", "Mặc dù", "trời mưa", "nhưng", "anh vẫn đi"],
+        "tokensForOrdering": [
+          "ăn phở",
+          "Mặc dù",
+          "trời mưa",
+          "nhưng",
+          "anh vẫn đi"
+        ],
         "explanation": "Formule : Mặc dù... nhưng..."
       },
       {
@@ -277,7 +318,12 @@
         "type": "pragmatic_dialogue",
         "prompt": "Dialogue de négociation à Hanoï : 'Dạ, sản phẩm này tốt thật, _____ giá cao quá, em sợ khách mua bị ép giá.' (Remplissez le vide avec la particule d'opposition atténuée)",
         "targetAnswer": "cơ mà",
-        "options": ["cơ mà", "tuy nhiên", "bởi vì", "nhưng"],
+        "options": [
+          "cơ mà",
+          "tuy nhiên",
+          "bởi vì",
+          "nhưng"
+        ],
         "explanation": "'cơ mà' exprime la contradiction atténuée."
       }
     ]

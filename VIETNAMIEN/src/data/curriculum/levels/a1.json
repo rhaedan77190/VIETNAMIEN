@@ -18,14 +18,28 @@
           "vietnamese": "Xin chào anh, anh có khỏe không ạ?",
           "french": "Bonjour monsieur, comment allez-vous (très poli) ?",
           "tokens": [
-            { "token": "Xin chào", "meaning": "Bonjour" },
-            { "token": "anh", "meaning": "vous (homme)" },
-            { "token": "có khỏe không", "meaning": "allez-vous bien ?" },
-            { "token": "ạ", "meaning": "particule de politesse" }
+            {
+              "token": "Xin chào",
+              "meaning": "Bonjour"
+            },
+            {
+              "token": "anh",
+              "meaning": "vous (homme)"
+            },
+            {
+              "token": "có khỏe không",
+              "meaning": "allez-vous bien ?"
+            },
+            {
+              "token": "ạ",
+              "meaning": "particule de politesse"
+            }
           ]
         },
         "mnemonic": "💡 'Xin' signifie solliciter politement et 'chào' veut dire saluer.",
-        "pitfalls": ["⚠️ Ne dites pas 'Xin chào' à un ami intime, préférez 'Chào em' ou 'Chào anh'."]
+        "pitfalls": [
+          "⚠️ Ne dites pas 'Xin chào' à un ami intime, préférez 'Chào em' ou 'Chào anh'."
+        ]
       },
       {
         "id": "v-a1-2",
@@ -40,15 +54,32 @@
           "vietnamese": "Em cảm ơn chị rất nhiều ạ!",
           "french": "Je vous remercie beaucoup madame (très poli) !",
           "tokens": [
-            { "token": "Em", "meaning": "Je" },
-            { "token": "cảm ơn", "meaning": "merci" },
-            { "token": "chị", "meaning": "vous" },
-            { "token": "rất nhiều", "meaning": "beaucoup" },
-            { "token": "ạ", "meaning": "particule de politesse" }
+            {
+              "token": "Em",
+              "meaning": "Je"
+            },
+            {
+              "token": "cảm ơn",
+              "meaning": "merci"
+            },
+            {
+              "token": "chị",
+              "meaning": "vous"
+            },
+            {
+              "token": "rất nhiều",
+              "meaning": "beaucoup"
+            },
+            {
+              "token": "ạ",
+              "meaning": "particule de politesse"
+            }
           ]
         },
         "mnemonic": "💡 'Cảm' signifie sentiment de gratitude et 'ơn' la faveur reçue.",
-        "pitfalls": ["⚠️ N'oubliez pas le pronom du destinataire pour être poli : Cảm ơn anh ạ / Cảm ơn chị ạ."]
+        "pitfalls": [
+          "⚠️ N'oubliez pas le pronom du destinataire pour être poli : Cảm ơn anh ạ / Cảm ơn chị ạ."
+        ]
       },
       {
         "id": "v-a1-3",
@@ -63,14 +94,28 @@
           "vietnamese": "Anh tên là gì ạ?",
           "french": "Comment vous appelez-vous monsieur ?",
           "tokens": [
-            { "token": "Anh", "meaning": "Vous" },
-            { "token": "tên là", "meaning": "s'appeler" },
-            { "token": "gì", "meaning": "quoi" },
-            { "token": "ạ", "meaning": "particule" }
+            {
+              "token": "Anh",
+              "meaning": "Vous"
+            },
+            {
+              "token": "tên là",
+              "meaning": "s'appeler"
+            },
+            {
+              "token": "gì",
+              "meaning": "quoi"
+            },
+            {
+              "token": "ạ",
+              "meaning": "particule"
+            }
           ]
         },
         "mnemonic": "💡 S'utilise pour un homme respecté de votre tranche d'âge.",
-        "pitfalls": ["⚠️ Ne vous désignez pas par 'tôi' face à un aîné, utilisez 'em'."]
+        "pitfalls": [
+          "⚠️ Ne vous désignez pas par 'tôi' face à un aîné, utilisez 'em'."
+        ]
       },
       {
         "id": "v-a1-4",
@@ -85,13 +130,24 @@
           "vietnamese": "Chị là người Việt Nam phải không ạ?",
           "french": "Êtes-vous vietnamienne madame ?",
           "tokens": [
-            { "token": "Chị", "meaning": "Vous (femme)" },
-            { "token": "người Việt Nam", "meaning": "personne vietnamienne" },
-            { "token": "phải không", "meaning": "n'est-ce pas ?" }
+            {
+              "token": "Chị",
+              "meaning": "Vous (femme)"
+            },
+            {
+              "token": "người Việt Nam",
+              "meaning": "personne vietnamienne"
+            },
+            {
+              "token": "phải không",
+              "meaning": "n'est-ce pas ?"
+            }
           ]
         },
         "mnemonic": "💡 Pronoms pour toutes les femmes légèrement plus âgées.",
-        "pitfalls": ["⚠️ Le ton Nặng sous le 'i' impose une chute glottale rapide."]
+        "pitfalls": [
+          "⚠️ Le ton Nặng sous le 'i' impose une chute glottale rapide."
+        ]
       },
       {
         "id": "v-a1-5",
@@ -106,14 +162,28 @@
           "vietnamese": "Em chào chị ạ!",
           "french": "Je vous salue madame !",
           "tokens": [
-            { "token": "Em", "meaning": "Je" },
-            { "token": "chào", "meaning": "saluer" },
-            { "token": "chị", "meaning": "vous" },
-            { "token": "ạ", "meaning": "particule" }
+            {
+              "token": "Em",
+              "meaning": "Je"
+            },
+            {
+              "token": "chào",
+              "meaning": "saluer"
+            },
+            {
+              "token": "chị",
+              "meaning": "vous"
+            },
+            {
+              "token": "ạ",
+              "meaning": "particule"
+            }
           ]
         },
         "mnemonic": "💡 'Em' vous place dans la position modeste du plus jeune.",
-        "pitfalls": ["⚠️ Terminez toujours la phrase par 'ạ' lorsque vous dites 'Em chào... ạ'."]
+        "pitfalls": [
+          "⚠️ Terminez toujours la phrase par 'ạ' lorsque vous dites 'Em chào... ạ'."
+        ]
       },
       {
         "id": "v-a1-6",
@@ -128,14 +198,28 @@
           "vietnamese": "Cháu chào ông ạ!",
           "french": "Je vous salue grand-père / monsieur !",
           "tokens": [
-            { "token": "Cháu", "meaning": "Je (petit-enfant)" },
-            { "token": "chào", "meaning": "saluer" },
-            { "token": "ông", "meaning": "monsieur (âgé)" },
-            { "token": "ạ", "meaning": "particule" }
+            {
+              "token": "Cháu",
+              "meaning": "Je (petit-enfant)"
+            },
+            {
+              "token": "chào",
+              "meaning": "saluer"
+            },
+            {
+              "token": "ông",
+              "meaning": "monsieur (âgé)"
+            },
+            {
+              "token": "ạ",
+              "meaning": "particule"
+            }
           ]
         },
         "mnemonic": "💡 Vous devez répondre 'cháu' (petit-enfant) quand vous vous adressez à 'ông'.",
-        "pitfalls": ["⚠️ Ne dites jamais 'tôi' à un 'ông'."]
+        "pitfalls": [
+          "⚠️ Ne dites jamais 'tôi' à un 'ông'."
+        ]
       },
       {
         "id": "v-a1-7",
@@ -150,14 +234,28 @@
           "vietnamese": "Cháu chúc bà khỏe mạnh ạ!",
           "french": "Je vous souhaite une bonne santé grand-mère !",
           "tokens": [
-            { "token": "Cháu", "meaning": "Je" },
-            { "token": "chúc", "meaning": "souhaiter" },
-            { "token": "bà", "meaning": "grand-mère" },
-            { "token": "khỏe mạnh", "meaning": "en bonne santé" }
+            {
+              "token": "Cháu",
+              "meaning": "Je"
+            },
+            {
+              "token": "chúc",
+              "meaning": "souhaiter"
+            },
+            {
+              "token": "bà",
+              "meaning": "grand-mère"
+            },
+            {
+              "token": "khỏe mạnh",
+              "meaning": "en bonne santé"
+            }
           ]
         },
         "mnemonic": "💡 S'emploie pour toute femme de la génération de vos grands-parents.",
-        "pitfalls": ["⚠️ Associez toujours 'bà' avec le pronom réciproque 'cháu'."]
+        "pitfalls": [
+          "⚠️ Associez toujours 'bà' avec le pronom réciproque 'cháu'."
+        ]
       },
       {
         "id": "v-a1-8",
@@ -172,13 +270,24 @@
           "vietnamese": "Chú cho cháu hỏi đường ạ!",
           "french": "Oncle / Monsieur, permettez-moi de vous demander mon chemin !",
           "tokens": [
-            { "token": "Chú", "meaning": "Oncle" },
-            { "token": "cho cháu hỏi", "meaning": "laissez-moi demander" },
-            { "token": "đường", "meaning": "chemin" }
+            {
+              "token": "Chú",
+              "meaning": "Oncle"
+            },
+            {
+              "token": "cho cháu hỏi",
+              "meaning": "laissez-moi demander"
+            },
+            {
+              "token": "đường",
+              "meaning": "chemin"
+            }
           ]
         },
         "mnemonic": "💡 Homme de la génération de vos parents mais plus jeune qu'eux.",
-        "pitfalls": ["⚠️ Le ton Sắc remonte brusquement."]
+        "pitfalls": [
+          "⚠️ Le ton Sắc remonte brusquement."
+        ]
       },
       {
         "id": "v-a1-9",
@@ -193,14 +302,28 @@
           "vietnamese": "Em chào cô ạ!",
           "french": "Bonjour professeure !",
           "tokens": [
-            { "token": "Em", "meaning": "Je" },
-            { "token": "chào", "meaning": "saluer" },
-            { "token": "cô", "meaning": "professeure" },
-            { "token": "ạ", "meaning": "particule" }
+            {
+              "token": "Em",
+              "meaning": "Je"
+            },
+            {
+              "token": "chào",
+              "meaning": "saluer"
+            },
+            {
+              "token": "cô",
+              "meaning": "professeure"
+            },
+            {
+              "token": "ạ",
+              "meaning": "particule"
+            }
           ]
         },
         "mnemonic": "💡 'Cô giáo' = la professeure.",
-        "pitfalls": ["⚠️ Pour une institutrice, l'élève se désigne par 'em'."]
+        "pitfalls": [
+          "⚠️ Pour une institutrice, l'élève se désigne par 'em'."
+        ]
       },
       {
         "id": "v-a1-10",
@@ -215,13 +338,24 @@
           "vietnamese": "Cháu kính chúc cụ thọ ạ!",
           "french": "Je souhaite une longue vie au vénérable aîné !",
           "tokens": [
-            { "token": "Cháu", "meaning": "Je" },
-            { "token": "kính chúc", "meaning": "souhaiter très respectueusement" },
-            { "token": "cụ", "meaning": "vénérable aîné" }
+            {
+              "token": "Cháu",
+              "meaning": "Je"
+            },
+            {
+              "token": "kính chúc",
+              "meaning": "souhaiter très respectueusement"
+            },
+            {
+              "token": "cụ",
+              "meaning": "vénérable aîné"
+            }
           ]
         },
         "mnemonic": "💡 Marque suprême de déférence et de respect à Hanoï.",
-        "pitfalls": ["⚠️ S'emploie uniquement pour les très grands aînés."]
+        "pitfalls": [
+          "⚠️ S'emploie uniquement pour les très grands aînés."
+        ]
       },
       {
         "id": "v-a1-11",
@@ -236,12 +370,20 @@
           "vietnamese": "Bác ơi, bác uống trà chưa ạ?",
           "french": "Bác ơi, avez-vous bu du thé ?",
           "tokens": [
-            { "token": "Bác", "meaning": "Oncle/Tante aîné" },
-            { "token": "uống trà", "meaning": "boire du thé" }
+            {
+              "token": "Bác",
+              "meaning": "Oncle/Tante aîné"
+            },
+            {
+              "token": "uống trà",
+              "meaning": "boire du thé"
+            }
           ]
         },
         "mnemonic": "💡 S'utilise pour les personnes plus âgées que vos propres parents.",
-        "pitfalls": ["⚠️ S'emploie indifféremment pour les hommes et femmes plus âgés que vos parents."]
+        "pitfalls": [
+          "⚠️ S'emploie indifféremment pour les hommes et femmes plus âgés que vos parents."
+        ]
       },
       {
         "id": "v-a1-12",
@@ -257,7 +399,9 @@
           "french": "Oui, je vous remercie monsieur (très poli) !"
         },
         "mnemonic": "💡 Terminez toujours vos phrases par 'ạ' pour séduire vos interlocuteurs d'Hanoï.",
-        "pitfalls": ["⚠️ Sans 'ạ', une phrase adressée à un aîné peut paraître sèche ou impolie."]
+        "pitfalls": [
+          "⚠️ Sans 'ạ', une phrase adressée à un aîné peut paraître sèche ou impolie."
+        ]
       },
       {
         "id": "v-a1-12b",
@@ -273,7 +417,9 @@
           "french": "Oui, je vous présente mes excuses monsieur (très poli) !"
         },
         "mnemonic": "💡 S'utilise pour s'excuser poliment.",
-        "pitfalls": ["⚠️ Bien marquer la coupure glottale du ton Ngã à Hanoï."]
+        "pitfalls": [
+          "⚠️ Bien marquer la coupure glottale du ton Ngã à Hanoï."
+        ]
       },
       {
         "id": "v-a1-13",
@@ -289,7 +435,9 @@
           "french": "Oui, j'ai compris (monsieur/madame)."
         },
         "mnemonic": "💡 Dites 'Dạ' au début de votre réponse à un aîné.",
-        "pitfalls": ["⚠️ À Hanoï la consonne 'd' dans 'Dạ' se prononce /z/ et non /j/."]
+        "pitfalls": [
+          "⚠️ À Hanoï la consonne 'd' dans 'Dạ' se prononce /z/ et non /j/."
+        ]
       },
       {
         "id": "v-a1-14",
@@ -316,6 +464,58 @@
           "vietnamese": "Em rất khỏe, cảm ơn chị ạ!",
           "french": "Je vais très bien, merci madame !"
         }
+      },
+      {
+        "id": "v-a1-ext-1",
+        "word": "Cà phê trứng",
+        "translation": "Café à l'œuf (Spécialité emblématique de Hanoï)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Cho em xin một ly cà phê trứng ạ!",
+          "french": "S'il vous plaît, donnez-moi un café à l'œuf !"
+        },
+        "mnemonic": "💡 Boisson chaude mousseuse typique du vieux quartier de Hanoï.",
+        "pitfalls": [
+          "⚠️ 'Cho em xin...' est la formule de politesse standard du Nord."
+        ]
+      },
+      {
+        "id": "v-a1-ext-2",
+        "word": "Trà đá",
+        "translation": "Thé glacé (Boisson populaire des trottoirs d'Hanoï)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "noun",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Cho anh hai cốc trà đá nhé!",
+          "french": "Donne-moi deux verres de thé glacé s'il te plaît !"
+        }
+      },
+      {
+        "id": "v-a1-ext-3",
+        "word": "Bún chả",
+        "translation": "Bún chả (Porc grillé et nouilles de riz d'Hanoï)",
+        "cefrLevel": "A1",
+        "partOfSpeech": "noun",
+        "tone": "hoi",
+        "exampleSentence": {
+          "vietnamese": "Bún chả Hàng Mành rất nổi tiếng.",
+          "french": "Le bún chả de la rue Hàng Mành est très célèbre."
+        }
+      },
+      {
+        "id": "v-a1-ext-4",
+        "word": "Bao nhiêu tiền",
+        "translation": "Combien ça coûte ?",
+        "cefrLevel": "A1",
+        "partOfSpeech": "phrase",
+        "tone": "ngang",
+        "exampleSentence": {
+          "vietnamese": "Cái này bao nhiêu tiền hả chị?",
+          "french": "Combien ça coûte s'il vous plaît ?"
+        }
       }
     ],
     "grammar": [
@@ -333,7 +533,9 @@
           }
         ],
         "mnemonic": "💡 Terminez toujours vos salutations par 'ạ' pour séduire vos interlocuteurs d'Hanoï.",
-        "pitfalls": ["⚠️ Sans 'ạ', une salutation adressée à un aîné peut paraître trop sèche."]
+        "pitfalls": [
+          "⚠️ Sans 'ạ', une salutation adressée à un aîné peut paraître trop sèche."
+        ]
       }
     ],
     "exercises": [
@@ -342,7 +544,12 @@
         "type": "multiple_choice",
         "prompt": "Comment dit-on 'Bonjour' de manière courtoise en vietnamien ?",
         "targetAnswer": "Xin chào",
-        "options": ["Xin chào", "Cảm ơn", "Tạm biệt", "Không có gì"],
+        "options": [
+          "Xin chào",
+          "Cảm ơn",
+          "Tạm biệt",
+          "Không có gì"
+        ],
         "explanation": "'Xin chào' est la formule standard de salutation."
       },
       {
@@ -351,10 +558,22 @@
         "prompt": "Vous vous adressez à une femme légèrement plus âgée que vous. Quel pronom devez-vous utiliser ?",
         "targetAnswer": "Chị",
         "socialPronounChoices": [
-          { "term": "Chị", "roleFr": "Femme plus âgée" },
-          { "term": "Anh", "roleFr": "Homme plus âgé" },
-          { "term": "Em", "roleFr": "Personne plus jeune / Soi-même" },
-          { "term": "Ông", "roleFr": "Homme âgé (Grand-père)" }
+          {
+            "term": "Chị",
+            "roleFr": "Femme plus âgée"
+          },
+          {
+            "term": "Anh",
+            "roleFr": "Homme plus âgé"
+          },
+          {
+            "term": "Em",
+            "roleFr": "Personne plus jeune / Soi-même"
+          },
+          {
+            "term": "Ông",
+            "roleFr": "Homme âgé (Grand-père)"
+          }
         ],
         "explanation": "'Chị' est le pronom approprié pour une femme plus âgée."
       },
@@ -363,7 +582,12 @@
         "type": "sentence_ordering",
         "prompt": "Reconstituez la phrase polie d'Hanoï : 'Je vous remercie madame (très poli)'.",
         "targetAnswer": "Em cảm ơn chị ạ",
-        "tokensForOrdering": ["ạ", "Em", "chị", "cảm ơn"],
+        "tokensForOrdering": [
+          "ạ",
+          "Em",
+          "chị",
+          "cảm ơn"
+        ],
         "explanation": "La particule de politesse 'ạ' se place à la fin de la phrase."
       }
     ]

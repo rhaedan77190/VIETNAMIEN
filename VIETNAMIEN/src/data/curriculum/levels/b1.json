@@ -19,7 +19,9 @@
           "french": "As-tu déjà mangé ? - Je n'ai pas encore mangé (monsieur)."
         },
         "mnemonic": "💡 'Chưa' laisse la porte ouverte au futur.",
-        "pitfalls": ["⚠️ Ne répondez pas 'Không' si vous comptez le faire bientôt, dites 'Chưa ạ'."]
+        "pitfalls": [
+          "⚠️ Ne répondez pas 'Không' si vous comptez le faire bientôt, dites 'Chưa ạ'."
+        ]
       },
       {
         "id": "v-b1-2",
@@ -234,6 +236,34 @@
           "vietnamese": "Quán này đông khách đấy!",
           "french": "Ce restaurant est bondé, dis donc !"
         }
+      },
+      {
+        "id": "v-b1-ext-1",
+        "word": "Chém gió",
+        "translation": "Bavarder à bâtons rompus / Discuter autour d'un thé",
+        "cefrLevel": "B1",
+        "partOfSpeech": "verb",
+        "tone": "sac",
+        "exampleSentence": {
+          "vietnamese": "Tối nay ra vỉa hè ngồi chém gió với bạn bè.",
+          "french": "Ce soir, on va s'asseoir sur le trottoir pour bavarder entre amis."
+        },
+        "mnemonic": "💡 Argot d'Hanoï très vivant (littéralement : trancher le vent).",
+        "pitfalls": [
+          "⚠️ Registre familier entre amis."
+        ]
+      },
+      {
+        "id": "v-b1-ext-2",
+        "word": "Hà Nội mùa thu",
+        "translation": "L'automne à Hanoï (Saison mythique poétique)",
+        "cefrLevel": "B1",
+        "partOfSpeech": "noun",
+        "tone": "huyen",
+        "exampleSentence": {
+          "vietnamese": "Hà Nội mùa thu đẹp và se lạnh dịu dàng.",
+          "french": "L'automne à Hanoï est magnifique avec sa douce fraîcheur."
+        }
       }
     ],
     "grammar": [
@@ -251,7 +281,9 @@
           }
         ],
         "mnemonic": "💡 'Chưa' préserve l'harmonie et la politesse de la conversation.",
-        "pitfalls": ["⚠️ Attention à la structure interrogative : [Verbe] + chưa ạ?"]
+        "pitfalls": [
+          "⚠️ Attention à la structure interrogative : [Verbe] + chưa ạ?"
+        ]
       },
       {
         "id": "g-b1-2",
@@ -271,7 +303,9 @@
           }
         ],
         "mnemonic": "💡 Được = Cadeau / Bonus, Bị = Bobo / Problème.",
-        "pitfalls": ["⚠️ Ne jamais utiliser 'được' pour tomber malade ou avoir un accident."]
+        "pitfalls": [
+          "⚠️ Ne jamais utiliser 'được' pour tomber malade ou avoir un accident."
+        ]
       }
     ],
     "exercises": [
@@ -280,7 +314,12 @@
         "type": "fill_in_the_blank",
         "prompt": "Complétez la phrase pour dire 'Je n'ai PAS ENCORE mangé' : Em _____ ăn ạ.",
         "targetAnswer": "chưa",
-        "options": ["chưa", "không", "đã", "sẽ"],
+        "options": [
+          "chưa",
+          "không",
+          "đã",
+          "sẽ"
+        ],
         "explanation": "'chưa' exprime la négation temporelle ouverte."
       },
       {
@@ -288,7 +327,12 @@
         "type": "multiple_choice",
         "prompt": "Quelle expression signifie 'Tourner à gauche' en demandant son chemin à Hanoï ?",
         "targetAnswer": "Rẽ trái",
-        "options": ["Rẽ trái", "Rẽ phải", "Đi thẳng", "Dừng lại"],
+        "options": [
+          "Rẽ trái",
+          "Rẽ phải",
+          "Đi thẳng",
+          "Dừng lại"
+        ],
         "explanation": "'Rẽ trái' signifie tourner à gauche."
       },
       {
@@ -296,7 +340,12 @@
         "type": "fill_in_the_blank",
         "prompt": "Complétez la phrase passive (connotation négative) : Hôm qua anh ấy _____ mất xe máy.",
         "targetAnswer": "bị",
-        "options": ["bị", "được", "đã", "đang"],
+        "options": [
+          "bị",
+          "được",
+          "đã",
+          "đang"
+        ],
         "explanation": "'bị' est utilisé pour le passif négatif (voler une moto)."
       },
       {
@@ -304,7 +353,12 @@
         "type": "pragmatic_dialogue",
         "prompt": "Complétez la négociation avec la bonne particule d'insistance expressive à la fin : '- Áo này 500 nghìn. - Dạ, đắt quá _____! Giảm giá đi ạ.'",
         "targetAnswer": "cơ",
-        "options": ["cơ", "đấy", "ạ", "nhỉ"],
+        "options": [
+          "cơ",
+          "đấy",
+          "ạ",
+          "nhỉ"
+        ],
         "explanation": "'Dạ' pour adoucir le début, 'cơ' pour l'insistance expressive à la fin."
       }
     ]
