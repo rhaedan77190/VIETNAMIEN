@@ -408,10 +408,10 @@ export function generateExercisesForVietnameseItem(vocab: VocabularyItem): Exerc
   const sameLevelVocab = allVocab.filter(v => v.cefrLevel === vocab.cefrLevel && v.id !== vocab.id);
   const distractorsPool = sameLevelVocab.length >= 3 ? sameLevelVocab : allVocab.filter(v => v.id !== vocab.id);
 
-  // Clean up slash-separated dictionary translations
+  // Clean up slash-separated dictionary translations and merge synonyms
   const translations = vocab.translation.split('/').map(t => t.trim()).filter(t => t.length > 0);
   const primaryTranslation = translations[0] || vocab.translation;
-  const alternatives = translations.slice(1);
+  const alternatives = Array.from(new Set([...translations.slice(1), ...(vocab.synonyms || [])]));
 
   const hash = vocab.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
   const distractors: string[] = [];
@@ -442,6 +442,7 @@ export function generateExercisesForVietnameseItem(vocab: VocabularyItem): Exerc
     associatedItemId: vocab.id,
     prompt: `Traduisez le mot « ${vocab.word} » :`,
     targetAnswer: primaryTranslation,
+    synonyms: alternatives,
     options: shuffledOptions,
     explanation: `« ${vocab.word} » signifie « ${primaryTranslation} »${alternatives.length > 0 ? ` (ou : ${alternatives.join(', ')})` : ''}. Exemple : ${vocab.exampleSentence?.vietnamese || ''} (${vocab.exampleSentence?.french || ''})`
   };
@@ -452,6 +453,7 @@ export function generateExercisesForVietnameseItem(vocab: VocabularyItem): Exerc
     associatedItemId: vocab.id,
     prompt: `Comment dit-on « ${primaryTranslation} » en vietnamien (accent de Hanoï) ?`,
     targetAnswer: vocab.word,
+    synonyms: alternatives,
     contextSentence: vocab.exampleSentence?.french || primaryTranslation,
     explanation: `Le mot correct est « ${vocab.word} ». ${vocab.exampleSentence ? `En contexte : ${vocab.exampleSentence.vietnamese}` : ''}`
   };

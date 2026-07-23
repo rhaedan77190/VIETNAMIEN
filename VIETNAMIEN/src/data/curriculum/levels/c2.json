@@ -73,38 +73,47 @@
       {
         "id": "v-c2-6",
         "word": "Khép thanh môn",
-        "translation": "Fermeture glottale / Occlusion des cordes vocales",
+        "translation": "Fermeture glottale",
         "cefrLevel": "C2",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Tiếng khép thanh môn tạo nên sắc thái thanh Ngã ở Hà Nội.",
           "french": "La fermeture glottale crée la nuance exacte du ton Ngã à Hanoï."
-        }
+        },
+        "synonyms": [
+          "Occlusion des cordes vocales"
+        ]
       },
       {
         "id": "v-c2-7",
         "word": "Âm gió",
-        "translation": "Chuchotement / Glottalisation finale",
+        "translation": "Chuchotement",
         "cefrLevel": "C2",
         "partOfSpeech": "noun",
         "tone": "ngang",
         "exampleSentence": {
           "vietnamese": "Sự kết hợp giữa âm gió và thanh Nặng.",
           "french": "La combinaison du coup de glotte et du ton Nặng."
-        }
+        },
+        "synonyms": [
+          "Glottalisation finale"
+        ]
       },
       {
         "id": "v-c2-8",
         "word": "Sắc thái",
-        "translation": "Nuance / Subtilité sémantique",
+        "translation": "Nuance",
         "cefrLevel": "C2",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Hiểu rõ từng sắc thái biểu cảm của ngôn ngữ.",
           "french": "Comprendre chaque nuance expressive de la langue."
-        }
+        },
+        "synonyms": [
+          "Subtilité sémantique"
+        ]
       },
       {
         "id": "v-c2-9",
@@ -121,38 +130,48 @@
       {
         "id": "v-c2-10",
         "word": "Ứng xử",
-        "translation": "Savoir-vivre / Conduite relationnelle",
+        "translation": "Savoir-vivre",
         "cefrLevel": "C2",
         "partOfSpeech": "noun",
         "tone": "hoi",
         "exampleSentence": {
           "vietnamese": "Văn hóa ứng xử thanh lịch của người thủ đô.",
           "french": "La culture du savoir-vivre élégant des habitants de la capitale."
-        }
+        },
+        "synonyms": [
+          "Conduite relationnelle"
+        ]
       },
       {
         "id": "v-c2-11",
         "word": "Phong thái",
-        "translation": "Prestance / Allure noble",
+        "translation": "Prestance",
         "cefrLevel": "C2",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Phong thái ung dung, tự tại.",
           "french": "Une prestance sereine et aisée."
-        }
+        },
+        "synonyms": [
+          "Allure noble"
+        ]
       },
       {
         "id": "v-c2-12",
         "word": "Đỉnh cao",
-        "translation": "Sommet / Apogée / Paroxysme",
+        "translation": "Sommet",
         "cefrLevel": "C2",
         "partOfSpeech": "noun",
         "tone": "ngang",
         "exampleSentence": {
           "vietnamese": "Đạt đến đỉnh cao làm chủ ngôn ngữ.",
           "french": "Atteindre le sommet de la maîtrise linguistique."
-        }
+        },
+        "synonyms": [
+          "Apogée",
+          "Paroxysme"
+        ]
       },
       {
         "id": "v-c2-13",
@@ -169,14 +188,17 @@
       {
         "id": "v-c2-14",
         "word": "Thanh lịch",
-        "translation": "Élégant / Distingué",
+        "translation": "Élégant",
         "cefrLevel": "C2",
         "partOfSpeech": "adjective",
         "tone": "nang",
         "exampleSentence": {
           "vietnamese": "Nói năng thanh lịch, chuẩn xác.",
           "french": "S'exprimer de manière élégante et exacte."
-        }
+        },
+        "synonyms": [
+          "Distingué"
+        ]
       },
       {
         "id": "v-c2-15",

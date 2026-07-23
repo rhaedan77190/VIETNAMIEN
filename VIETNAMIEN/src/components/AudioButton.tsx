@@ -63,7 +63,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   };
 
   const btnPadding = {
-    sm: 'px-2 py-1 text-[11px]',
+    sm: 'px-2 py-1 text-xs',
     md: 'px-3 py-1.5 text-xs',
     lg: 'px-4 py-2 text-sm'
   };
@@ -95,7 +95,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           <button
             type="button"
             onClick={() => handlePlayRate(0.65)}
-            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+            className={`px-2 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer border ${
               currentRate === 0.65
                 ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-extrabold shadow-sm'
                 : 'border-transparent text-slate-400 hover:text-amber-300 hover:bg-slate-900'
@@ -108,7 +108,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           <button
             type="button"
             onClick={() => handlePlayRate(0.85)}
-            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+            className={`px-2 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer border ${
               currentRate === 0.85
                 ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-extrabold shadow-sm'
                 : 'border-transparent text-slate-400 hover:text-emerald-300 hover:bg-slate-900'
@@ -121,7 +121,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           <button
             type="button"
             onClick={() => handlePlayRate(1.0)}
-            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+            className={`px-2 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer border ${
               currentRate === 1.0
                 ? 'bg-rose-500/20 border-rose-400 text-rose-300 font-extrabold shadow-sm'
                 : 'border-transparent text-slate-400 hover:text-rose-300 hover:bg-slate-900'
@@ -134,7 +134,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           <button
             type="button"
             onClick={() => handlePlayRate(1.25)}
-            className={`px-2 py-1 text-[10px] font-mono font-bold rounded-lg transition-all cursor-pointer border ${
+            className={`px-2 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer border ${
               currentRate === 1.25
                 ? 'bg-blue-500/20 border-blue-400 text-blue-300 font-extrabold shadow-sm'
                 : 'border-transparent text-slate-400 hover:text-blue-300 hover:bg-slate-900'

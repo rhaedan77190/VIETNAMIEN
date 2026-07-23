@@ -40,7 +40,7 @@ export const ProgressHeader: React.FC<ProgressHeaderProps> = ({
               <div className="flex items-center space-x-2">
                 <h1 className="text-sm sm:text-base font-black tracking-tight text-emerald-100 flex items-center space-x-1.5">
                   <span>Vietnamien du Nord</span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800 text-rose-300">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-950/80 border border-rose-800 text-rose-300">
                     Hanoï
                   </span>
                 </h1>
@@ -48,7 +48,7 @@ export const ProgressHeader: React.FC<ProgressHeaderProps> = ({
                 {/* Interactive CEFR Level Badge */}
                 <button
                   onClick={() => setIsLevelModalOpen(true)}
-                  className="flex items-center space-x-1 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-900 border border-emerald-600/80 text-emerald-300 hover:bg-emerald-950/90 transition-all cursor-pointer shadow-sm hover:scale-105"
+                  className="flex items-center space-x-1 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-900 border border-emerald-600/80 text-emerald-300 hover:bg-emerald-950/90 transition-all cursor-pointer shadow-sm hover:scale-105"
                   title="Changer de niveau CEFR"
                 >
                   <Award className="w-3 h-3 text-emerald-400" />
@@ -56,7 +56,7 @@ export const ProgressHeader: React.FC<ProgressHeaderProps> = ({
                   <ChevronDown className="w-3 h-3 opacity-70" />
                 </button>
               </div>
-              <p className="text-[11px] text-slate-400 hidden sm:block">
+              <p className="text-xs text-slate-400 hidden sm:block">
                 Hanoi Emerald & Lotus • Suivi Historique Persistant
               </p>
             </div>
@@ -71,7 +71,7 @@ export const ProgressHeader: React.FC<ProgressHeaderProps> = ({
             >
               <Trophy className="w-4 h-4 text-emerald-400" />
               <span className="hidden sm:inline">Mon Historique ({historyCount})</span>
-              <span className="sm:hidden font-mono text-[11px]">{historyCount}</span>
+              <span className="sm:hidden font-mono text-xs">{historyCount}</span>
             </button>
 
             {/* Streak Flame Animation */}
@@ -91,7 +91,7 @@ export const ProgressHeader: React.FC<ProgressHeaderProps> = ({
             >
               <BookOpen className="w-4 h-4 text-rose-400" />
               <span className="hidden sm:inline">Mon Carnet ({masteredCount})</span>
-              <span className="sm:hidden font-mono text-[11px]">{masteredCount}</span>
+              <span className="sm:hidden font-mono text-xs">{masteredCount}</span>
             </button>
           </div>
         </div>

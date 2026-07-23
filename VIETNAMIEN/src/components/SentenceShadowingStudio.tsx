@@ -97,14 +97,14 @@ export const SentenceShadowingStudio: React.FC<SentenceShadowingStudioProps> = (
             <h4 className="text-sm font-black text-emerald-100 font-heading">
               Studio de Répétition Tonal & Shadowing Hanoï (Arguelles Method)
             </h4>
-            <p className="text-[11px] text-stone-400">
+            <p className="text-xs text-stone-400">
               Écoutez la phrase modèle, répétez à voix haute et maîtrisez les 6 tons d'Hanoï.
             </p>
           </div>
         </div>
 
         <div className="flex items-center space-x-1 bg-stone-950 px-2 py-1 rounded-xl border border-stone-800 text-xs font-mono">
-          <span className="text-[10px] text-stone-400">Vitesse :</span>
+          <span className="text-xs text-stone-400">Vitesse :</span>
           {[0.65, 0.85, 1.0].map((rate) => (
             <button
               key={rate}
@@ -121,7 +121,7 @@ export const SentenceShadowingStudio: React.FC<SentenceShadowingStudioProps> = (
 
       <div className="bg-stone-950/80 border border-emerald-900/40 rounded-xl p-4 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-extrabold">
+          <span className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold">
             🇻🇳 Phrase Cible à Répéter :
           </span>
           <AudioButton text={vietnameseText} rate={speedRate} size="md" />

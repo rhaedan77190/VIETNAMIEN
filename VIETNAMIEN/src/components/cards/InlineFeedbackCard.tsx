@@ -52,14 +52,14 @@ export const InlineFeedbackCard: React.FC<InlineFeedbackCardProps> = ({
       {!isCorrect && (
         <div className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-4 text-xs space-y-2">
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Réponse attendue :</span>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Réponse attendue :</span>
             <p className="text-base font-extrabold text-emerald-400 mt-0.5">
               {targetAnswer.includes('/') ? targetAnswer.split('/').map(s => s.trim()).join(' (ou : ') + ')' : targetAnswer}
             </p>
           </div>
           {userAnswer && (
             <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Votre réponse :</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Votre réponse :</span>
               <p className="text-xs line-through text-rose-400 font-mono">{userAnswer}</p>
             </div>
           )}

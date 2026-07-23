@@ -25,8 +25,11 @@ export const DEFAULT_FSRS_WEIGHTS = [
  * Formula: R(t, S) = (1 + t / (9 * S))^(-1)
  */
 export function calculateRetrievability(elapsedDays: number, stability: number): number {
-  if (stability <= 0) return 0;
-  return Math.pow(1 + Math.max(0, elapsedDays) / (9 * stability), -1);
+  if (typeof stability !== 'number' || isNaN(stability) || stability <= 0) return 0;
+  const S = stability;
+  const safeS = Math.max(0.0001, S);
+  const t = Math.max(0, typeof elapsedDays === 'number' && !isNaN(elapsedDays) ? elapsedDays : 0);
+  return (1 + t / (9 * safeS)) ** -1;
 }
 
 function parseDateSafely(dateStr?: string): Date {

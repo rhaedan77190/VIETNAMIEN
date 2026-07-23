@@ -8,7 +8,7 @@
       {
         "id": "v-a1-1",
         "word": "Xin chào",
-        "translation": "Bonjour / Salutations",
+        "translation": "Bonjour",
         "cefrLevel": "A1",
         "partOfSpeech": "phrase",
         "tone": "sac",
@@ -39,6 +39,9 @@
         "mnemonic": "💡 'Xin' signifie solliciter politement et 'chào' veut dire saluer.",
         "pitfalls": [
           "⚠️ Ne dites pas 'Xin chào' à un ami intime, préférez 'Chào em' ou 'Chào anh'."
+        ],
+        "synonyms": [
+          "Salutations"
         ]
       },
       {
@@ -84,7 +87,7 @@
       {
         "id": "v-a1-3",
         "word": "Anh",
-        "translation": "Vous (homme plus âgé) / Frère aîné",
+        "translation": "Vous (homme plus âgé)",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "ngang",
@@ -115,12 +118,15 @@
         "mnemonic": "💡 S'utilise pour un homme respecté de votre tranche d'âge.",
         "pitfalls": [
           "⚠️ Ne vous désignez pas par 'tôi' face à un aîné, utilisez 'em'."
+        ],
+        "synonyms": [
+          "Frère aîné"
         ]
       },
       {
         "id": "v-a1-4",
         "word": "Chị",
-        "translation": "Vous (femme plus âgée) / Sœur aînée",
+        "translation": "Vous (femme plus âgée)",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "nang",
@@ -147,12 +153,15 @@
         "mnemonic": "💡 Pronoms pour toutes les femmes légèrement plus âgées.",
         "pitfalls": [
           "⚠️ Le ton Nặng sous le 'i' impose une chute glottale rapide."
+        ],
+        "synonyms": [
+          "Sœur aînée"
         ]
       },
       {
         "id": "v-a1-5",
         "word": "Em",
-        "translation": "Je / Moi (face à un aîné) ou Vous (cadet/cadette)",
+        "translation": "Je",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "ngang",
@@ -183,12 +192,15 @@
         "mnemonic": "💡 'Em' vous place dans la position modeste du plus jeune.",
         "pitfalls": [
           "⚠️ Terminez toujours la phrase par 'ạ' lorsque vous dites 'Em chào... ạ'."
+        ],
+        "synonyms": [
+          "Moi (face à un aîné) ou Vous (cadet/cadette)"
         ]
       },
       {
         "id": "v-a1-6",
         "word": "Ông",
-        "translation": "Monsieur (âgé) / Grand-père",
+        "translation": "Monsieur (âgé)",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "ngang",
@@ -219,12 +231,15 @@
         "mnemonic": "💡 Vous devez répondre 'cháu' (petit-enfant) quand vous vous adressez à 'ông'.",
         "pitfalls": [
           "⚠️ Ne dites jamais 'tôi' à un 'ông'."
+        ],
+        "synonyms": [
+          "Grand-père"
         ]
       },
       {
         "id": "v-a1-7",
         "word": "Bà",
-        "translation": "Madame (âgée) / Grand-mère",
+        "translation": "Madame (âgée)",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "huyen",
@@ -255,12 +270,15 @@
         "mnemonic": "💡 S'emploie pour toute femme de la génération de vos grands-parents.",
         "pitfalls": [
           "⚠️ Associez toujours 'bà' avec le pronom réciproque 'cháu'."
+        ],
+        "synonyms": [
+          "Grand-mère"
         ]
       },
       {
         "id": "v-a1-8",
         "word": "Chú",
-        "translation": "Oncle (plus jeune que le père) / Homme d'âge moyen",
+        "translation": "Oncle (plus jeune que le père)",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "sac",
@@ -287,12 +305,15 @@
         "mnemonic": "💡 Homme de la génération de vos parents mais plus jeune qu'eux.",
         "pitfalls": [
           "⚠️ Le ton Sắc remonte brusquement."
+        ],
+        "synonyms": [
+          "Homme d'âge moyen"
         ]
       },
       {
         "id": "v-a1-9",
         "word": "Cô",
-        "translation": "Tante / Enseignante / Femme d'âge moyen",
+        "translation": "Tante",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "ngang",
@@ -323,6 +344,10 @@
         "mnemonic": "💡 'Cô giáo' = la professeure.",
         "pitfalls": [
           "⚠️ Pour une institutrice, l'élève se désigne par 'em'."
+        ],
+        "synonyms": [
+          "Enseignante",
+          "Femme d'âge moyen"
         ]
       },
       {
@@ -360,7 +385,7 @@
       {
         "id": "v-a1-11",
         "word": "Bác",
-        "translation": "Oncle / Tante aîné(e) (plus âgé que les parents)",
+        "translation": "Oncle",
         "cefrLevel": "A1",
         "partOfSpeech": "pronoun",
         "tone": "sac",
@@ -383,6 +408,9 @@
         "mnemonic": "💡 S'utilise pour les personnes plus âgées que vos propres parents.",
         "pitfalls": [
           "⚠️ S'emploie indifféremment pour les hommes et femmes plus âgés que vos parents."
+        ],
+        "synonyms": [
+          "Tante aîné(e) (plus âgé que les parents)"
         ]
       },
       {
@@ -406,7 +434,7 @@
       {
         "id": "v-a1-12b",
         "word": "Xin lỗi",
-        "translation": "Désolé / Excusez-moi",
+        "translation": "Désolé",
         "cefrLevel": "A1",
         "partOfSpeech": "phrase",
         "tone": "nga",
@@ -419,6 +447,9 @@
         "mnemonic": "💡 S'utilise pour s'excuser poliment.",
         "pitfalls": [
           "⚠️ Bien marquer la coupure glottale du ton Ngã à Hanoï."
+        ],
+        "synonyms": [
+          "Excusez-moi"
         ]
       },
       {
@@ -442,7 +473,7 @@
       {
         "id": "v-a1-14",
         "word": "Tên",
-        "translation": "Nom / Prénom",
+        "translation": "Nom",
         "cefrLevel": "A1",
         "partOfSpeech": "noun",
         "tone": "ngang",
@@ -450,12 +481,15 @@
         "exampleSentence": {
           "vietnamese": "Em tên là Nam ạ.",
           "french": "Je m'appelle Nam."
-        }
+        },
+        "synonyms": [
+          "Prénom"
+        ]
       },
       {
         "id": "v-a1-15",
         "word": "Khỏe",
-        "translation": "En bonne santé / Fort",
+        "translation": "En bonne santé",
         "cefrLevel": "A1",
         "partOfSpeech": "adjective",
         "tone": "hoi",
@@ -463,7 +497,10 @@
         "exampleSentence": {
           "vietnamese": "Em rất khỏe, cảm ơn chị ạ!",
           "french": "Je vais très bien, merci madame !"
-        }
+        },
+        "synonyms": [
+          "Fort"
+        ]
       },
       {
         "id": "v-a1-ext-1",

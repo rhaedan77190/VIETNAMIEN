@@ -200,7 +200,7 @@ export const CovertDialogue: React.FC = () => {
               <Shield className="w-6 h-6 text-purple-400" />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-purple-400 bg-purple-950 border border-purple-800 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-black uppercase tracking-widest text-purple-400 bg-purple-950 border border-purple-800 px-2.5 py-0.5 rounded-full">
                 Moteur R3 — Infiltration Pragmatique Clandestine
               </span>
               <h2 className="text-xl font-black text-slate-100 mt-1">{scenario.title}</h2>
@@ -232,9 +232,9 @@ export const CovertDialogue: React.FC = () => {
             >
               <div>
                 <span className="block font-bold text-slate-200">{sc.title}</span>
-                <span className="text-[10px] text-slate-400 font-mono">{sc.location}</span>
+                <span className="text-xs text-slate-400 font-mono">{sc.location}</span>
               </div>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-slate-950 rounded text-purple-300 border border-purple-900">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 bg-slate-950 rounded text-purple-300 border border-purple-900">
                 {sc.turns.length} tours
               </span>
             </button>
@@ -251,7 +251,7 @@ export const CovertDialogue: React.FC = () => {
               Tour {currentTurn.turnNumber} / {scenario.turns.length} — {currentTurn.speaker} ({currentTurn.roleTitle})
             </span>
           </div>
-          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded border border-emerald-900">
+          <span className="text-xs font-mono text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded border border-emerald-900">
             Fillers Authentiques : chém gió, ạ, nhỉ, chứ, nhé
           </span>
         </div>
@@ -259,7 +259,7 @@ export const CovertDialogue: React.FC = () => {
         {/* Interlocutor Prompt Bubble */}
         <div className="bg-slate-950/90 border border-purple-800/80 rounded-2xl p-5 space-y-3 shadow-inner">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
               🗣️ {currentTurn.speaker} s'adresse à vous :
             </span>
             <AudioButton text={currentTurn.vietnamesePrompt} size="sm" showSpeedToggles={true} />
@@ -274,7 +274,7 @@ export const CovertDialogue: React.FC = () => {
           </p>
 
           <div className="bg-purple-950/40 border border-purple-800/50 rounded-xl p-3 text-xs space-y-1">
-            <span className="text-purple-300 font-bold text-[10px] uppercase block">
+            <span className="text-purple-300 font-bold text-xs uppercase block">
               💡 Contexte d'Infiltration & Etiquette Hanoï :
             </span>
             <p className="text-slate-300">{currentTurn.hanoiContext}</p>
@@ -316,7 +316,7 @@ export const CovertDialogue: React.FC = () => {
                     <p className="text-xs text-slate-400 italic">"{c.frenchTranslation}"</p>
 
                     {c.fillersUsed.length > 0 && (
-                      <div className="flex flex-wrap gap-1 pt-1 font-mono text-[10px]">
+                      <div className="flex flex-wrap gap-1 pt-1 font-mono text-xs">
                         <span className="text-slate-500 font-bold">Fillers :</span>
                         {c.fillersUsed.map((f, fIdx) => (
                           <span key={fIdx} className="px-1.5 py-0.5 bg-purple-900/60 border border-purple-700 text-purple-200 rounded">

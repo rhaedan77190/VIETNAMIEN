@@ -7,17 +7,20 @@ interface ExerciseCardProps {
   onAnswer: (userAnswer: string, isCorrect: boolean) => void;
 }
 
-export function evaluateVietnameseAnswer(userAns: string, targetAns: string): boolean {
-  if (!userAns || !targetAns) return false;
+export function synonymMatcher(userAns: string, targetAns: string, synonyms: string[] = []): boolean {
+  const cleanUserAns = (userAns ?? '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+  const cleanTargetAns = (targetAns ?? '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+  if (!cleanUserAns || !cleanTargetAns) return false;
 
-  const rawUser = userAns.trim().toLocaleLowerCase('vi-VN');
-  const rawTarget = targetAns.trim().toLocaleLowerCase('vi-VN');
+  const rawUser = cleanUserAns.toLocaleLowerCase('fr-FR');
+  const rawTarget = cleanTargetAns.toLocaleLowerCase('fr-FR');
 
   if (rawUser === rawTarget) return true;
 
   const normalize = (str: string) =>
-    str
-      .toLocaleLowerCase('vi-VN')
+    (str ?? '')
+      .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .toLocaleLowerCase('fr-FR')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[.,!?;:'"“”‘’()/\\_-]/g, ' ')
@@ -29,29 +32,47 @@ export function evaluateVietnameseAnswer(userAns: string, targetAns: string): bo
 
   if (normUser === normTarget) return true;
 
-  const alternatives = targetAns
-    .split(/[\/,;|]/)
-    .map(alt => alt.trim())
-    .filter(Boolean);
+  // Slash-splitting and alternative accumulation
+  const targetVariants = [
+    targetAns,
+    ...targetAns.split(/[\/,;|]/).map(s => s.trim()),
+    ...synonyms,
+    ...synonyms.flatMap(s => s.split(/[\/,;|]/).map(alt => alt.trim()))
+  ].filter(Boolean);
 
-  for (const alt of alternatives) {
-    const rawAlt = alt.toLocaleLowerCase('vi-VN');
-    const normAlt = normalize(alt);
+  const userVariants = [
+    userAns,
+    ...userAns.split(/[\/,;|]/).map(s => s.trim())
+  ].filter(Boolean);
 
-    if (rawUser === rawAlt || normUser === normAlt) return true;
+  for (const tVar of targetVariants) {
+    const rawT = tVar.toLocaleLowerCase('fr-FR');
+    const normT = normalize(tVar);
 
-    const userParts = userAns.split(/[\/,;|]/).map(p => p.trim().toLocaleLowerCase('vi-VN')).filter(Boolean);
-    if (userParts.some(p => p === rawAlt || normalize(p) === normAlt)) return true;
+    for (const uVar of userVariants) {
+      const rawU = uVar.toLocaleLowerCase('fr-FR');
+      const normU = normalize(uVar);
+
+      if (rawU === rawT || normU === normT) return true;
+    }
   }
 
-  const userTokens = normUser.split(' ').filter(Boolean);
-  for (const alt of alternatives) {
-    const altTokens = normalize(alt).split(' ').filter(Boolean);
-    if (altTokens.length > 0 && altTokens.every(t => userTokens.includes(t))) return true;
-    if (userTokens.length > 0 && userTokens.every(t => altTokens.includes(t))) return true;
+  // Flexible token set matching for C2 translations
+  const stopWords = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'du', 'de', 'd', 'en', 'a', 'et', 'ou']);
+  const filterTokens = (tokens: string[]) => tokens.filter(t => t.length > 0 && !stopWords.has(t));
+
+  const userTokens = filterTokens(normUser.split(' '));
+  for (const tVar of targetVariants) {
+    const targetTokens = filterTokens(normalize(tVar).split(' '));
+    if (targetTokens.length > 0 && targetTokens.every(t => userTokens.includes(t))) return true;
+    if (userTokens.length > 0 && userTokens.every(t => targetTokens.includes(t))) return true;
   }
 
   return false;
+}
+
+export function evaluateVietnameseAnswer(userAns: string, targetAns: string, synonyms: string[] = []): boolean {
+  return synonymMatcher(userAns, targetAns, synonyms);
 }
 
 export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }) => {
@@ -61,9 +82,10 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
   const [availableTokens, setAvailableTokens] = useState<string[]>(() => exercise.tokensForOrdering || []);
 
   const handleSubmit = (ans: string) => {
-    if (!ans || !ans.trim()) return;
-    const isCorrect = evaluateVietnameseAnswer(ans, exercise.targetAnswer);
-    onAnswer(ans, isCorrect);
+    const cleanAns = (ans ?? '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+    if (!cleanAns) return;
+    const isCorrect = evaluateVietnameseAnswer(cleanAns, exercise.targetAnswer, exercise.synonyms);
+    onAnswer(cleanAns, isCorrect);
   };
 
   const handleTokenClick = (tok: string, idx: number) => {
@@ -79,7 +101,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onAnswer }
   return (
     <div className="glass-panel-vi rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in backdrop-blur-2xl border border-emerald-500/40 bamboo-shimmer">
       <div className="flex items-center justify-between border-b border-emerald-900/60 pb-4">
-        <span className="text-[11px] font-black uppercase tracking-widest px-3.5 py-1 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 shadow-md flex items-center space-x-1.5">
+        <span className="text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 shadow-md flex items-center space-x-1.5">
           <span>🌿</span>
           <span>
             {exercise.type === 'multiple_choice' && 'Choix Multiple'}

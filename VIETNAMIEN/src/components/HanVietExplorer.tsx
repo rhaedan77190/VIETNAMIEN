@@ -204,7 +204,7 @@ export const HanVietExplorer: React.FC = () => {
               <Network className="w-6 h-6 text-emerald-400 animate-pulse" />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950 border border-emerald-800 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-black uppercase tracking-widest text-emerald-400 bg-emerald-950 border border-emerald-800 px-2.5 py-0.5 rounded-full">
                 Moteur R1 — Déconstruction Morphologique Hán-Việt
               </span>
               <h2 className="text-xl font-black text-slate-100 mt-1 flex items-center space-x-2">
@@ -240,7 +240,7 @@ export const HanVietExplorer: React.FC = () => {
                   <span className="text-lg font-black text-rose-300 font-mono">{root.rootWord}</span>
                   <span className="text-base font-bold text-amber-300">({root.hanzi})</span>
                 </div>
-                <span className="text-[11px] text-slate-300 block truncate">{root.meaningFr}</span>
+                <span className="text-xs text-slate-300 block truncate">{root.meaningFr}</span>
               </div>
               <span className="text-xs font-mono font-bold px-2 py-1 bg-slate-950 border border-emerald-900 rounded-lg text-emerald-400">
                 {root.derivedWords.length} mots
@@ -326,13 +326,13 @@ export const HanVietExplorer: React.FC = () => {
                       <span className="text-xs font-semibold text-slate-200">{w.translationFr}</span>
                     </div>
 
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-slate-900 text-teal-300 rounded border border-slate-800">
+                    <span className="text-xs font-mono uppercase px-2 py-0.5 bg-slate-900 text-teal-300 rounded border border-slate-800">
                       {w.cefrLevel}
                     </span>
                   </div>
 
                   {/* Micro Breakdown Tokens */}
-                  <div className="flex flex-wrap gap-1 pt-1 font-mono text-[10px]">
+                  <div className="flex flex-wrap gap-1 pt-1 font-mono text-xs">
                     {w.morphemeBreakdown.map((mb, idx) => (
                       <span key={idx} className="px-1.5 py-0.5 bg-slate-900 border border-slate-800 rounded text-slate-300">
                         {mb.token} ({mb.hanzi}) = {mb.gloss}
@@ -350,7 +350,7 @@ export const HanVietExplorer: React.FC = () => {
           <div className="bg-slate-950/90 border border-emerald-500/40 rounded-3xl p-6 space-y-5 shadow-2xl backdrop-blur-xl glass-card-glow">
             <div className="border-b border-emerald-900/60 pb-3 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-950 border border-emerald-800 px-2 py-0.5 rounded">
+                <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 bg-emerald-950 border border-emerald-800 px-2 py-0.5 rounded">
                   Fiche de Déconstruction
                 </span>
                 <h3 className="text-2xl font-black text-rose-300 mt-1">{activeWordDetail.word}</h3>
@@ -370,14 +370,14 @@ export const HanVietExplorer: React.FC = () => {
               </div>
 
               <div className="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1">
-                <span className="text-slate-400 block text-[10px]">Traduction C2 Idiomatique :</span>
+                <span className="text-slate-400 block text-xs">Traduction C2 Idiomatique :</span>
                 <span className="text-sm font-bold text-emerald-300">{activeWordDetail.translationFr}</span>
               </div>
             </div>
 
             {/* Tree Branch Composition Breakdown */}
             <div className="bg-slate-900/90 border border-emerald-900/80 rounded-2xl p-4 space-y-2">
-              <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider block">
+              <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider block">
                 🧩 Décomposition Morphémique Racinaire :
               </span>
 
@@ -385,13 +385,13 @@ export const HanVietExplorer: React.FC = () => {
                 {activeWordDetail.morphemeBreakdown.map((mb, idx) => (
                   <div key={idx} className="flex items-center justify-between bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-xs">
                     <div className="flex items-center space-x-2">
-                      <span className="w-5 h-5 rounded-full bg-rose-950 border border-rose-700 text-rose-300 font-mono text-[10px] flex items-center justify-center font-bold">
+                      <span className="w-5 h-5 rounded-full bg-rose-950 border border-rose-700 text-rose-300 font-mono text-xs flex items-center justify-center font-bold">
                         {idx + 1}
                       </span>
                       <span className="font-bold text-slate-100">{mb.token}</span>
                       <span className="text-amber-300 font-bold font-mono">({mb.hanzi})</span>
                     </div>
-                    <span className="text-slate-400 font-mono text-[11px]">{mb.gloss}</span>
+                    <span className="text-slate-400 font-mono text-xs">{mb.gloss}</span>
                   </div>
                 ))}
               </div>
@@ -399,7 +399,7 @@ export const HanVietExplorer: React.FC = () => {
 
             {activeWordDetail.hanoiNote && (
               <div className="bg-amber-950/40 border border-amber-800/50 rounded-xl p-3 text-xs space-y-1">
-                <span className="text-amber-400 font-bold text-[10px] uppercase tracking-wider block">
+                <span className="text-amber-400 font-bold text-xs uppercase tracking-wider block">
                   🗣️ Contextualisation Dialectale Hanoï :
                 </span>
                 <p className="text-slate-300 leading-relaxed">{activeWordDetail.hanoiNote}</p>

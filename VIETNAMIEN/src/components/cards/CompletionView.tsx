@@ -48,7 +48,7 @@ export const CompletionView: React.FC<CompletionViewProps> = ({ summary, onConti
       {/* Stats Summary Card */}
       <div className="bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 space-y-5 shadow-2xl backdrop-blur-xl glass-card-glow">
         <div className="border-b border-slate-800/80 pb-4">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Précision Globale</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Précision Globale</span>
           <p className="text-2xl font-black text-rose-400 mt-1">
             {summary.accuracyPercentage}% de Bonnes Réponses
           </p>
@@ -63,17 +63,17 @@ export const CompletionView: React.FC<CompletionViewProps> = ({ summary, onConti
               <Flame className="w-4 h-4 text-amber-400 fill-amber-400 animate-flame" />
               <span className="font-black text-amber-400 text-base">{summary.streakCount}</span>
             </div>
-            <span className="text-[10px] block font-semibold text-slate-400">Série Jours</span>
+            <span className="text-xs block font-semibold text-slate-400">Série Jours</span>
           </div>
 
           <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-2xl space-y-1">
             <span className="block font-black text-emerald-400 text-base">{summary.totalExercises}</span>
-            <span className="text-[10px] block font-semibold text-slate-400">Exercices Complétés</span>
+            <span className="text-xs block font-semibold text-slate-400">Exercices Complétés</span>
           </div>
 
           <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-2xl space-y-1">
             <span className="block font-black text-rose-400 text-base">{summary.level}</span>
-            <span className="text-[10px] block font-semibold text-slate-400">Niveau CEFR</span>
+            <span className="text-xs block font-semibold text-slate-400">Niveau CEFR</span>
           </div>
         </div>
       </div>

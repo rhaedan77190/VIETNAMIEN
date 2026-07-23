@@ -8,7 +8,7 @@
       {
         "id": "v-b2-1",
         "word": "Tuy nhiên",
-        "translation": "Cependant / Toutefois",
+        "translation": "Cependant",
         "cefrLevel": "B2",
         "partOfSpeech": "conjunction",
         "tone": "ngang",
@@ -20,12 +20,15 @@
         "mnemonic": "💡 Utilisé au début de la proposition concessive formelle.",
         "pitfalls": [
           "⚠️ Ne confondez pas avec 'nhưng' qui est plus informel."
+        ],
+        "synonyms": [
+          "Toutefois"
         ]
       },
       {
         "id": "v-b2-2",
         "word": "Mặc dù",
-        "translation": "Bien que / Quoique",
+        "translation": "Bien que",
         "cefrLevel": "B2",
         "partOfSpeech": "conjunction",
         "tone": "nang",
@@ -34,31 +37,40 @@
         "exampleSentence": {
           "vietnamese": "Mặc dù trời mưa, nhưng anh Nam vẫn đi ăn phở.",
           "french": "Bien qu'il pleuve, M. Nam va quand même manger un phở."
-        }
+        },
+        "synonyms": [
+          "Quoique"
+        ]
       },
       {
         "id": "v-b2-3",
         "word": "Bởi vì",
-        "translation": "Parce que / En raison de",
+        "translation": "Parce que",
         "cefrLevel": "B2",
         "partOfSpeech": "conjunction",
         "tone": "hoi",
         "exampleSentence": {
           "vietnamese": "Bởi vì xe hỏng nên em đến muộn ạ.",
           "french": "Parce que la voiture était en panne, je suis arrivé en retard."
-        }
+        },
+        "synonyms": [
+          "En raison de"
+        ]
       },
       {
         "id": "v-b2-4",
         "word": "Do đó",
-        "translation": "Par conséquent / C'est pourquoi",
+        "translation": "Par conséquent",
         "cefrLevel": "B2",
         "partOfSpeech": "conjunction",
         "tone": "ngang",
         "exampleSentence": {
           "vietnamese": "Dự án này rất quan trọng, do đó chúng ta cần làm việc cẩn thận.",
           "french": "Ce projet est très important, par conséquent nous devons travailler soigneusement."
-        }
+        },
+        "synonyms": [
+          "C'est pourquoi"
+        ]
       },
       {
         "id": "v-b2-5",
@@ -88,74 +100,92 @@
       {
         "id": "v-b2-7",
         "word": "Hợp tác",
-        "translation": "Coopérer / Partenariat",
+        "translation": "Coopérer",
         "cefrLevel": "B2",
         "partOfSpeech": "verb",
         "tone": "nang",
         "exampleSentence": {
           "vietnamese": "Chúng tôi muốn hợp tác lâu dài với công ty anh.",
           "french": "Nous souhaitons coopérer à long terme avec votre entreprise."
-        }
+        },
+        "synonyms": [
+          "Partenariat"
+        ]
       },
       {
         "id": "v-b2-8",
         "word": "Phát triển",
-        "translation": "Développer / Développement",
+        "translation": "Développer",
         "cefrLevel": "B2",
         "partOfSpeech": "verb",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Hà Nội đang phát triển rất nhanh chóng.",
           "french": "Hanoï se développe très rapidement."
-        }
+        },
+        "synonyms": [
+          "Développement"
+        ]
       },
       {
         "id": "v-b2-9",
         "word": "Dự án",
-        "translation": "Projet / Programme",
+        "translation": "Projet",
         "cefrLevel": "B2",
         "partOfSpeech": "noun",
         "tone": "nang",
         "exampleSentence": {
           "vietnamese": "Dự án mới sẽ được khởi công vào tháng sau.",
           "french": "Le nouveau projet débutera le mois prochain."
-        }
+        },
+        "synonyms": [
+          "Programme"
+        ]
       },
       {
         "id": "v-b2-10",
         "word": "Bảo tồn",
-        "translation": "Conserver / Préserver",
+        "translation": "Conserver",
         "cefrLevel": "B2",
         "partOfSpeech": "verb",
         "tone": "hoi",
         "exampleSentence": {
           "vietnamese": "Việc bảo tồn di sản văn hóa Hà Nội là rất cấp thiết.",
           "french": "La préservation du patrimoine culturel d'Hanoï est très urgente."
-        }
+        },
+        "synonyms": [
+          "Préserver"
+        ]
       },
       {
         "id": "v-b2-11",
         "word": "Cổ kính",
-        "translation": "Vénérable / Antique",
+        "translation": "Vénérable",
         "cefrLevel": "B2",
         "partOfSpeech": "adjective",
         "tone": "hoi",
         "exampleSentence": {
           "vietnamese": "Ngôi chùa cổ kính nằm yên bình bên hồ.",
           "french": "La vénérable pagode repose paisiblement au bord du lac."
-        }
+        },
+        "synonyms": [
+          "Antique"
+        ]
       },
       {
         "id": "v-b2-12",
         "word": "Độc đáo",
-        "translation": "Unique / Original",
+        "translation": "Unique",
         "cefrLevel": "B2",
         "partOfSpeech": "adjective",
         "tone": "nang",
         "exampleSentence": {
           "vietnamese": "Món cà phê trứng có hương vị rất độc đáo.",
           "french": "Le café à l'œuf possède une saveur très unique."
-        }
+        },
+        "synonyms": [
+          "Original"
+        ]
       },
       {
         "id": "v-b2-13",
@@ -172,26 +202,32 @@
       {
         "id": "v-b2-14",
         "word": "Đàm phán",
-        "translation": "Négocier / Négociation",
+        "translation": "Négocier",
         "cefrLevel": "B2",
         "partOfSpeech": "verb",
         "tone": "huyen",
         "exampleSentence": {
           "vietnamese": "Hai bên đang đàm phán hợp đồng kinh tế.",
           "french": "Les deux parties sont en train de négocier le contrat économique."
-        }
+        },
+        "synonyms": [
+          "Négociation"
+        ]
       },
       {
         "id": "v-b2-15",
         "word": "Thành công",
-        "translation": "Succès / Réussir",
+        "translation": "Succès",
         "cefrLevel": "B2",
         "partOfSpeech": "noun",
         "tone": "ngang",
         "exampleSentence": {
           "vietnamese": "Chúc cuộc hội thảo thành công tốt đẹp!",
           "french": "Nous vous souhaitons un grand succès pour ce séminaire !"
-        }
+        },
+        "synonyms": [
+          "Réussir"
+        ]
       },
       {
         "id": "v-b2-16",

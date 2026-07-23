@@ -48,7 +48,7 @@ export const ToneVisualizer: React.FC = () => {
     <div className="glass-panel-emerald rounded-2xl p-5 space-y-4 shadow-2xl border border-emerald-500/30">
       <div className="flex items-center justify-between border-b border-emerald-800/60 pb-3">
         <div className="flex items-center space-x-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-widest text-rose-300 bg-rose-950/80 border border-rose-700/60 px-3 py-1 rounded-full animate-water-shimmer">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-rose-300 bg-rose-950/80 border border-rose-700/60 px-3 py-1 rounded-full animate-water-shimmer">
             🇻🇳 Guide des 6 Tons & Phonétique de Hanoï
           </span>
           <span className="text-xs text-emerald-300 font-mono">Dialecte du Nord</span>
@@ -79,7 +79,7 @@ export const ToneVisualizer: React.FC = () => {
                 }`}
               >
                 <span className="text-lg font-black block text-rose-300">{tone.exampleWord}</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider block text-emerald-400 mt-0.5">
+                <span className="text-xs font-bold uppercase tracking-wider block text-emerald-400 mt-0.5">
                   {tone.name}
                 </span>
               </button>
@@ -100,7 +100,7 @@ export const ToneVisualizer: React.FC = () => {
 
             {/* Visual SVG Contour Graph with Animated Stroke Drawing */}
             <div className="bg-slate-900/90 border border-emerald-900/80 rounded-xl p-3 relative space-y-1">
-              <div className="flex justify-between items-center text-[10px] font-mono text-emerald-400 border-b border-emerald-900/60 pb-1">
+              <div className="flex justify-between items-center text-xs font-mono text-emerald-400 border-b border-emerald-900/60 pb-1">
                 <span>Courbe de Hauteur Vocale (Pitch Contour Animated)</span>
                 <span className="text-rose-400 font-bold">Axe Y : Hauteur (1-5) | Axe X : Durée</span>
               </div>
@@ -145,13 +145,13 @@ export const ToneVisualizer: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="bg-slate-900/90 border border-emerald-800/60 p-3.5 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Trajectoire Acoustique :</span>
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Trajectoire Acoustique :</span>
                 <p className="text-slate-200 leading-relaxed">{selectedTone.pitchDescription}</p>
               </div>
 
               <div className="bg-rose-950/40 border border-rose-800/60 p-3.5 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">Spécificité Hanoï (Accent du Nord) :</span>
-                <p className="text-slate-200 leading-relaxed text-[11px]">{selectedTone.hanoiGlottalNote}</p>
+                <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">Spécificité Hanoï (Accent du Nord) :</span>
+                <p className="text-slate-200 leading-relaxed text-xs">{selectedTone.hanoiGlottalNote}</p>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export const ToneVisualizer: React.FC = () => {
         <div className="bg-slate-950/90 border border-emerald-800/60 rounded-xl p-5 space-y-4 animate-fade-in text-xs">
           <div className="border-b border-emerald-900 pb-2">
             <h4 className="text-base font-extrabold text-rose-300">🗣️ Tableau des Équivalences Phonétiques de Hanoï</h4>
-            <p className="text-emerald-300/80 text-[11px] mt-0.5">
+            <p className="text-emerald-300/80 text-xs mt-0.5">
               Le parler de Hanoï se distingue par la fusion des consonnes d, gi, r = /z/ et une glottalisation marquée des tons Ngã et Nặng.
             </p>
           </div>
@@ -169,34 +169,34 @@ export const ToneVisualizer: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-slate-900/90 border border-emerald-800/60 p-3.5 rounded-xl space-y-2">
               <span className="text-xs font-black text-rose-300 uppercase tracking-wider block">1. Fusion Consonantique : d, gi, r = /z/</span>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 À Hanoï, les consonnes <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">d</code>, <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">gi</code>, et <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">r</code> sont TOUTES prononcées <span className="font-mono text-emerald-400 font-bold">/z/</span>.
               </p>
-              <div className="bg-slate-950 p-2.5 rounded-lg border border-emerald-900/60 text-[11px] space-y-1 font-mono text-slate-300">
+              <div className="bg-slate-950 p-2.5 rounded-lg border border-emerald-900/60 text-xs space-y-1 font-mono text-slate-300">
                 <p>• <span className="text-amber-300 font-bold">da</span> (peau), <span className="text-amber-300 font-bold">gia</span> (famille), <span className="text-amber-300 font-bold">ra</span> (sortir) = homophones /za/</p>
               </div>
             </div>
 
             <div className="bg-slate-900/90 border border-emerald-800/60 p-3.5 rounded-xl space-y-2">
               <span className="text-xs font-black text-rose-300 uppercase tracking-wider block">2. Non-Rétroflexion : ch, tr = /tɕ/</span>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Contrairement au Sud, Hanoï ne fait pas de distinction rétroflexe. <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">ch</code> et <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">tr</code> se prononcent de la même façon : <span className="font-mono text-emerald-400 font-bold">/tɕ/</span> (un 'ch' palatal doux).
               </p>
-              <div className="bg-slate-950 p-2.5 rounded-lg border border-emerald-900/60 text-[11px] space-y-1 font-mono text-slate-300">
+              <div className="bg-slate-950 p-2.5 rounded-lg border border-emerald-900/60 text-xs space-y-1 font-mono text-slate-300">
                 <p>• <span className="text-amber-300 font-bold">cho</span> (donner) et <span className="text-amber-300 font-bold">tro</span> (cendre) se prononcent avec /tɕ/</p>
               </div>
             </div>
 
             <div className="bg-slate-900/90 border border-emerald-800/60 p-3.5 rounded-xl space-y-2">
               <span className="text-xs font-black text-rose-300 uppercase tracking-wider block">3. Labiodentale : v = /v/</span>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 À Hanoï, la lettre <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">v</code> est toujours prononcée avec un son labiodental net <span className="font-mono text-emerald-400 font-bold">/v/</span> (ex: <i>Việt Nam</i> = /vjeʔt naːm/), jamais remplacée par /j/.
               </p>
             </div>
 
             <div className="bg-slate-900/90 border border-emerald-800/60 p-3.5 rounded-xl space-y-2">
               <span className="text-xs font-black text-rose-300 uppercase tracking-wider block">4. Glottalisation & Coup de Glotte</span>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Les tons <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">Ngã (~)</code> et <code className="text-rose-400 font-bold bg-slate-950 px-1 py-0.5 rounded">Nặng (.)</code> imposent une fermeture soudaine des cordes vocales (*Khép thanh môn*), créant l'intonation hanoïenne typique.
               </p>
             </div>

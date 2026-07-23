@@ -4,6 +4,7 @@ import type { VocabularyItem, CEFRLevel, PartOfSpeech, ToneName } from '../../ty
 const RAW_LEXICON_SEEDS: Array<{
   base: string;
   fr: string;
+  synonyms?: string[];
   pos: PartOfSpeech;
   tone: ToneName;
   level: CEFRLevel;
@@ -13,18 +14,18 @@ const RAW_LEXICON_SEEDS: Array<{
   category: string;
 }> = [
   // A1 Core Basics
-  { base: 'Chào', fr: 'Saluer', pos: 'verb', tone: 'huyen', level: 'A1', ipa: '[tɕaːw˨˩]', category: 'Salutations' },
-  { base: 'Xin lỗi', fr: 'Pardon / Excusez-moi', pos: 'phrase', tone: 'hoi', level: 'A1', ipa: '[sin tɕoːi˧˩˧]', category: 'Politesse' },
+  { base: 'Chào', fr: 'Saluer', synonyms: ['Bonjour'], pos: 'verb', tone: 'huyen', level: 'A1', ipa: '[tɕaːw˨˩]', category: 'Salutations' },
+  { base: 'Xin lỗi', fr: 'Pardon', synonyms: ['Excusez-moi'], pos: 'phrase', tone: 'hoi', level: 'A1', ipa: '[sin tɕoːi˧˩˧]', category: 'Politesse' },
   { base: 'Cảm ơn', fr: 'Merci', pos: 'phrase', tone: 'hoi', level: 'A1', ipa: '[kam˧˩˧ ən]', category: 'Politesse' },
   { base: 'Ăn', fr: 'Manger', pos: 'verb', tone: 'ngang', level: 'A1', ipa: '[an˧˧]', category: 'Vie quotidienne' },
   { base: 'Uống', fr: 'Boire', pos: 'verb', tone: 'sac', level: 'A1', ipa: '[uəŋ˧ec]', category: 'Vie quotidienne' },
-  { base: 'Cơm', fr: 'Riz cuit / Repas', pos: 'noun', tone: 'ngang', level: 'A1', ipa: '[kəːm˧˧]', classifier: 'Bát', category: 'Nourriture' },
+  { base: 'Cơm', fr: 'Riz cuit', synonyms: ['Repas'], pos: 'noun', tone: 'ngang', level: 'A1', ipa: '[kəːm˧˧]', classifier: 'Bát', category: 'Nourriture' },
   { base: 'Phở', fr: 'Soupe Phở traditionnelle', pos: 'noun', tone: 'hoi', level: 'A1', ipa: '[fəː˧˩˧]', classifier: 'Bát', category: 'Gastronomie' },
   { base: 'Bún chả', fr: 'Porc grillé avec vermicelles', pos: 'noun', tone: 'hoi', level: 'A1', ipa: '[bun˧ec tɕaː˧˩˧]', classifier: 'Bát', category: 'Gastronomie' },
   { base: 'Cà phê trứng', fr: 'Café à l\'œuf de Hanoï', pos: 'noun', tone: 'sac', level: 'A1', ipa: '[kaː˨˩ fe˧˧ tɕɨŋ˧ec]', classifier: 'Cốc', category: 'Boissons' },
   { base: 'Trà đá', fr: 'Thé glacé', pos: 'noun', tone: 'sac', level: 'A1', ipa: '[tɕaː˨˩ daː˧ec]', classifier: 'Cốc', category: 'Boissons' },
-  { base: 'Nước', fr: 'Eau / Pays', pos: 'noun', tone: 'sac', level: 'A1', ipa: '[nɨək˧ec]', classifier: 'Cốc', category: 'Boissons' },
-  { base: 'Nhà', fr: 'Maison / Foyer', pos: 'noun', tone: 'huyen', level: 'A1', ipa: '[ɲaː˨˩]', classifier: 'Ngôi', category: 'Logement' },
+  { base: 'Nước', fr: 'Eau', synonyms: ['Pays'], pos: 'noun', tone: 'sac', level: 'A1', ipa: '[nɨək˧ec]', classifier: 'Cốc', category: 'Boissons' },
+  { base: 'Nhà', fr: 'Maison', synonyms: ['Foyer'], pos: 'noun', tone: 'huyen', level: 'A1', ipa: '[ɲaː˨˩]', classifier: 'Ngôi', category: 'Logement' },
   { base: 'Bàn', fr: 'Table', pos: 'noun', tone: 'huyen', level: 'A1', ipa: '[baːn˨˩]', classifier: 'Cái', category: 'Mobilier' },
   { base: 'Ghế', fr: 'Chaise', pos: 'noun', tone: 'sac', level: 'A1', ipa: '[ɣe˧ec]', classifier: 'Cái', category: 'Mobilier' },
   { base: 'Mèo', fr: 'Chat', pos: 'noun', tone: 'huyen', level: 'A1', ipa: '[mɛw˨˩]', classifier: 'Con', category: 'Animaux' },
@@ -34,7 +35,7 @@ const RAW_LEXICON_SEEDS: Array<{
   { base: 'Bưởi', fr: 'Pamplemousse', pos: 'noun', tone: 'hoi', level: 'A1', ipa: '[bɨəi˧˩˧]', classifier: 'Quả', category: 'Fruits' },
   { base: 'Xe máy', fr: 'Moto', pos: 'noun', tone: 'sac', level: 'A1', ipa: '[se˧˧ mai˧ec]', classifier: 'Chiếc', category: 'Transports' },
   { base: 'Báo', fr: 'Journal', pos: 'noun', tone: 'sac', level: 'A1', ipa: '[baːw˧ec]', classifier: 'Tờ', category: 'Médias' },
-  { base: 'Tranh', fr: 'Peinture / Tableau', pos: 'noun', tone: 'ngang', level: 'A1', ipa: '[tɕaïŋ˧˧]', classifier: 'Bức', category: 'Art' },
+  { base: 'Tranh', fr: 'Peinture', synonyms: ['Tableau'], pos: 'noun', tone: 'ngang', level: 'A1', ipa: '[tɕaïŋ˧˧]', classifier: 'Bức', category: 'Art' },
   
   // A2 Core
   { base: 'Phố cổ', fr: 'Vieux Quartier d\'Hanoï', pos: 'noun', tone: 'sac', level: 'A2', ipa: '[fo˧ec kəː˧˩˧]', classifier: 'Ngôi', category: 'Geographie' },
@@ -55,8 +56,8 @@ const RAW_LEXICON_SEEDS: Array<{
   
   // B2 Upper-Intermediate
   { base: 'Kinh tế tri thức', fr: 'Économie du savoir', pos: 'noun', tone: 'sac', level: 'B2', ipa: '[kiŋ˧˧ te˧ec tɕi˧˧ tʰɨk˧ec]', hanViet: '經濟知識', category: 'Économie' },
-  { base: 'Đàm phán', fr: 'Négocier / Négociation', pos: 'verb', tone: 'sac', level: 'B2', ipa: '[dam˨˩ faːn˧ec]', hanViet: '談判', category: 'Diplomatie' },
-  { base: 'Hội nghị', fr: 'Conférence / Congrès', pos: 'noun', tone: 'nang', level: 'B2', ipa: '[hoî˨˩ ŋî˨˩]', hanViet: '會議', category: 'Politique' },
+  { base: 'Đàm phán', fr: 'Négocier', synonyms: ['Négociation'], pos: 'verb', tone: 'sac', level: 'B2', ipa: '[dam˨˩ faːn˧ec]', hanViet: '談判', category: 'Diplomatie' },
+  { base: 'Hội nghị', fr: 'Conférence', synonyms: ['Congrès'], pos: 'noun', tone: 'nang', level: 'B2', ipa: '[hoî˨˩ ŋî˨˩]', hanViet: '會議', category: 'Politique' },
   { base: 'Bản lĩnh', fr: 'Caractère fort et maîtrise de soi', pos: 'noun', tone: 'hoi', level: 'B2', ipa: '[ban˧˩˧ liɲ˧˩˧]', hanViet: '本領', category: 'Psychologie' },
   { base: 'Lịch thiệp', fr: 'Courtois, élégant et raffiné', pos: 'adjective', tone: 'nang', level: 'B2', ipa: '[lîk˨˩ tʰiəp̂˨˩]', hanViet: '歷捷', category: 'Politesse' },
 
@@ -219,7 +220,8 @@ export function generateFull5000VocabDatabase(): VocabularyItem[] {
         },
         mnemonic: `💡 Retenez "${wordText}" avec le ton ${tone} et la particule ạ !`,
         pitfalls: [`⚠️ Ne pas omettre la particule 'ạ' à Hanoï devant un aîné.`],
-        tags: [seed.category, level, tone]
+        tags: [seed.category, level, tone],
+        synonyms: seed.synonyms
       };
 
       items.push(item);

@@ -162,12 +162,12 @@ export const CEFRLevelModal: React.FC<CEFRLevelModalProps> = ({
                   </span>
 
                   {isActive ? (
-                    <span className="flex items-center space-x-1 text-[11px] font-extrabold text-emerald-400 bg-emerald-950/80 border border-emerald-700 px-2 py-0.5 rounded-full">
+                    <span className="flex items-center space-x-1 text-xs font-extrabold text-emerald-400 bg-emerald-950/80 border border-emerald-700 px-2 py-0.5 rounded-full">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Actif</span>
                     </span>
                   ) : (
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1">
                       <span>Sélectionner</span>
                       <ChevronRight className="w-3 h-3" />
                     </span>
@@ -187,7 +187,7 @@ export const CEFRLevelModal: React.FC<CEFRLevelModalProps> = ({
                   {detail.skillsCovered.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950/60 border border-slate-800 text-slate-300"
+                      className="text-xs font-mono px-2 py-0.5 rounded bg-slate-950/60 border border-slate-800 text-slate-300"
                     >
                       {skill}
                     </span>

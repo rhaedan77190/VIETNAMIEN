@@ -18,7 +18,7 @@ export interface EverydayVietnamesePhrase {
 }
 
 export const EVERYDAY_VIETNAMESE_PHRASES: EverydayVietnamesePhrase[] = [
-  { id: 'evp-1', vietnamese: 'Cho em xin bir ly cà phê trứng ạ!', french: 'S\'il vous plaît, donnez-moi un café à l\'œuf !', category: 'Cà phê & Ăn uống' },
+  { id: 'evp-1', vietnamese: 'Cho em xin một ly cà phê trứng ạ!', french: 'S\'il vous plaît, donnez-moi un café à l\'œuf !', category: 'Cà phê & Ăn uống' },
   { id: 'evp-2', vietnamese: 'Em ơi, cho anh hỏi đường đến Hồ Hoàn Kiếm với ạ.', french: 'S\'il te plaît, peux-tu me montrer le chemin vers le lac Hoàn Kiếm ?', category: 'Hỏi đường' },
   { id: 'evp-3', vietnamese: 'Cái này bao nhiêu tiền hả chị?', french: 'Combien cela coûte-t-il, ma sœur / madame ?', category: 'Mua sắm & Giá cả' },
   { id: 'evp-4', vietnamese: 'Cho em thanh toán tiền ạ.', french: 'Je voudrais régler l\'addition s\'il vous plaît.', category: 'Cà phê & Ăn uống' },
@@ -66,7 +66,7 @@ export function DailyEverydayRepetitionStudio() {
               <RotateCcw className="w-6 h-6 animate-spin-slow" />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-teal-400 bg-teal-950 border border-teal-800/80 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-black uppercase tracking-widest text-teal-400 bg-teal-950 border border-teal-800/80 px-2.5 py-0.5 rounded-full">
                 Studio de Répétition Quotidienne Hanoï
               </span>
               <h2 className="text-xl font-black text-slate-100 mt-1">Phrases Pratiques du Quotidien (Méthode Arguelles)</h2>

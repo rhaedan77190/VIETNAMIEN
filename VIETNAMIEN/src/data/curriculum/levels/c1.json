@@ -8,7 +8,7 @@
       {
         "id": "v-c1-1",
         "word": "Văn hóa",
-        "translation": "Culture / Patrimoine culturel",
+        "translation": "Culture",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "ngang",
@@ -20,12 +20,15 @@
         "mnemonic": "💡 Terme Hán-Việt : Văn (écrit/lettre) + Hóa (transformation).",
         "pitfalls": [
           "⚠️ Les composés Hán-Việt inversent souvent l'ordre des qualificatifs."
+        ],
+        "synonyms": [
+          "Patrimoine culturel"
         ]
       },
       {
         "id": "v-c1-2",
         "word": "Văn hiến",
-        "translation": "Tradition lettrée / Érudition séculaire",
+        "translation": "Tradition lettrée",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "sac",
@@ -33,7 +36,10 @@
         "exampleSentence": {
           "vietnamese": "Hà Nội tự hào với truyền thống nghìn năm văn hiến.",
           "french": "Hanoï est fière de sa tradition lettrée millénaire."
-        }
+        },
+        "synonyms": [
+          "Érudition séculaire"
+        ]
       },
       {
         "id": "v-c1-3",
@@ -62,122 +68,154 @@
       {
         "id": "v-c1-5",
         "word": "Tri thức",
-        "translation": "Connaissance / Savoir académique",
+        "translation": "Connaissance",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Nền kinh tế tri thức đòi hỏi sự đổi mới sáng tạo.",
           "french": "L'économie du savoir exige de l'innovation créative."
-        }
+        },
+        "synonyms": [
+          "Savoir académique"
+        ]
       },
       {
         "id": "v-c1-6",
         "word": "Ngoại giao",
-        "translation": "Diplomatie / Relations extérieures",
+        "translation": "Diplomatie",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "ngang",
         "exampleSentence": {
           "vietnamese": "Nghệ thuật ngoại giao cây tre của Việt Nam.",
           "french": "L'art de la diplomatie du bambou du Vietnam."
-        }
+        },
+        "synonyms": [
+          "Relations extérieures"
+        ]
       },
       {
         "id": "v-c1-7",
         "word": "Bản lĩnh",
-        "translation": "Caractère / Courage / Maîtrise de soi",
+        "translation": "Caractère",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "hoi",
         "exampleSentence": {
           "vietnamese": "Bản lĩnh kiên cường của người dân thủ đô.",
           "french": "Le courage résolu des habitants de la capitale."
-        }
+        },
+        "synonyms": [
+          "Courage",
+          "Maîtrise de soi"
+        ]
       },
       {
         "id": "v-c1-8",
         "word": "Di sản",
-        "translation": "Patrimoine / Héritage sacré",
+        "translation": "Patrimoine",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "huyen",
         "exampleSentence": {
           "vietnamese": "Hoàng thành Thăng Long là di sản thế giới.",
           "french": "La cité impériale de Thăng Long est un patrimoine mondial."
-        }
+        },
+        "synonyms": [
+          "Héritage sacré"
+        ]
       },
       {
         "id": "v-c1-9",
         "word": "Tiến sĩ",
-        "translation": "Docteur / Érudit reçu aux examens royaux",
+        "translation": "Docteur",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "82 tấm bia tiến sĩ tại Văn Miếu.",
           "french": "Les 82 stèles des docteurs au Temple de la Littérature."
-        }
+        },
+        "synonyms": [
+          "Érudit reçu aux examens royaux"
+        ]
       },
       {
         "id": "v-c1-10",
         "word": "Trường tồn",
-        "translation": "Pérenne / Immortel",
+        "translation": "Pérenne",
         "cefrLevel": "C1",
         "partOfSpeech": "adjective",
         "tone": "huyen",
         "exampleSentence": {
           "vietnamese": "Giá trị văn hóa tinh thần sẽ trường tồn với thời gian.",
           "french": "Les valeurs culturelles et spirituelles traverseront le temps."
-        }
+        },
+        "synonyms": [
+          "Immortel"
+        ]
       },
       {
         "id": "v-c1-11",
         "word": "Lịch thiệp",
-        "translation": "Courtois / Raffiné / Élégant",
+        "translation": "Courtois",
         "cefrLevel": "C1",
         "partOfSpeech": "adjective",
         "tone": "nang",
         "exampleSentence": {
           "vietnamese": "Cách ứng xử rất lịch thiệp của người Hà Nội.",
           "french": "Le comportement très courtois des Hanoïens."
-        }
+        },
+        "synonyms": [
+          "Raffiné",
+          "Élégant"
+        ]
       },
       {
         "id": "v-c1-12",
         "word": "Tao nhã",
-        "translation": "Gracieux / Délicat",
+        "translation": "Gracieux",
         "cefrLevel": "C1",
         "partOfSpeech": "adjective",
         "tone": "nga",
         "exampleSentence": {
           "vietnamese": "Nghệ thuật thưởng trà vô cùng tao nhã.",
           "french": "L'art de dégustation du thé est d'une grande délicatesse."
-        }
+        },
+        "synonyms": [
+          "Délicat"
+        ]
       },
       {
         "id": "v-c1-13",
         "word": "Khát vọng",
-        "translation": "Aspiration / Ambition noble",
+        "translation": "Aspiration",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "nang",
         "exampleSentence": {
           "vietnamese": "Khát vọng vươn lên của dân tộc.",
           "french": "L'aspiration noble de la nation à s'élever."
-        }
+        },
+        "synonyms": [
+          "Ambition noble"
+        ]
       },
       {
         "id": "v-c1-14",
         "word": "Tinh tế",
-        "translation": "Subtil / Raffiné",
+        "translation": "Subtil",
         "cefrLevel": "C1",
         "partOfSpeech": "adjective",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Ẩm thực Hà Nội nổi tiếng bởi sự tinh tế.",
           "french": "La gastronomie d'Hanoï est célèbre pour sa subtilité."
-        }
+        },
+        "synonyms": [
+          "Raffiné"
+        ]
       },
       {
         "id": "v-c1-15",
@@ -236,14 +274,17 @@
       {
         "id": "v-c1-dip-4",
         "word": "Hiệp định song phương",
-        "translation": "Accord bilatéral / Traité entre deux parties",
+        "translation": "Accord bilatéral",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Hiệp định song phương mở ra nhiều cơ hội hợp tác kinh tế.",
           "french": "L'accord bilatéral ouvre de nombreuses opportunités de coopération économique."
-        }
+        },
+        "synonyms": [
+          "Traité entre deux parties"
+        ]
       },
       {
         "id": "v-c1-dip-5",
@@ -394,14 +435,17 @@
       {
         "id": "v-c1-dip-4",
         "word": "Hiệp định song phương",
-        "translation": "Accord bilatéral / Traité entre deux parties",
+        "translation": "Accord bilatéral",
         "cefrLevel": "C1",
         "partOfSpeech": "noun",
         "tone": "sac",
         "exampleSentence": {
           "vietnamese": "Hiệp định song phương mở ra nhiều cơ hội hợp tác kinh tế.",
           "french": "L'accord bilatéral ouvre de nombreuses opportunités de coopération économique."
-        }
+        },
+        "synonyms": [
+          "Traité entre deux parties"
+        ]
       },
       {
         "id": "v-c1-dip-5",

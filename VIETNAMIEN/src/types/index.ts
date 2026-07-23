@@ -105,6 +105,7 @@ export interface VocabularyItem {
   mnemonic?: string;
   pitfalls?: string[];
   tags?: string[];
+  synonyms?: string[];
 }
 
 export interface GrammarRule {
@@ -156,6 +157,7 @@ export interface Exercise {
   tokensForOrdering?: string[];
   classifierChoices?: string[];
   socialPronounChoices?: { term: string; roleFr: string }[];
+  synonyms?: string[];
 }
 
 export interface ImmersionText {

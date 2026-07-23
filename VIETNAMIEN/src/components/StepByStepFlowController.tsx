@@ -200,7 +200,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
           <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800/80 pb-4 gap-3 relative z-10">
             <div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-3.5 py-1 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+              <span className="text-xs font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-3.5 py-1 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.2)]">
                 Phase 1 — Masterclass 4-Onglets (Hanoï C2) & Thành Ngữ
               </span>
               <h2 className="text-2xl font-black text-slate-100 mt-2">{dense?.title || 'Masterclass de Vietnamien du Nord (Hanoï)'}</h2>
@@ -244,7 +244,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                       <GraduationCap className="w-4 h-4 text-rose-400" />
                       <span>Masterclass Grammaticale & Syntaxique Hanoï</span>
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">{assocGrammar.cefrLevel} CEFR</span>
+                    <span className="text-xs text-slate-400 font-mono">{assocGrammar.cefrLevel} CEFR</span>
                   </div>
 
                   <h3 className="text-lg font-extrabold text-slate-100">{assocGrammar.title}</h3>
@@ -252,7 +252,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
 
                   {assocGrammar.patternFormula && (
                     <div className="bg-slate-900/90 border border-rose-900/80 rounded-xl p-4 space-y-1 font-mono text-xs">
-                      <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">Formule Morphologique :</span>
+                      <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">Formule Morphologique :</span>
                       <div className="text-rose-200 text-sm font-bold">{assocGrammar.patternFormula}</div>
                     </div>
                   )}
@@ -263,7 +263,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                         <span>🗣️</span>
                         <span>Usage Spécifique à Hanoï :</span>
                       </span>
-                      <p className="text-slate-300 text-[11px] leading-relaxed">{assocGrammar.hanoiUsageNote}</p>
+                      <p className="text-slate-300 text-xs leading-relaxed">{assocGrammar.hanoiUsageNote}</p>
                     </div>
                   )}
                 </div>
@@ -287,7 +287,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                     <BookOpen className="w-4 h-4 text-rose-400" />
                     <span>Cluster Vocabulaire du Module ({vocabCluster.length} Mots)</span>
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">Accent du Nord (Hanoï)</span>
+                  <span className="text-xs text-slate-400 font-mono">Accent du Nord (Hanoï)</span>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1.5 bg-slate-900/90 rounded-xl border border-slate-800/80">
@@ -315,14 +315,14 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                       </div>
                       <div className="text-right">
                         <span className="text-base font-extrabold text-slate-100">{vocabCluster[selectedVocabIndex].translation}</span>
-                        <span className="block text-[10px] font-mono text-teal-400 uppercase font-bold">{vocabCluster[selectedVocabIndex].partOfSpeech}</span>
+                        <span className="block text-xs font-mono text-teal-400 uppercase font-bold">{vocabCluster[selectedVocabIndex].partOfSpeech}</span>
                       </div>
                     </div>
 
                     {vocabCluster[selectedVocabIndex].exampleSentence && (
                       <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-4 space-y-2 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Exemple Authentique à Hanoï :</span>
+                          <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Exemple Authentique à Hanoï :</span>
                           <AudioButton text={vocabCluster[selectedVocabIndex].exampleSentence.vietnamese} size="sm" showSpeedToggles={true} />
                         </div>
                         <p className="font-bold text-rose-200 text-sm">"{vocabCluster[selectedVocabIndex].exampleSentence.vietnamese}"</p>
@@ -410,7 +410,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                   <RotateCcw className="w-4 h-4" />
                   <span>1: À revoir</span>
                 </div>
-                <span className="text-[10px] text-slate-400 block">Ajustement stabilité courte</span>
+                <span className="text-xs text-slate-400 block">Ajustement stabilité courte</span>
               </button>
 
               <button
@@ -422,7 +422,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                   <CheckCircle2 className="w-4 h-4" />
                   <span>2: Bien</span>
                 </div>
-                <span className="text-[10px] text-slate-400 block">Rappel correct standard</span>
+                <span className="text-xs text-slate-400 block">Rappel correct standard</span>
               </button>
 
               <button
@@ -434,7 +434,7 @@ export const StepByStepFlowController: React.FC<StepByStepFlowControllerProps> =
                   <Sparkles className="w-4 h-4" />
                   <span>3: Parfait</span>
                 </div>
-                <span className="text-[10px] text-emerald-300/80 block">Incrémentation optimale</span>
+                <span className="text-xs text-emerald-300/80 block">Incrémentation optimale</span>
               </button>
             </div>
           </div>

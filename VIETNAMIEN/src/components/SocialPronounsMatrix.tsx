@@ -33,7 +33,7 @@ export const SocialPronounsMatrix: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-emerald-800/60 pb-3 gap-2">
         <div className="flex items-center space-x-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-200 bg-emerald-950/90 border border-emerald-600/60 px-3 py-1 rounded-full animate-water-shimmer">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-200 bg-emerald-950/90 border border-emerald-600/60 px-3 py-1 rounded-full animate-water-shimmer">
             👥 Matrice 2D des Pronoms Sociaux d'Hanoï
           </span>
           <span className="text-xs text-emerald-300 font-mono">Hiérarchie & Respect</span>
@@ -91,13 +91,13 @@ export const SocialPronounsMatrix: React.FC = () => {
               <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#059669_1px,transparent_1px),linear-gradient(to_bottom,#059669_1px,transparent_1px)] bg-[size:2rem_2rem]" />
 
               {/* Axis Labels */}
-              <div className="absolute left-2 top-2 text-[10px] font-bold text-amber-400 uppercase tracking-wider font-mono">
+              <div className="absolute left-2 top-2 text-xs font-bold text-amber-400 uppercase tracking-wider font-mono">
                 ↑ Très Âgé / Vénérable (&gt;80 ans)
               </div>
-              <div className="absolute left-2 bottom-2 text-[10px] font-bold text-rose-400 uppercase tracking-wider font-mono">
+              <div className="absolute left-2 bottom-2 text-xs font-bold text-rose-400 uppercase tracking-wider font-mono">
                 ↓ Junior / Même Âge
               </div>
-              <div className="absolute right-2 bottom-2 text-[10px] font-bold text-teal-300 uppercase tracking-wider font-mono">
+              <div className="absolute right-2 bottom-2 text-xs font-bold text-teal-300 uppercase tracking-wider font-mono">
                 Respect Absolu →
               </div>
 
@@ -130,7 +130,7 @@ export const SocialPronounsMatrix: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-300 italic text-center">
+            <p className="text-xs text-slate-300 italic text-center">
               💡 Cliquez sur n'importe quel pronom dans la grille 2D pour afficher son guide d'utilisation à Hanoï.
             </p>
           </div>
@@ -147,19 +147,19 @@ export const SocialPronounsMatrix: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="bg-slate-900/90 border border-emerald-900/60 p-3 rounded-lg space-y-1">
-                <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Contexte d'Âge & Genre :</span>
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Contexte d'Âge & Genre :</span>
                 <p className="text-slate-200 font-medium">{selectedPronoun.ageGenderContext}</p>
               </div>
 
               <div className="bg-slate-900/90 border border-emerald-900/60 p-3 rounded-lg space-y-1">
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">Pronom Réciproque (Soi-même) :</span>
+                <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">Pronom Réciproque (Soi-même) :</span>
                 <p className="text-rose-200 font-bold">{selectedPronoun.reciprocalTerm}</p>
               </div>
             </div>
 
             <div className="bg-emerald-950/50 border border-emerald-800/60 p-3.5 rounded-xl text-xs space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Exemple de Phrasé Polie à Hanoï :</span>
+                <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider">Exemple de Phrasé Polie à Hanoï :</span>
                 <AudioButton text={selectedPronoun.exampleSentence} size="sm" />
               </div>
               <p className="text-sm font-bold text-emerald-100 font-mono">"{selectedPronoun.exampleSentence}"</p>
@@ -184,7 +184,7 @@ export const SocialPronounsMatrix: React.FC = () => {
                 }`}
               >
                 <span className="text-xl font-black block text-emerald-300">{p.term}</span>
-                <span className="text-[10px] font-medium block text-slate-400 mt-1 truncate">
+                <span className="text-xs font-medium block text-slate-400 mt-1 truncate">
                   {p.meaningFr.split('/')[0]}
                 </span>
               </button>
@@ -203,18 +203,18 @@ export const SocialPronounsMatrix: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="bg-slate-900/90 border border-emerald-900/60 p-3 rounded-lg space-y-1">
-                <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Rôle Social Hanoï :</span>
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">Rôle Social Hanoï :</span>
                 <p className="text-slate-200 font-medium">{selectedPronoun.socialRole}</p>
               </div>
 
               <div className="bg-slate-900/90 border border-emerald-900/60 p-3 rounded-lg space-y-1">
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">Pronom Réciproque :</span>
+                <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">Pronom Réciproque :</span>
                 <p className="text-rose-200 font-bold">{selectedPronoun.reciprocalTerm}</p>
               </div>
             </div>
 
             <div className="bg-emerald-950/50 border border-emerald-800/60 p-3.5 rounded-xl text-xs space-y-1">
-              <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider block">Exemple à Hanoï :</span>
+              <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider block">Exemple à Hanoï :</span>
               <p className="text-sm font-bold text-emerald-100 font-mono">"{selectedPronoun.exampleSentence}"</p>
             </div>
           </div>
@@ -226,7 +226,7 @@ export const SocialPronounsMatrix: React.FC = () => {
         <div className="bg-slate-950/90 border border-emerald-800/60 rounded-2xl p-5 space-y-4 animate-fade-in text-xs glass-card-glow-emerald">
           <div className="flex items-center justify-between border-b border-emerald-900 pb-3">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-rose-300 bg-rose-950 border border-rose-700 px-3 py-0.5 rounded-full">
+              <span className="text-xs font-black uppercase tracking-widest text-rose-300 bg-rose-950 border border-rose-700 px-3 py-0.5 rounded-full">
                 Thanh Nặng (Point sous-critique Hanoï)
               </span>
               <h4 className="text-xl font-black text-rose-300 mt-1.5">Masterclass : La Particule de Politesse Absolue 'Ạ'</h4>
@@ -234,7 +234,7 @@ export const SocialPronounsMatrix: React.FC = () => {
             <AudioButton text="Dạ, em chào anh ạ!" size="md" />
           </div>
 
-          <p className="text-slate-200 leading-relaxed text-[11px]">
+          <p className="text-slate-200 leading-relaxed text-xs">
             À Hanoï et dans tout le Nord du Vietnam, placer la particule <code className="text-rose-400 font-bold bg-slate-900 px-1.5 py-0.5 rounded border border-rose-900">ạ</code> à la fin absolue de vos phrases exprime un respect total et une élégance courtoise envers un interlocuteur plus âgé, un client, un professeur ou un ancien.
           </p>
 
@@ -247,15 +247,15 @@ export const SocialPronounsMatrix: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="bg-rose-950/40 border border-rose-900/80 p-3.5 rounded-xl space-y-1">
-              <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">❌ Sans Particule (Froid / Familier) :</span>
+              <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block">❌ Sans Particule (Froid / Familier) :</span>
               <p className="text-slate-300 font-mono text-sm font-bold">"Chào anh."</p>
-              <p className="text-slate-400 italic text-[10px]">Peut paraître trop sec ou impoli à Hanoï devant un aîné.</p>
+              <p className="text-slate-400 italic text-xs">Peut paraître trop sec ou impoli à Hanoï devant un aîné.</p>
             </div>
 
             <div className="bg-emerald-950/50 border border-emerald-800/80 p-3.5 rounded-xl space-y-1">
-              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">✅ Politesse Parfaite d'Hanoï :</span>
+              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">✅ Politesse Parfaite d'Hanoï :</span>
               <p className="text-emerald-200 font-mono text-sm font-bold">"Em chào anh ạ!"</p>
-              <p className="text-emerald-300/90 italic text-[10px]">Harmonieux, très respectueux et chaleureux.</p>
+              <p className="text-emerald-300/90 italic text-xs">Harmonieux, très respectueux et chaleureux.</p>
             </div>
           </div>
         </div>

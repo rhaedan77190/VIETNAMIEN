@@ -77,7 +77,7 @@ export const ClassifierBuilder: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-emerald-800/60 pb-3">
         <div className="flex items-center space-x-2">
-          <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-200 bg-emerald-950/90 border border-emerald-600/60 px-3 py-1 rounded-full animate-water-shimmer">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-200 bg-emerald-950/90 border border-emerald-600/60 px-3 py-1 rounded-full animate-water-shimmer">
             📦 Constructeur de Classificateurs
           </span>
           <span className="text-xs text-emerald-300 font-mono">Nombre + Classificateur + Nom</span>
@@ -106,7 +106,7 @@ export const ClassifierBuilder: React.FC = () => {
             >
               <div className="text-base">{badge}</div>
               <span className="text-base font-black block text-emerald-300">{c.classifier}</span>
-              <span className="text-[9px] font-semibold block text-slate-400 mt-0.5 truncate">
+              <span className="text-xs font-semibold block text-slate-400 mt-0.5 truncate">
                 {c.categoryFr.split('&')[0]}
               </span>
             </button>
@@ -120,7 +120,7 @@ export const ClassifierBuilder: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center space-x-1.5">
             <span>🛠️ Assemblateur Syntaxique de Phrasé Nominale (Hanoï)</span>
           </span>
-          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+          <span className="text-xs font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
             Valideur syntaxique temps réel
           </span>
         </div>
@@ -128,7 +128,7 @@ export const ClassifierBuilder: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
           {/* 1. Number */}
           <div className="space-y-1">
-            <label className="text-[10px] font-bold text-emerald-400 uppercase block">1. Nombre :</label>
+            <label className="text-xs font-bold text-emerald-400 uppercase block">1. Nombre :</label>
             <select
               value={selectedNumber}
               onChange={e => setSelectedNumber(e.target.value)}
@@ -142,7 +142,7 @@ export const ClassifierBuilder: React.FC = () => {
 
           {/* 2. Classifier */}
           <div className="space-y-1">
-            <label className="text-[10px] font-bold text-emerald-400 uppercase block">2. Classificateur Sélectionné :</label>
+            <label className="text-xs font-bold text-emerald-400 uppercase block">2. Classificateur Sélectionné :</label>
             <div className="bg-slate-900 border border-emerald-700 text-emerald-200 font-black p-2.5 rounded-xl text-center flex items-center justify-center space-x-1.5">
               <span>{CLASSIFIER_BADGES[selectedClassifier.classifier] || '📦'}</span>
               <span className="text-rose-300 text-sm font-black">{selectedClassifier.classifier}</span>
@@ -151,7 +151,7 @@ export const ClassifierBuilder: React.FC = () => {
 
           {/* 3. Noun */}
           <div className="space-y-1">
-            <label className="text-[10px] font-bold text-emerald-400 uppercase block">3. Nom (Échantillon Hanoï) :</label>
+            <label className="text-xs font-bold text-emerald-400 uppercase block">3. Nom (Échantillon Hanoï) :</label>
             <select
               value={selectedNoun.noun}
               onChange={e => {
@@ -170,7 +170,7 @@ export const ClassifierBuilder: React.FC = () => {
 
           {/* 4. Adjective */}
           <div className="space-y-1">
-            <label className="text-[10px] font-bold text-emerald-400 uppercase block">4. Adjectif (Optionnel) :</label>
+            <label className="text-xs font-bold text-emerald-400 uppercase block">4. Adjectif (Optionnel) :</label>
             <select
               value={selectedAdj}
               onChange={e => setSelectedAdj(e.target.value)}
@@ -193,7 +193,7 @@ export const ClassifierBuilder: React.FC = () => {
         }`}>
           <div className="flex items-center justify-between">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider block">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider block">
                 {isValidCombination ? '✅ Combinaison Syntaxiquement Correcte à Hanoï :' : '⚠️ Warning Classificateur Inadapté :'}
               </span>
               <h3 className="text-2xl font-black text-slate-100 font-sans">

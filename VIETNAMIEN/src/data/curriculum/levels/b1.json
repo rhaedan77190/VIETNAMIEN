@@ -26,7 +26,7 @@
       {
         "id": "v-b1-2",
         "word": "Đã",
-        "translation": "Déjà / Marqueur du passé",
+        "translation": "Déjà",
         "cefrLevel": "B1",
         "partOfSpeech": "adverb",
         "tone": "nga",
@@ -35,7 +35,10 @@
         "exampleSentence": {
           "vietnamese": "Em đã đi đến hồ Hoàn Kiếm rồi ạ.",
           "french": "Je suis déjà allé au lac Hoàn Kiếm."
-        }
+        },
+        "synonyms": [
+          "Marqueur du passé"
+        ]
       },
       {
         "id": "v-b1-3",
@@ -153,26 +156,32 @@
       {
         "id": "v-b1-12",
         "word": "Bao xa",
-        "translation": "À quelle distance / Combien de kilomètres",
+        "translation": "À quelle distance",
         "cefrLevel": "B1",
         "partOfSpeech": "phrase",
         "tone": "ngang",
         "exampleSentence": {
           "vietnamese": "Từ đây đến Phố Cổ bao xa ạ?",
           "french": "À quelle distance d'ici se trouve le Vieux Quartier ?"
-        }
+        },
+        "synonyms": [
+          "Combien de kilomètres"
+        ]
       },
       {
         "id": "v-b1-13",
         "word": "Gần",
-        "translation": "Près / Proche",
+        "translation": "Près",
         "cefrLevel": "B1",
         "partOfSpeech": "adjective",
         "tone": "huyen",
         "exampleSentence": {
           "vietnamese": "Nhà tôi rất gần hồ.",
           "french": "Ma maison est très près du lac."
-        }
+        },
+        "synonyms": [
+          "Proche"
+        ]
       },
       {
         "id": "v-b1-14",
@@ -201,7 +210,7 @@
       {
         "id": "v-b1-16",
         "word": "Dạ",
-        "translation": "Oui (Poli) / Particule d'acquiescement",
+        "translation": "Oui (Poli)",
         "cefrLevel": "B1",
         "partOfSpeech": "particle",
         "tone": "nang",
@@ -209,12 +218,15 @@
         "exampleSentence": {
           "vietnamese": "Dạ, cháu hiểu rồi ạ.",
           "french": "Oui, j'ai compris (respectueux)."
-        }
+        },
+        "synonyms": [
+          "Particule d'acquiescement"
+        ]
       },
       {
         "id": "v-b1-17",
         "word": "Cơ",
-        "translation": "Particule d'insistance / d'étonnement",
+        "translation": "Particule d'insistance",
         "cefrLevel": "B1",
         "partOfSpeech": "particle",
         "tone": "ngang",
@@ -222,12 +234,15 @@
         "exampleSentence": {
           "vietnamese": "Cháu thích ăn phở bò cơ!",
           "french": "Moi je préfère manger du phở au bœuf, tu sais !"
-        }
+        },
+        "synonyms": [
+          "d'étonnement"
+        ]
       },
       {
         "id": "v-b1-18",
         "word": "Đấy",
-        "translation": "Particule d'insistance / constatation",
+        "translation": "Particule d'insistance",
         "cefrLevel": "B1",
         "partOfSpeech": "particle",
         "tone": "sac",
@@ -235,12 +250,15 @@
         "exampleSentence": {
           "vietnamese": "Quán này đông khách đấy!",
           "french": "Ce restaurant est bondé, dis donc !"
-        }
+        },
+        "synonyms": [
+          "constatation"
+        ]
       },
       {
         "id": "v-b1-ext-1",
         "word": "Chém gió",
-        "translation": "Bavarder à bâtons rompus / Discuter autour d'un thé",
+        "translation": "Bavarder à bâtons rompus",
         "cefrLevel": "B1",
         "partOfSpeech": "verb",
         "tone": "sac",
@@ -251,6 +269,9 @@
         "mnemonic": "💡 Argot d'Hanoï très vivant (littéralement : trancher le vent).",
         "pitfalls": [
           "⚠️ Registre familier entre amis."
+        ],
+        "synonyms": [
+          "Discuter autour d'un thé"
         ]
       },
       {

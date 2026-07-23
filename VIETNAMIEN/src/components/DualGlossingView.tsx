@@ -97,7 +97,7 @@ export const DualGlossingView: React.FC = () => {
               <Layers className="w-6 h-6 text-teal-400" />
             </div>
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-teal-400 bg-teal-950 border border-teal-800 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-black uppercase tracking-widest text-teal-400 bg-teal-950 border border-teal-800 px-2.5 py-0.5 rounded-full">
                 Moteur R2 — Krashen 2.0 Overdrive Dual Glossing
               </span>
               <h2 className="text-xl font-black text-slate-100 mt-1">Analyse Syntaxique Tri-Couches C2</h2>
@@ -199,7 +199,7 @@ export const DualGlossingView: React.FC = () => {
       {/* Main Dual Glossing Display Box */}
       <div className="bg-slate-950/90 border border-teal-900/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl backdrop-blur-xl">
         <div className="space-y-1">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-400">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-400">
             Couche 1 : Phrasé Original Vietnamien (Hanoï) — Cliquez sur chaque mot pour l'inspecter
           </span>
           {/* Aligned Token Grid */}
@@ -219,13 +219,13 @@ export const DualGlossingView: React.FC = () => {
                   <span className="text-base font-black text-rose-300">{tok.token}</span>
 
                   {(activeLayer === 'all' || activeLayer === 'literal') && (
-                    <span className="text-[11px] font-bold text-emerald-400 mt-1 text-center font-mono">
+                    <span className="text-xs font-bold text-emerald-400 mt-1 text-center font-mono">
                       {tok.literalGlossFr}
                     </span>
                   )}
 
                   {(activeLayer === 'all' || activeLayer === 'syntactic') && (
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 bg-slate-950 text-slate-400 rounded mt-1 border border-slate-800 text-center">
+                    <span className="text-xs font-mono uppercase px-1.5 py-0.5 bg-slate-950 text-slate-400 rounded mt-1 border border-slate-800 text-center">
                       {tok.syntacticRole}
                     </span>
                   )}
@@ -238,11 +238,11 @@ export const DualGlossingView: React.FC = () => {
         {/* C2 Idiomatic French Translation Box */}
         <div className="bg-slate-900/90 border border-rose-900/60 rounded-2xl p-5 space-y-2 shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1.5">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-400 flex items-center space-x-1.5">
               <Sparkles className="w-3.5 h-3.5 text-rose-400" />
               <span>Couche 4 : Traduction C2 Idiomatique Polie & Littéraire :</span>
             </span>
-            <span className="text-[10px] font-mono text-slate-400">Registre Élevé d'Hanoï</span>
+            <span className="text-xs font-mono text-slate-400">Registre Élevé d'Hanoï</span>
           </div>
 
           <p className="text-lg font-bold text-rose-100 leading-relaxed italic">
@@ -278,20 +278,20 @@ export const DualGlossingView: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
             <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-              <span className="text-[10px] text-slate-500 font-bold uppercase block">Sens Mot-à-Mot :</span>
+              <span className="text-xs text-slate-500 font-bold uppercase block">Sens Mot-à-Mot :</span>
               <span className="text-emerald-300 font-bold text-sm">{activeToken.literalGlossFr}</span>
             </div>
 
             {activeToken.sinoVietnamese && (
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] text-slate-500 font-bold uppercase block">Caractère Hán (漢字) :</span>
+                <span className="text-xs text-slate-500 font-bold uppercase block">Caractère Hán (漢字) :</span>
                 <span className="text-amber-300 font-bold text-sm">{activeToken.sinoVietnamese}</span>
               </div>
             )}
 
             {activeToken.tone && (
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] text-slate-500 font-bold uppercase block">Ton Phonétique :</span>
+                <span className="text-xs text-slate-500 font-bold uppercase block">Ton Phonétique :</span>
                 <span className="text-rose-300 font-bold text-sm">Ton {activeToken.tone}</span>
               </div>
             )}
@@ -299,7 +299,7 @@ export const DualGlossingView: React.FC = () => {
 
           {activeToken.note && (
             <div className="bg-teal-950/40 border border-teal-800/50 rounded-xl p-3 text-xs">
-              <span className="text-teal-400 font-bold text-[10px] uppercase block">Remarque Pragmatique :</span>
+              <span className="text-teal-400 font-bold text-xs uppercase block">Remarque Pragmatique :</span>
               <p className="text-slate-300">{activeToken.note}</p>
             </div>
           )}

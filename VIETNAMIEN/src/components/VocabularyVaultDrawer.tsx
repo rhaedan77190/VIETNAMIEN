@@ -3,7 +3,7 @@ import { getAllVocabularyItems } from '../data/curriculum/repository';
 import { loadUserProgress } from '../engine/progress';
 import { calculateRetrievability } from '../engine/fsrs';
 import { AudioButton } from './AudioButton';
-import { X, Search, BookOpen, CheckCircle, Clock, Sparkles, Activity, TrendingDown, Calendar, Layers } from 'lucide-react';
+import { X, Search, BookOpen, CheckCircle, Clock, Sparkles, Activity, TrendingDown, Calendar, Layers, Filter, ChevronDown } from 'lucide-react';
 
 interface VocabularyVaultDrawerProps {
   isOpen: boolean;
@@ -16,6 +16,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [stabilitySlider, setStabilitySlider] = useState<number>(12); // Default stability S = 12 days
   const [displayLimit, setDisplayLimit] = useState<number>(60);
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState<boolean>(false);
 
   const userProgress = loadUserProgress();
   const allVocab = useMemo(() => getAllVocabularyItems(), []);
@@ -179,15 +180,15 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
         {/* STATS SUMMARY BAR */}
         <div className="grid grid-cols-3 gap-2 p-3 bg-slate-950/50 border-b border-slate-800/80 text-center text-xs">
           <div className="p-2.5 bg-slate-900/90 border border-emerald-900/60 rounded-2xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Maîtrisés</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Maîtrisés</span>
             <span className="text-base font-black text-emerald-400">{masteredCount}</span>
           </div>
           <div className="p-2.5 bg-slate-900/90 border border-slate-800 rounded-2xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">En Révision</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">En Révision</span>
             <span className="text-base font-black text-rose-400">{learningCount}</span>
           </div>
           <div className="p-2.5 bg-slate-900/90 border border-slate-800 rounded-2xl">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Base Globale</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">Base Globale</span>
             <span className="text-base font-black text-purple-400">{allVocab.length}</span>
           </div>
         </div>
@@ -195,41 +196,79 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
         {/* TAB 1: VAULT INDEX (5,000+ items) */}
         {activeDrawerTab === 'vault' && (
           <div className="flex-1 flex flex-col overflow-hidden">
-            {/* Search & Filters */}
+            {/* Search & Retractable Filter Drawer */}
             <div className="p-4 border-b border-slate-800/80 space-y-3 bg-slate-900/80">
-              <div className="relative">
-                <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-500" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={e => {
-                    setSearchQuery(e.target.value);
-                    setDisplayLimit(60);
-                  }}
-                  placeholder="Rechercher parmi 5,000+ mots, tons, Hán-Việt..."
-                  className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 text-slate-100 placeholder-slate-500 text-xs rounded-xl pl-10 pr-4 py-2.5 outline-none font-mono focus:ring-1 focus:ring-emerald-500/30"
-                />
-              </div>
-
-              <div className="flex items-center space-x-1.5 overflow-x-auto text-xs pb-1">
-                <span className="text-slate-500 font-bold mr-1">Niveau :</span>
-                {['ALL', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(lvl => (
-                  <button
-                    key={lvl}
-                    onClick={() => {
-                      setSelectedLevel(lvl);
+              <div className="flex items-center space-x-2">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-500" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={e => {
+                      setSearchQuery(e.target.value);
                       setDisplayLimit(60);
                     }}
-                    className={`px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
-                      selectedLevel === lvl
-                        ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-sm'
-                        : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700'
-                    }`}
-                  >
-                    {lvl}
-                  </button>
-                ))}
+                    placeholder="Rechercher parmi 5,000+ mots, tons, Hán-Việt..."
+                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 text-slate-100 placeholder-slate-500 text-xs rounded-xl pl-10 pr-4 py-2.5 outline-none font-mono focus:ring-1 focus:ring-emerald-500/30"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsFilterDrawerOpen(!isFilterDrawerOpen)}
+                  className={`px-3 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+                    isFilterDrawerOpen || selectedLevel !== 'ALL'
+                      ? 'bg-emerald-950 border-emerald-500 text-emerald-300 shadow-md ring-1 ring-emerald-500/30'
+                      : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                  }`}
+                  title="Tiroir de Filtres CEFR"
+                >
+                  <Filter className="w-4 h-4" />
+                  <span className="hidden sm:inline">Filtres</span>
+                  {selectedLevel !== 'ALL' && (
+                    <span className="px-1.5 py-0.5 rounded bg-rose-950 border border-rose-700 text-rose-300 font-mono text-xs">
+                      {selectedLevel}
+                    </span>
+                  )}
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isFilterDrawerOpen ? 'rotate-180' : ''}`} />
+                </button>
               </div>
+
+              {/* Retractable Collapsible Filter Drawer */}
+              {isFilterDrawerOpen && (
+                <div className="pt-2 pb-1 border-t border-slate-800/80 animate-fade-in space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400 font-bold uppercase tracking-wider">Filtrer par niveau CEFR :</span>
+                    {selectedLevel !== 'ALL' && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedLevel('ALL')}
+                        className="text-rose-400 hover:text-rose-300 text-xs font-mono underline cursor-pointer"
+                      >
+                        Réinitialiser
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 text-xs">
+                    {['ALL', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(lvl => (
+                      <button
+                        key={lvl}
+                        onClick={() => {
+                          setSelectedLevel(lvl);
+                          setDisplayLimit(60);
+                        }}
+                        className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer ${
+                          selectedLevel === lvl
+                            ? 'bg-rose-950 border border-rose-500 text-rose-300 shadow-sm ring-1 ring-rose-500/30'
+                            : 'bg-slate-950 border border-slate-800 text-slate-400 hover:border-slate-700'
+                        }`}
+                      >
+                        {lvl === 'ALL' ? 'Tous les Niveaux' : `Niveau ${lvl}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Items List */}
@@ -251,15 +290,15 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
                             <h4 className="text-lg font-black text-rose-300">{item.word}</h4>
                             <AudioButton text={item.word} size="sm" />
                             {item.tone && (
-                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300 font-mono">
+                              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300 font-mono">
                                 Ton: {item.tone}
                               </span>
                             )}
-                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 font-mono">
+                            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 font-mono">
                               {item.cefrLevel}
                             </span>
                             {item.classifier && (
-                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-950 border border-purple-800 text-purple-300 font-mono">
+                              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-950 border border-purple-800 text-purple-300 font-mono">
                                 Classif: {item.classifier}
                               </span>
                             )}
@@ -272,7 +311,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
                           )}
 
                           {item.hanoiDialectNote && (
-                            <p className="text-[11px] text-amber-300/90 font-mono mt-0.5">
+                            <p className="text-xs text-amber-300/90 font-mono mt-0.5">
                               🗣️ {item.hanoiDialectNote}
                             </p>
                           )}
@@ -280,17 +319,17 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
 
                         <div>
                           {item.isMastered ? (
-                            <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-1 rounded-full">
+                            <span className="inline-flex items-center space-x-1 text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-1 rounded-full">
                               <CheckCircle className="w-3 h-3" />
                               <span>Maîtrisé</span>
                             </span>
                           ) : item.isLearning ? (
-                            <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-rose-400 bg-rose-950/80 border border-rose-800 px-2.5 py-1 rounded-full">
+                            <span className="inline-flex items-center space-x-1 text-xs font-bold text-rose-400 bg-rose-950/80 border border-rose-800 px-2.5 py-1 rounded-full">
                               <Clock className="w-3 h-3" />
                               <span>En révision</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-full">
+                            <span className="inline-flex items-center space-x-1 text-xs font-bold text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-full">
                               <Sparkles className="w-3 h-3" />
                               <span>Nouveau</span>
                             </span>
@@ -330,7 +369,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
             <div className="bg-slate-950 border border-rose-900/50 rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-rose-400 bg-rose-950 border border-rose-800 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-black uppercase tracking-widest text-rose-400 bg-rose-950 border border-rose-800 px-2.5 py-0.5 rounded-full">
                     Algorithme FSRS-5 Standard 2026
                   </span>
                   <h3 className="text-lg font-black text-rose-300 mt-1">Courbe d'Oubli Interactive R(t, S)</h3>
@@ -340,7 +379,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
                 </span>
               </div>
 
-              <p className="text-slate-300 leading-relaxed text-[11px]">
+              <p className="text-slate-300 leading-relaxed text-xs">
                 En FSRS-5, la rétention théorique <code className="text-rose-400 font-mono font-bold">R(t) = (1 + 9t / S)⁻¹</code> calcule la probabilité exacte d'un rappel parfait en fonction des jours écoulés <code className="text-teal-300 font-mono font-bold">t</code> et de la stabilité mémorielle <code className="text-emerald-400 font-mono font-bold">S</code>.
               </p>
 
@@ -362,7 +401,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
 
               {/* SVG Forgetting Curve Graph */}
               <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-2">
-                <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                <div className="flex justify-between text-xs font-mono text-slate-400">
                   <span>Graphe de Décroissance de la Révisabilité R(t)</span>
                   <span className="text-rose-400 font-bold">Axe Y : Rétention % | Axe X : Temps (0 - 30 Jours)</span>
                 </div>
@@ -413,7 +452,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
                   const r = Math.round(calculateRetrievability(day, stabilitySlider) * 100);
                   return (
                     <div key={day} className="bg-slate-900 border border-slate-800 p-2.5 rounded-xl">
-                      <span className="text-[9px] text-slate-400 block">Jour {day}</span>
+                      <span className="text-xs text-slate-400 block">Jour {day}</span>
                       <span className={`text-sm font-black ${r >= 85 ? 'text-emerald-400' : r >= 60 ? 'text-amber-400' : 'text-rose-400'}`}>
                         {r}%
                       </span>
@@ -431,24 +470,24 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
             <div className="bg-slate-950 border border-amber-900/50 rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-950 border border-amber-800 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-black uppercase tracking-widest text-amber-400 bg-amber-950 border border-amber-800 px-2.5 py-0.5 rounded-full">
                     Activité & Rétention Quotidienne
                   </span>
                   <h3 className="text-lg font-black text-amber-300 mt-1">Heatmap de Mémorisation SUR 30 Jours</h3>
                 </div>
-                <div className="flex items-center space-x-1 text-[10px] font-mono text-slate-400">
+                <div className="flex items-center space-x-1 text-xs font-mono text-slate-400">
                   <Calendar className="w-3.5 h-3.5 text-amber-400" />
                   <span>30 Derniers Jours</span>
                 </div>
               </div>
 
-              <p className="text-slate-300 leading-relaxed text-[11px]">
+              <p className="text-slate-300 leading-relaxed text-xs">
                 Visualisez la fréquence de vos révisions FSRS-5 et la densité de vos rappels quotidiens.
               </p>
 
               {/* 30-Day Grid */}
               <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                   Matrice d'Intensité (Nombre d'Exercices Validés) :
                 </span>
 
@@ -469,7 +508,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
                       }`}
                       title={`${d.dateStr} : ${d.count} exercices réalisés`}
                     >
-                      <span className="text-[9px] block text-slate-400 font-mono">{d.dayNum}</span>
+                      <span className="text-xs block text-slate-400 font-mono">{d.dayNum}</span>
                       <span className="text-xs font-mono">{d.count}</span>
                     </div>
                   ))}
@@ -477,7 +516,7 @@ export const VocabularyVaultDrawer: React.FC<VocabularyVaultDrawerProps> = ({ is
               </div>
 
               {/* Heatmap Legend */}
-              <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+              <div className="flex items-center justify-between text-xs font-mono text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
                 <span>Inactif (0)</span>
                 <div className="flex items-center space-x-1.5">
                   <span className="w-3 h-3 rounded bg-slate-950 border border-slate-800"></span>
