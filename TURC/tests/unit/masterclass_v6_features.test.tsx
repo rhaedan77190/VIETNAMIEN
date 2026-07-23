@@ -95,7 +95,7 @@ describe('Masterclass & Neuromorphic Engine Vitest Unit Test Suite', () => {
       );
 
       // Tab 1 (Grammar) is active by default
-      expect(screen.getByText(/1. Grammaire/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Grammaire/i)[0]).toBeInTheDocument();
       expect(screen.getByTestId('agglutination-tree-visualizer')).toBeInTheDocument();
 
       // Switch to Tab 2 (Vocab)
@@ -103,7 +103,7 @@ describe('Masterclass & Neuromorphic Engine Vitest Unit Test Suite', () => {
       expect(screen.getByText(/Zipf's Law Root Deconstruction/i)).toBeInTheDocument();
 
       // Switch to Tab 3 (Dialogue)
-      fireEvent.click(screen.getByText(/3. Dialogue IA/i));
+      fireEvent.click(screen.getByText(/Dialogue/i));
       expect(screen.getByTestId('conversation-simulator')).toBeInTheDocument();
 
       // Switch to Tab 4 (Immersion)

@@ -81,9 +81,17 @@ export function evaluateAnswer(
     const positiveAssessments = ['known', 'mastered', 'yes', 'true', '5', '4', '3', 'pass', 'good', 'easy', 'correct', 'lu', 'done', 'read'];
     isCorrect = normUser.length > 0 || positiveAssessments.includes(normUser);
   } else {
-    // Fallback for custom or matching exercises
-    correctAnswerText = (exercise as any).correctAnswer || (exercise as any).targetSentence || '';
-    isCorrect = normUser.length > 0 && (normUser === normalizeString(correctAnswerText) || !correctAnswerText);
+    // Fallback for custom, translation, or dictionary matching exercises
+    correctAnswerText = (exercise as any).correctAnswer || (exercise as any).targetSentence || (exercise as any).targetAnswer || '';
+    const normCorrect = normalizeString(correctAnswerText);
+    
+    if (normUser === normCorrect) {
+      isCorrect = true;
+    } else {
+      // Split target by '/', ',', ';'
+      const alternatives = correctAnswerText.split(/[\/,;|]/).map(a => normalizeString(a)).filter(Boolean);
+      isCorrect = alternatives.some(alt => alt === normUser || normUser.includes(alt) || alt.includes(normUser));
+    }
   }
 
   if (!normUser) {

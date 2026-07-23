@@ -39,7 +39,9 @@ export function InlineFeedbackCard({ result, onNextStep, mnemonic, pitfalls }: I
         <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 text-xs space-y-1 flex items-center justify-between">
           <div>
             <span className="text-slate-400 block font-bold text-[11px] uppercase tracking-wider">Réponse attendue :</span>
-            <span className="text-emerald-400 font-extrabold text-sm tracking-wide">{result.correctAnswer}</span>
+            <span className="text-emerald-400 font-extrabold text-sm tracking-wide">
+              {result.correctAnswer.includes('/') ? result.correctAnswer.split('/').map(s => s.trim()).join(' (ou : ') + ')' : result.correctAnswer}
+            </span>
           </div>
           <AudioButton text={result.correctAnswer} size="sm" />
         </div>

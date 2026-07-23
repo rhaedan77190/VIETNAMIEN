@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AudioButton } from './AudioButton';
 import { Layers, GitBranch, Sparkles } from 'lucide-react';
+import { SentenceShadowingStudio } from './SentenceShadowingStudio';
 
 export interface GlossedSentence {
   id: string;
@@ -74,6 +75,7 @@ export function DualGlossingView({
   const [activeSentenceIndex, setActiveSentenceIndex] = useState<number>(0);
   const [activeLayer, setActiveLayer] = useState<'all' | 'literal' | 'graph' | 'c2'>('all');
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(0.85);
+  const [showAdvanced, setShowAdvanced] = useState(true);
 
   const sentence = sentences[activeSentenceIndex] || sentences[0];
 
@@ -95,112 +97,111 @@ export function DualGlossingView({
       className="w-full bg-stone-950/90 border border-amber-500/40 rounded-3xl p-6 space-y-6 shadow-2xl backdrop-blur-xl border-glow-iznik animate-fade-in"
     >
       {/* Header Banner */}
-      <div className="flex flex-wrap items-center justify-between border-b border-rose-900/60 pb-4 gap-3">
-        <div className="space-y-1">
-          <div className="flex items-center space-x-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-rose-900/60 pb-5 gap-4">
+        <div className="space-y-2">
+          <div className="flex items-center space-x-3">
             <span className="p-2 rounded-xl bg-amber-950/80 border border-amber-500/60 text-amber-300">
               <Layers className="w-5 h-5" />
             </span>
             <span className="text-xs font-black uppercase tracking-widest text-amber-300 bg-rose-950 border border-rose-800 px-3 py-1 rounded-full">
-              Krashen 2.0 Triple-Layer Scaffolding Engine
+              Triple-Layer Scaffolding
             </span>
           </div>
-          <h3 className="text-xl font-black text-amber-100 font-heading">
-            Glose Morphologique & Graphe de Dépendance Syntaxique C2
+          <h3 className="text-xl md:text-2xl font-black text-amber-100 font-heading">
+            Glose Morphologique & C2
           </h3>
         </div>
 
-        {/* Speed Controls (0.65x, 0.85x, 1.0x, 1.25x) */}
-        <div className="flex items-center space-x-1.5 bg-stone-900 p-1.5 rounded-2xl border border-stone-800 text-xs font-bold font-mono">
-          <span className="text-stone-400 text-[10px] uppercase px-1">Vitesse :</span>
-          <button
-            type="button"
-            data-testid="gloss-speed-065"
-            onClick={() => setPlaybackSpeed(0.65)}
-            className={`px-2.5 py-1 rounded-xl transition-all cursor-pointer ${
-              playbackSpeed === 0.65 ? 'bg-amber-400 text-stone-950 font-black' : 'text-stone-400 hover:text-stone-200'
-            }`}
-          >
-            🐢 0.65x
-          </button>
-          <button
-            type="button"
-            data-testid="gloss-speed-085"
-            onClick={() => setPlaybackSpeed(0.85)}
-            className={`px-2.5 py-1 rounded-xl transition-all cursor-pointer ${
-              playbackSpeed === 0.85 ? 'bg-amber-400 text-stone-950 font-black' : 'text-stone-400 hover:text-stone-200'
-            }`}
-          >
-            ⚡ 0.85x
-          </button>
-          <button
-            type="button"
-            data-testid="gloss-speed-100"
-            onClick={() => setPlaybackSpeed(1.0)}
-            className={`px-2.5 py-1 rounded-xl transition-all cursor-pointer ${
-              playbackSpeed === 1.0 ? 'bg-amber-400 text-stone-950 font-black' : 'text-stone-400 hover:text-stone-200'
-            }`}
-          >
-            ▶ 1.0x
-          </button>
-          <button
-            type="button"
-            data-testid="gloss-speed-125"
-            onClick={() => setPlaybackSpeed(1.25)}
-            className={`px-2.5 py-1 rounded-xl transition-all cursor-pointer ${
-              playbackSpeed === 1.25 ? 'bg-amber-400 text-stone-950 font-black' : 'text-stone-400 hover:text-stone-200'
-            }`}
-          >
-            🚀 1.25x
-          </button>
-        </div>
+        <button
+          onClick={() => setShowAdvanced(!showAdvanced)}
+          className="text-xs font-bold text-amber-400 bg-amber-950/40 hover:bg-amber-900/60 px-4 py-2 rounded-xl border border-amber-800/40 transition-colors"
+        >
+          {showAdvanced ? 'Fermer Filtres Avancés' : '⚙️ Filtres Avancés'}
+        </button>
       </div>
 
-      {/* Sentence Selector Tabs */}
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+      {showAdvanced && (
+        <div className="bg-stone-900/60 p-4 rounded-2xl border border-stone-800 flex flex-wrap items-center gap-4 animate-fade-in">
+          {/* Speed Controls (0.65x, 0.85x, 1.0x, 1.25x) */}
+          <div className="flex items-center space-x-1.5 bg-stone-900 p-1.5 rounded-xl border border-stone-800 text-xs font-bold font-mono">
+            <span className="text-stone-400 text-[10px] uppercase px-2">Vitesse :</span>
+            {[0.65, 0.85, 1.0, 1.25].map(speed => {
+              const testId = speed === 1.0 ? 'gloss-speed-100' : speed === 0.65 ? 'gloss-speed-065' : speed === 0.85 ? 'gloss-speed-085' : 'gloss-speed-125';
+              return (
+                <button
+                  key={speed}
+                  type="button"
+                  data-testid={testId}
+                  onClick={() => setPlaybackSpeed(speed)}
+                  className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                    playbackSpeed === speed ? 'bg-amber-400 text-stone-950 font-black shadow-sm' : 'text-stone-400 hover:bg-stone-800'
+                  }`}
+                >
+                  {speed}x
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Layer Visibility Filter */}
+          <div className="flex items-center space-x-1 text-xs bg-stone-900 p-1.5 rounded-xl border border-stone-800">
+            <span className="text-stone-400 text-[10px] uppercase px-2 font-mono font-bold">Vues :</span>
+            {[
+              { id: 'all', label: 'Tout' },
+              { id: 'literal', label: 'Morphèmes' },
+              { id: 'graph', label: 'Graphe' },
+              { id: 'c2', label: 'Traduction' }
+            ].map(layer => (
+              <button
+                key={layer.id}
+                onClick={() => setActiveLayer(layer.id as any)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  activeLayer === layer.id ? 'bg-amber-500 text-stone-950 shadow-sm' : 'text-stone-400 hover:bg-stone-800'
+                }`}
+              >
+                {layer.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Sentence Selector Tabs & Dynamic Gemini Generator */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2">
+        <div className="flex flex-wrap items-center bg-stone-900 p-1.5 rounded-2xl border border-stone-800">
           {sentences.map((s, idx) => (
             <button
               key={s.id}
               onClick={() => setActiveSentenceIndex(idx)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeSentenceIndex === idx
-                  ? 'bg-rose-900 border border-amber-400 text-amber-200 font-extrabold shadow-md'
-                  : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
+                  ? 'bg-rose-900 border border-amber-500/50 text-amber-200 shadow-md'
+                  : 'text-stone-400 hover:text-stone-200 hover:bg-stone-800'
               }`}
             >
-              Phrase #{idx + 1}
+              Phrase {idx + 1}
             </button>
           ))}
         </div>
-
-        {/* Layer Visibility Filter */}
-        <div className="flex items-center space-x-1 text-xs bg-stone-900 p-1 rounded-xl border border-stone-800">
-          <button
-            onClick={() => setActiveLayer('all')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${activeLayer === 'all' ? 'bg-amber-400 text-stone-950' : 'text-stone-400'}`}
-          >
-            Tous les niveaux
-          </button>
-          <button
-            onClick={() => setActiveLayer('literal')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${activeLayer === 'literal' ? 'bg-amber-400 text-stone-950' : 'text-stone-400'}`}
-          >
-            1. Morphèmes
-          </button>
-          <button
-            onClick={() => setActiveLayer('graph')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${activeLayer === 'graph' ? 'bg-amber-400 text-stone-950' : 'text-stone-400'}`}
-          >
-            2. Graphe
-          </button>
-          <button
-            onClick={() => setActiveLayer('c2')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${activeLayer === 'c2' ? 'bg-amber-400 text-stone-950' : 'text-stone-400'}`}
-          >
-            3. Trad. C2
-          </button>
-        </div>
+        
+        <button
+          onClick={async () => {
+            const topic = prompt("Entrez le sujet C2 turc souhaité (ex: Boğaziçi medeniyeti, Sait Faik hikayeciliği, Osmanlı mimarisi):", "Osmanlı tarihi ve estetiği");
+            if (topic) {
+              const { generateDynamicTurkishC2Article } = await import('../services/gemini_c2_generator');
+              const article = await generateDynamicTurkishC2Article(topic);
+              if (article && article.sentences.length > 0) {
+                sentences.push(...(article.sentences as any));
+                setActiveSentenceIndex(sentences.length - 1);
+                alert(`✨ Nouveau texte C2 sur "${topic}" généré avec succès !`);
+              }
+            }
+          }}
+          className="px-4 py-2.5 bg-gradient-to-r from-amber-600/90 to-rose-700/90 hover:from-amber-500 hover:to-rose-600 text-amber-50 font-bold text-xs rounded-xl shadow-lg cursor-pointer transition-all flex items-center space-x-2 border border-amber-400/30"
+        >
+          <Sparkles className="w-4 h-4 text-amber-300" />
+          <span>Générer un article IA</span>
+        </button>
       </div>
 
       {/* Main Full Turkish Sentence Card */}
@@ -292,6 +293,12 @@ export function DualGlossingView({
           </div>
         </div>
       )}
+
+      {/* LAYER 4: INTERACTIVE SENTENCE REPETITION & MOTOR SHADOWING STUDIO */}
+      <SentenceShadowingStudio
+        turkishText={sentence.turkishFull}
+        frenchTranslation={sentence.c2IdiomaticTranslationFr}
+      />
     </div>
   );
 }

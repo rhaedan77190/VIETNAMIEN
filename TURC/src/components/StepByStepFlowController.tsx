@@ -9,6 +9,7 @@ import { ConversationSimulator } from './ConversationSimulator';
 import { VowelHarmonyVisualizer } from './VowelHarmonyVisualizer';
 import { AgglutinationTreeVisualizer } from './AgglutinationTreeVisualizer';
 import { DualGlossingView } from './DualGlossingView';
+import { DailyEverydayRepetitionStudio } from './DailyEverydayRepetitionStudio';
 import { recordItemReview } from '../engine/srs';
 import { Sparkles, Layers, BookOpen, CheckCircle, Brain, ChevronRight, Zap } from 'lucide-react';
 
@@ -45,8 +46,8 @@ export function StepByStepFlowController({
   // Micro-step for current item loop: 1 (Phase 1: Cours Dense), 2 (Phase 2: Pratique), 3 (Phase 3: Rétention SRS)
   const [subStep, setSubStep] = useState<MicroStep>(() => (session.currentIndex === 0 ? 1 : 2));
   
-  // Masterclass Tab: 'grammar' | 'vocab' | 'dialogue' | 'immersion'
-  const [masterclassTab, setMasterclassTab] = useState<'grammar' | 'vocab' | 'dialogue' | 'immersion'>('grammar');
+  // Masterclass Tab: 'grammar' | 'vocab' | 'dialogue' | 'immersion' | 'repetition'
+  const [masterclassTab, setMasterclassTab] = useState<'grammar' | 'vocab' | 'dialogue' | 'immersion' | 'repetition'>('grammar');
 
   const handleAdvanceExercise = () => {
     if (session.currentIndex < session.exercises.length) {
@@ -85,53 +86,43 @@ export function StepByStepFlowController({
       {/* Sultan Crimson & Iznik Gold Guided Progress Banner */}
       <div className="glass-panel-sultan rounded-2xl p-4 shadow-xl border border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
         {/* Floating Phase Step Badges */}
-        <div className="flex items-center space-x-2 text-xs font-bold">
-          <span className="px-3 py-1 rounded-xl bg-amber-950/90 border border-amber-500/60 text-amber-300 font-mono shadow-sm">
+        <div className="flex flex-wrap items-center space-x-2 text-xs font-bold">
+          <span className="px-3 py-1.5 rounded-lg bg-amber-950/90 border border-amber-500/40 text-amber-300 font-mono shadow-sm">
             {session.level} CEFR
           </span>
 
-          <div className="flex items-center space-x-1 bg-stone-950/80 p-1 rounded-xl border border-stone-800">
+          <div className="flex items-center bg-stone-900/80 p-1 rounded-xl border border-stone-800">
             <button
               onClick={() => setSubStep(1)}
-              className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
                 subStep === 1
-                  ? 'bg-rose-900 border border-amber-400 text-amber-200 font-extrabold shadow-md'
+                  ? 'bg-rose-900/80 text-rose-100 shadow-md'
                   : 'text-stone-400 hover:text-stone-200'
               }`}
             >
-              <span>📚 Phase 1</span>
+              <span>1. Apprendre</span>
             </button>
             <button
               onClick={() => setSubStep(2)}
-              className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
                 subStep === 2
-                  ? 'bg-sky-900 border border-sky-400 text-sky-200 font-extrabold shadow-md'
+                  ? 'bg-rose-900/80 text-rose-100 shadow-md'
                   : 'text-stone-400 hover:text-stone-200'
               }`}
             >
-              <span>✏️ Phase 2</span>
+              <span>2. Pratiquer</span>
             </button>
             <button
               onClick={() => setSubStep(3)}
-              className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center space-x-1.5 ${
                 subStep === 3
-                  ? 'bg-amber-950 border border-amber-400 text-amber-300 font-extrabold shadow-md'
+                  ? 'bg-rose-900/80 text-rose-100 shadow-md'
                   : 'text-stone-400 hover:text-stone-200'
               }`}
             >
-              <span>🧠 Phase 3</span>
+              <span>3. Réviser</span>
             </button>
           </div>
-        </div>
-
-        {/* Phase Context Indicator */}
-        <div className="text-xs text-amber-300/90 font-mono flex items-center space-x-2 bg-rose-950/60 border border-rose-800/60 px-3 py-1 rounded-xl">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>
-            {subStep === 1 && `Masterclass : ${dense?.title || 'Cours Dense Sultan'}`}
-            {subStep === 2 && `Progression : ${session.currentIndex + 1} / ${session.exercises.length}`}
-            {subStep === 3 && `Algorithme FSRS-5 SRS`}
-          </span>
         </div>
       </div>
 
@@ -173,48 +164,34 @@ export function StepByStepFlowController({
               </div>
 
               {/* 4 Interactive Masterclass Tabs */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-stone-950/90 p-1.5 rounded-2xl border border-stone-800">
-                <button
-                  onClick={() => setMasterclassTab('grammar')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                    masterclassTab === 'grammar'
-                      ? 'bg-rose-900 border border-amber-400 text-amber-200 shadow-lg font-extrabold scale-[1.02]'
-                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
-                  }`}
-                >
-                  <span>🎯 1. Grammaire</span>
-                </button>
-                <button
-                  onClick={() => setMasterclassTab('vocab')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                    masterclassTab === 'vocab'
-                      ? 'bg-amber-950 border border-amber-400 text-amber-300 shadow-lg font-extrabold scale-[1.02]'
-                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
-                  }`}
-                >
-                  <span>📖 2. Vocabulaire ({vocabCluster.length})</span>
-                </button>
-                <button
-                  onClick={() => setMasterclassTab('dialogue')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                    masterclassTab === 'dialogue'
-                      ? 'bg-sky-950 border border-sky-400 text-sky-200 shadow-lg font-extrabold scale-[1.02]'
-                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
-                  }`}
-                >
-                  <span>🗣️ 3. Dialogue IA</span>
-                </button>
-                <button
-                  onClick={() => setMasterclassTab('immersion')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 ${
-                    masterclassTab === 'immersion'
-                      ? 'bg-rose-950 border border-rose-500 text-rose-200 shadow-lg font-extrabold scale-[1.02]'
-                      : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
-                  }`}
-                >
-                  <span>🏛️ 4. Immersion</span>
-                </button>
+              <div className="flex flex-wrap items-center bg-stone-900/80 p-1.5 rounded-2xl border border-stone-800 gap-1 overflow-x-auto no-scrollbar">
+                {[
+                  { id: 'grammar', icon: '🎯', label: '1. Grammaire' },
+                  { id: 'vocab', icon: '📖', label: '2. Vocabulaire' },
+                  { id: 'dialogue', icon: '🗣️', label: '3. Dialogue IA' },
+                  { id: 'immersion', icon: '🏛️', label: '4. Immersion' },
+                  { id: 'repetition', icon: '🔄', label: '5. Répétition' }
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setMasterclassTab(tab.id as any)}
+                    className={`py-2 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-1.5 whitespace-nowrap ${
+                      masterclassTab === tab.id
+                        ? 'bg-rose-900/80 border border-rose-500/50 text-rose-200 shadow-md'
+                        : 'text-stone-400 hover:text-stone-200 hover:bg-stone-800/50'
+                    }`}
+                  >
+                    <span>{tab.icon} {tab.label}</span>
+                  </button>
+                ))}
               </div>
+
+              {/* TAB 5: DAILY EVERYDAY REPETITION STUDIO */}
+              {masterclassTab === 'repetition' && (
+                <div className="animate-fade-in">
+                  <DailyEverydayRepetitionStudio />
+                </div>
+              )}
 
               {/* TAB 1: MAIN GRAMMAR MASTERCLASS, VOWEL HARMONY & AGGLUTINATION TREE VISUALIZER */}
               {masterclassTab === 'grammar' && (
